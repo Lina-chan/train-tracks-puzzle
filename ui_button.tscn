@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b3shh1y4gdy11"]
+
+[node name="UIButton" type="Button" unique_id=1783671801]
+offset_right = 192.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 50
+text = "Text"
+autowrap_mode = 2
