@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cfoax3o12mpjs"]
+
+[ext_resource type="Script" uid="uid://cneqhawpbe74e" path="res://GridCell.gd" id="1_024bi"]
+[ext_resource type="Script" uid="uid://eor8mms0onb4" path="res://tile_sprite.gd" id="2_jveu0"]
+[ext_resource type="Script" uid="uid://byw3ikngdhcna" path="res://cell_button.gd" id="2_yglvi"]
+
+[node name="GridCell" type="Node2D" unique_id=23346149]
+script = ExtResource("1_024bi")
+
+[node name="CellButton" type="Button" parent="." unique_id=627043585]
+offset_right = 64.0
+offset_bottom = 64.0
+size_flags_horizontal = 4
+theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)
+theme_override_colors/font_outline_color = Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)
+toggle_mode = true
+action_mode = 0
+button_mask = 3
+script = ExtResource("2_yglvi")
+
+[node name="TileSprite" type="Sprite2D" parent="." unique_id=629763643]
+texture_repeat = 1
+position = Vector2(31.900002, 31.79775)
+scale = Vector2(0.59444445, 0.590867)
+script = ExtResource("2_jveu0")
+
+[connection signal="gui_input" from="CellButton" to="CellButton" method="_on_Button_gui_input"]
+[connection signal="toggle_cell_mode" from="CellButton" to="." method="_toggle_cell_mode"]
+[connection signal="toggle_track" from="CellButton" to="." method="_toggle_track"]
