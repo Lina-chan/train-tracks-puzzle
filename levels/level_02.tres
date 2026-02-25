@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://ceuxto8rk81ak"]
+
+[ext_resource type="Script" uid="uid://bj2vdu2v6220f" path="res://PuzzleLevel.gd" id="1_6exii"]
+
+[resource]
+script = ExtResource("1_6exii")
+metadata/_custom_type_script = "uid://bj2vdu2v6220f"
