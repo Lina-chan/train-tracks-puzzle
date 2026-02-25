@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://836mab5vh6ly"
-path="res://.godot/imported/all tiles.png-7eeda3a5ba172ba699a5af63e35c13df.ctex"
+uid="uid://ci1owuprn5eql"
+path="res://.godot/imported/middle_h.png-5fb504175212e1fc5f62fd2e733b7646.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/all tiles.png"
-dest_files=["res://.godot/imported/all tiles.png-7eeda3a5ba172ba699a5af63e35c13df.ctex"]
+source_file="res://assets/middle_h.png"
+dest_files=["res://.godot/imported/middle_h.png-5fb504175212e1fc5f62fd2e733b7646.ctex"]
 
 [params]
 
