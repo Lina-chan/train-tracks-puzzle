@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cdyq3mkie6hxq"]
+
+[ext_resource type="Script" uid="uid://c18yugksgk86o" path="res://side_tile.gd" id="1_emsxx"]
+
+[node name="SideTile" type="Label" unique_id=1434826124]
+custom_minimum_size = Vector2(1, 1)
+anchors_preset = -1
+anchor_right = 0.156
+anchor_bottom = 0.27800003
+offset_right = -99.68001
+offset_bottom = -100.16002
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+autowrap_trim_flags = 0
+script = ExtResource("1_emsxx")
+
+[node name="Background" type="ColorRect" parent="." unique_id=608544692]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19008815, 0.020777082, 0.12961978, 1)

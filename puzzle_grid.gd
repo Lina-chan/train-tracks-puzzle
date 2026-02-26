@@ -1,36 +1,17 @@
-## PuzzleGrid.gd
-## The central puzzle controller.
-##
-class_name PuzzleGrid
-extends Container
+extends GridContainer
 
-# ── Signals ──────────────────────────────────────────────────────────────────
-
-## Fired when the puzzle is correctly solved.
 signal puzzle_solved
-
-## Fired after every cell toggle. Provides current row/col fill counts so your
-## HUD can highlight satisfied / over-filled clues in real time.
-## row_counts: Array[int]  — tracks per row (top → bottom)
-## col_counts: Array[int]  — tracks per column (left → right)
 signal constraints_updated(row_counts: Array[int], col_counts: Array[int])
 
-# ── Exports ───────────────────────────────────────────────────────────────────
 
-## PackedScene with GridCell.gd at its root.
-@export var cell_scene: PackedScene
-
-## The GridContainer (or other Container) that cells are added to.
-@export var container: Container
-
-# ── State ─────────────────────────────────────────────────────────────────────
+var cell_scene : PackedScene = load("res://grid_cell.tscn")
 
 @export var _level: PuzzleLevel
 var _cells: Array = []          # 2-D: _cells[col][row] → GridCell
 var _undo_stack: Array = []     # each entry: Array[Vector2i] of toggled positions
 
-
-# ── Public API ────────────────────────────────────────────────────────────────
+func _ready() -> void:
+	pass
 
 ## Load and display a new puzzle level. Clears whatever was showing before.
 func load_level(level: PuzzleLevel) -> void:
@@ -66,17 +47,16 @@ func reset_puzzle() -> void:
 # ── Grid construction ─────────────────────────────────────────────────────────
 
 func _build_grid() -> void:
-	# Clear old cells
-	for child in container.get_children():
+
+	for child in self.get_children():
 		child.queue_free()
 	_cells.clear()
 
-	# GridContainer needs column count set
-	if container is GridContainer:
-		container.columns = _level.columns
+	self.columns = _level.columns
 
 	# Allocate 2-D array
 	_cells.resize(_level.columns)
+	
 	for col in range(_level.columns):
 		_cells[col] = []
 		_cells[col].resize(_level.rows)
@@ -88,11 +68,10 @@ func _build_grid() -> void:
 	for row in range(_level.rows):
 		for col in range(_level.columns):
 			var cell: GridCell = cell_scene.instantiate()
-			container.add_child(cell)
 			var pos := Vector2i(col, row)
 			var locked: bool = fixed_set.has(pos)
 			cell.setup(pos, locked, 0)
-			cell.cell_toggled.connect(_on_cell_toggled)
+			self.add_child(cell)
 			_cells[col][row] = cell
 
 
@@ -191,3 +170,7 @@ func _get_cell(col: int, row: int) -> GridCell:
 #
 #func _in_bounds(pos: Vector2i) -> bool:
 	#return pos.x >= 0 and pos.x < _level.columns and pos.y >= 0 and pos.y < _level.rows
+
+
+#func _on_constraints_updated(row_counts: Array[int], col_counts: Array[int]) -> void:
+	#pass # Replace with function body.
