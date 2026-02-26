@@ -19,10 +19,10 @@ extends Resource
 ## Entry point A — given as Vector2i(col, row).
 ## Use col = -1 for left edge, col = columns for right edge,
 ## row = -1 for top edge, row = rows for bottom edge.
-@export var point_a: Vector2i = Vector2i(0, -1)
+@export var point_a: int = 1
 
 ## Exit point B — same coordinate convention as point_a.
-@export var point_b: Vector2i = Vector2i(5, 6)
+@export var point_b: int = 7
 
 ## Pre-placed (locked) track cells. Array of Vector2i(col, row).
 ## These cells are always ON and cannot be toggled by the player.
