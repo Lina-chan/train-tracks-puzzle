@@ -3,51 +3,60 @@ extends TextureButton
 
 # Emitted when the player toggles this cell.
 signal cell_toggled(cell: GridCell, is_on: bool)
+signal cell_changed(pos: Vector2i)
 
 ## Grid coordinate of this cell.
 var grid_pos: Vector2i = Vector2i.ZERO
 
-@export var spriteFoldersLocation:= 'res://assets'
-
 @export var is_locked: bool = false
-@export var is_track: bool = false
+@export var is_track: int = 0
 
 enum TileState {EMPTY, TRACK, INVALID}
 @export var current_state = TileState.EMPTY
 
 enum TrackState {LD, LU, MH, MV, RD, RU}
-var TrackStateLocs = ["left_down","left_up","middle_h", "middle_v","right_down","right_up"]
+var TrackStateLocs = ["left_down","left_up","middle_h", "middle_v","right_up","right_down"]
 @export var current_track = TrackState.LD
 
+var image_dict =  {
+	"left_down"	:	preload("res://assets/left_down.png"),
+	"left_up"	:	preload("res://assets/left_up.png"),
+	"middle_h"	:	preload("res://assets/middle_h.png"), 
+	"middle_v"	:	preload("res://assets/middle_v.png"),
+	"right_down":	preload("res://assets/right_down.png"),
+	"right_up"	:	preload("res://assets/right_up.png"),
+	"empty"		:	preload("res://assets/empty.png"),
+	"invalid"	:	preload("res://assets/invalid.png"),
+}
+
 func _ready() -> void:
-	var path = ''.join([spriteFoldersLocation,'/','empty','.png'])
-	self.texture_normal  = load(path)
+	self.texture_normal  = image_dict["empty"]
 
 ## Called by PuzzleGrid to set up this cell on load.
-func setup(pos: Vector2i, locked: bool, track_on: bool) -> void:
+func setup(pos: Vector2i, locked: bool, track : String = "LD") -> void:
 	grid_pos  = pos
 	is_locked = locked
-	is_track  = track_on
-	current_state = TileState.INVALID #TODO load state correctly
-	current_track = TrackState.LD #TODO load track correctly
-	_refresh_visual(1)
+	if is_locked:
+		is_track  		= locked
+		current_state 	= TileState.TRACK
+		current_track 	= TrackState[track]
+	else:
+		current_state 	= TileState.EMPTY
+		current_track 	= TrackState.LD
+	refresh_visual()
 
-## Force-set the track state without emitting a signal (used by undo/reset).
-func set_track_silent() -> void:
-	_refresh_visual(1)
 
-func _refresh_visual(silent_mode = 0) -> void:
+func refresh_visual() -> void:
 	match current_state:
 		TileState.EMPTY:
+			self.is_track = 0
 			self.setTile("empty")
 		TileState.INVALID:
+			self.is_track = -1
 			self.setTile("invalid")
 		TileState.TRACK:
+			self.is_track = 1
 			self.setTile(TrackStateLocs[current_track])
-	if silent_mode:
-		return
-	else:
-		cell_toggled.emit(self, is_track)
 		
 func _on_Button_gui_input(event):
 	if event is InputEventMouseButton:
@@ -58,19 +67,23 @@ func _on_Button_gui_input(event):
 
 func toggle_track() -> void:
 	if not is_locked:
+		cell_toggled.emit(self)
 		if current_state  ==  TileState.EMPTY:
 			current_state = TileState.TRACK
-		@warning_ignore("int_as_enum_without_cast")
-		current_track = (current_track + 1) % TrackState.size()
-		_refresh_visual()
+		else:
+			@warning_ignore("int_as_enum_without_cast")
+			current_track = (current_track + 1) % TrackState.size()
+		refresh_visual()
+		cell_changed.emit(self.grid_pos)
 
 func toggle_cell_mode() -> void:
 	if not is_locked:
+		cell_toggled.emit(self)
 		@warning_ignore("int_as_enum_without_cast")
 		current_state = (current_state + 1) % TileState.size()
-		_refresh_visual()
+		refresh_visual()
+		cell_changed.emit(self.grid_pos)
 
 #Loads target tile when asked
 func setTile(TileName):
-	var path = ''.join([spriteFoldersLocation,'/',TileName,'.png'])
-	self.texture_normal  = load(path)
+	self.texture_normal = image_dict[TileName]

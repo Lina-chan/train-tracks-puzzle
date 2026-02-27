@@ -4,15 +4,14 @@
 [ext_resource type="Script" uid="uid://bg2qde7c0gl7j" path="res://panel_columns.gd" id="2_eh0pm"]
 [ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://puzzle_grid.gd" id="2_eyqmn"]
 [ext_resource type="Script" uid="uid://c7lhhlfbhxdoi" path="res://panel_rows.gd" id="3_1osyp"]
-[ext_resource type="PackedScene" uid="uid://c208mpxub1686" path="res://grid_cell.tscn" id="3_eh0pm"]
 [ext_resource type="Script" uid="uid://doj7q4cbiuy0v" path="res://panel_path_start.gd" id="4_44yly"]
 [ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://panel_path_end.gd" id="5_1d0uc"]
 
 [node name="LevelSpace" type="Control" unique_id=1805947939]
 layout_mode = 3
-anchor_right = 0.25
-anchor_bottom = 0.44400004
-offset_bottom = 0.3199768
+anchor_right = 1.0
+anchor_bottom = 0.83300006
+offset_bottom = 0.25598145
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -21,34 +20,18 @@ mouse_filter = 2
 script = ExtResource("1_eyqmn")
 
 [node name="PuzzleGrid" type="GridContainer" parent="." unique_id=376314476]
-top_level = true
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.025
-anchor_top = 0.044000003
-anchor_right = 0.22500001
-anchor_bottom = 0.4
-offset_top = 0.3199978
-offset_bottom = 0.32000732
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.90000004
+anchor_bottom = 0.90000004
 mouse_filter = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 2
 script = ExtResource("2_eyqmn")
-
-[node name="GridCell" parent="PuzzleGrid" unique_id=490602059 instance=ExtResource("3_eh0pm")]
-layout_mode = 2
-stretch_mode = 2
-
-[node name="GridCell2" parent="PuzzleGrid" unique_id=2002965307 instance=ExtResource("3_eh0pm")]
-layout_mode = 2
-
-[node name="GridCell3" parent="PuzzleGrid" unique_id=1605775401 instance=ExtResource("3_eh0pm")]
-layout_mode = 2
-
-[node name="GridCell4" parent="PuzzleGrid" unique_id=1740300909 instance=ExtResource("3_eh0pm")]
-layout_mode = 2
 
 [node name="PanelColumns" type="GridContainer" parent="." unique_id=489587041]
 layout_mode = 1
@@ -123,3 +106,6 @@ anchor_left = 0.90000004
 anchor_right = 1.0
 anchor_bottom = 0.1
 color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+
+[connection signal="constraints_updated" from="PuzzleGrid" to="PanelColumns" method="_on_constraints_updated"]
+[connection signal="constraints_updated" from="PuzzleGrid" to="PanelRows" method="_on_constraints_updated"]

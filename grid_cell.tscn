@@ -7,8 +7,9 @@
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
-anchor_right = 0.025
-anchor_bottom = 0.044000003
+anchor_right = 0.1
+anchor_bottom = 0.083000004
+offset_bottom = 0.2559967
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_type_variation = &"FlatButton"

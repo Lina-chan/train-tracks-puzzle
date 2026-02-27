@@ -9,40 +9,48 @@ script = ExtResource("1_h2yge")
 
 [node name="Undo" parent="." unique_id=1783671801 instance=ExtResource("3_h2yge")]
 anchors_preset = -1
-anchor_left = 0.56200004
-anchor_top = 0.93500006
-anchor_right = 0.56200004
-anchor_bottom = 0.93500006
-offset_left = -63.360046
-offset_top = -25.200073
-offset_right = 64.63995
-offset_bottom = 24.799927
+anchor_left = 0.70000005
+anchor_top = 0.91800004
+anchor_right = 0.70000005
+anchor_bottom = 0.91800004
+offset_left = -64.00003
+offset_top = -25.024048
+offset_right = 63.99997
+offset_bottom = 24.975952
 text = "Undo
 "
 
 [node name="Reset" parent="." unique_id=1568534931 instance=ExtResource("3_h2yge")]
 anchors_preset = -1
-anchor_left = 0.437
-anchor_top = 0.93500006
-anchor_right = 0.437
-anchor_bottom = 0.93500006
-offset_left = -63.359985
-offset_top = -25.200073
-offset_right = 64.640015
-offset_bottom = 24.799927
+anchor_left = 0.3
+anchor_top = 0.91700006
+anchor_right = 0.3
+anchor_bottom = 0.91700006
+offset_left = -64.0
+offset_top = -24.256042
+offset_right = 64.0
+offset_bottom = 25.743958
 text = "Reset
 "
 
 [node name="LevelSpace" parent="." unique_id=1805947939 instance=ExtResource("2_h2yge")]
-anchor_left = 0.5
-anchor_top = 0.44400004
-anchor_right = 0.5
-offset_left = -319.5
-offset_top = -319.68002
-offset_right = 319.5
-offset_bottom = 319.31998
+anchor_left = 0.012
+anchor_top = 0.010000001
+offset_left = -7.6800003
+offset_top = -7.6800003
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1004820363]
+z_index = -2
+anchors_preset = -1
+anchor_right = 0.1
+anchor_bottom = 0.1
+offset_top = 632.0
+offset_right = 576.0
+offset_bottom = 691.2
+mouse_filter = 2
+color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
 
 [connection signal="pressed" from="Undo" to="LevelSpace" method="_on_undo_pressed"]
 [connection signal="pressed" from="Reset" to="LevelSpace" method="_on_reset_pressed"]

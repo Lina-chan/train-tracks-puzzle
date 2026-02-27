@@ -3,12 +3,11 @@ extends GridContainer
 signal puzzle_solved
 signal constraints_updated(row_counts: Array[int], col_counts: Array[int])
 
-
 var cell_scene : PackedScene = load("res://grid_cell.tscn")
 
-@export var _level: PuzzleLevel
-var _cells: Array = []          # 2-D: _cells[col][row] → GridCell
-var _undo_stack: Array = []     # each entry: Array[Vector2i] of toggled positions
+@export var current_level: PuzzleLevel
+var cells: Array = []          # 2-D: cells[col][row] → GridCell
+var undo_stack: Array = []     # each entry: Array[Vector2i] of toggled positions
 
 func _ready() -> void:
 	pass
@@ -16,27 +15,14 @@ func _ready() -> void:
 ## Load and display a new puzzle level. Clears whatever was showing before.
 func load_level(level: PuzzleLevel) -> void:
 	#assert(level.validate(), "Invalid PuzzleLevel resource.")
-	_level = level
-	_undo_stack.clear()
-	_build_grid()
-	#_emit_constraints()
-
-
-## Undo the last player move (does nothing if there's nothing to undo).
-func undo() -> void:
-	if _undo_stack.is_empty():
-		return
-	var last_move: Array = _undo_stack.pop_back()
-	for pos in last_move:
-		var cell: GridCell = _get_cell(pos.x, pos.y)
-		cell.set_track_silent()
-	#TODO make undo work
-	#_emit_constraints()
-
+	current_level = level
+	undo_stack.clear()
+	build_grid()
+		
 
 ## Reset all cells to level start.
 func reset_puzzle() -> void:
-	load_level(_level)
+	load_level(current_level)
 
 ### Returns true if the current board state satisfies all constraints AND
 ### there is a continuous path of track cells from A to B.
@@ -46,81 +32,119 @@ func reset_puzzle() -> void:
 
 # ── Grid construction ─────────────────────────────────────────────────────────
 
-func _build_grid() -> void:
-
+func build_grid() -> void:
 	for child in self.get_children():
 		child.queue_free()
-	_cells.clear()
+	cells.clear()
 
-	self.columns = _level.columns
+	self.columns = current_level.columns
 
 	# Allocate 2-D array
-	_cells.resize(_level.columns)
+	cells.resize(current_level.columns)
 	
-	for col in range(_level.columns):
-		_cells[col] = []
-		_cells[col].resize(_level.rows)
+	for col in range(current_level.columns):
+		cells[col] = []
+		cells[col].resize(current_level.rows)
 
 	var fixed_set: Dictionary = {}
-	for pos in _level.fixed_cells:
-		fixed_set[pos] = true
-
-	for row in range(_level.rows):
-		for col in range(_level.columns):
+	for i in range(len(current_level.fixed_cells_pos)):
+		print(current_level.fixed_cells_pos[i], current_level.fixed_tracks[i])
+		fixed_set.get_or_add(current_level.fixed_cells_pos[i], current_level.fixed_tracks[i])
+	for row in range(current_level.rows):
+		for col in range(current_level.columns):
 			var cell: GridCell = cell_scene.instantiate()
+			cell.cell_toggled.connect(_on_cell_toggled)
+			cell.cell_changed.connect(_on_cell_changed)
 			var pos := Vector2i(col, row)
 			var locked: bool = fixed_set.has(pos)
-			cell.setup(pos, locked, 0)
+			if locked:
+				cell.setup(pos, locked, fixed_set.get_or_add(pos))
+			else:
+				cell.setup(pos, locked)
 			self.add_child(cell)
-			_cells[col][row] = cell
+			cells[col][row] = cell
 
-
+@export var fixed_cells_pos: Array[Vector2i] = []
+@export var fixed_tracks: Array[String] = []
 # ── Event handling ────────────────────────────────────────────────────────────
 
-func _on_cell_toggled(cell: GridCell, _is_on: bool) -> void:
+func _on_cell_toggled(cell: GridCell):
 	# Record this toggle for undo
-	_undo_stack.push_back([cell.grid_pos])
-	# _emit_constraints()
+	var last_move = { 
+		"pos"  : cell.grid_pos,
+		"current_state" : cell.current_state,
+		"current_track" : cell.current_track
+	}
+	undo_stack.push_back(last_move)
+	
+
+func get_cell(col: int, row: int) -> GridCell:
+	return cells[col][row]
+
+## Undo the last player move (does nothing if there's nothing to undo).
+func undo() -> void:
+	if undo_stack.is_empty():
+		return
+	var last_move: Dictionary = undo_stack.pop_back()
+	#print("\n new undo")
+	#print("undo stack ", undo_stack)
+	#print("undo target ",last_move["pos"], ", state ", last_move["current_state"], ", track ", last_move["current_track"])
+	var cell: GridCell = get_cell(last_move["pos"][0],last_move["pos"][1])
+	#print("during undo ",cell.grid_pos, ", state ",  cell.current_state, ", track ", cell.current_state)
+	cell.current_state = last_move["current_state"]
+	cell.current_track = last_move["current_track"]
+	cell.refresh_visual()
+	#print("after undo ",cell.grid_pos, ", state ",  cell.current_state, ", track ", cell.current_state)
+	constraints_updated.emit(get_col_counts(),get_row_counts())
+	_on_cell_changed(last_move["pos"])
+
+func _on_cell_changed(_pos) -> void:
+	print(_pos)
+	constraints_updated.emit(get_col_counts(),get_row_counts())
 	#if check_solution():
 	#	puzzle_solved.emit()
+	pass
 
-func _get_cell(col: int, row: int) -> GridCell:
-	return _cells[col][row]
+func get_row_counts() -> Array[Dictionary]:
+	var counts: Array[Dictionary] = []
+	counts.resize(current_level.rows)
+	for row in range(current_level.rows):
+		var tracks	:= 0
+		var nulls	:= 0
+		for col in range(current_level.columns):
+			match cells[col][row].is_track :
+				1:
+					tracks += 1
+				-1:
+					nulls += 1
+		counts[row] = {"tracks" = tracks, "nulls" = nulls,"sum" = tracks + nulls}
+	return counts
 
-# ── Constraint helpers ────────────────────────────────────────────────────────
 
-#func _get_row_counts() -> Array[int]:
-	#var counts: Array[int] = []
-	#counts.resize(_level.rows)
-	#for row in range(_level.rows):
-		#var n := 0
-		#for col in range(_level.columns):
-			#if _cells[col][row].is_track:
-				#n += 1
-		#counts[row] = n
-	#return counts
-
-
-#func _get_col_counts() -> Array[int]:
-	#var counts: Array[int] = []
-	#counts.resize(_level.columns)
-	#for col in range(_level.columns):
-		#var n := 0
-		#for row in range(_level.rows):
-			#if _cells[col][row].is_track:
-				#n += 1
-		#counts[col] = n
-	#return counts
+func get_col_counts() -> Array[Dictionary]:
+	var counts: Array[Dictionary] = []
+	counts.resize(current_level.rows)
+	for col in range(current_level.columns):
+		var tracks	:= 0
+		var nulls	:= 0
+		for row in range(current_level.rows):
+			match cells[col][row].is_track :
+				1:
+					tracks += 1
+				-1:
+					nulls += 1
+		counts[col] = {"tracks" = tracks, "nulls" = nulls,"sum" = tracks + nulls}
+	return counts
 
 
 #func _constraints_satisfied() -> bool:
 	#var row_counts := _get_row_counts()
 	#var col_counts := _get_col_counts()
-	#for row in range(_level.rows):
-		#if row_counts[row] != _level.row_clues[row]:
+	#for row in range(current_level.rows):
+		#if row_counts[row] != current_level.row_clues[row]:
 			#return false
-	#for col in range(_level.columns):
-		#if col_counts[col] != _level.col_clues[col]:
+	#for col in range(current_level.columns):
+		#if col_counts[col] != current_level.col_clues[col]:
 			#return false
 	#return true
 
@@ -135,9 +159,9 @@ func _get_cell(col: int, row: int) -> GridCell:
 ### point_b. Diagonal connections are NOT allowed (tracks are orthogonal).
 #func _path_exists() -> bool:
 	#var start := PuzzleLevel.edge_point_to_cell(
-		#_level.point_a, _level.columns, _level.rows)
+		#current_level.point_a, current_level.columns, current_level.rows)
 	#var goal  := PuzzleLevel.edge_point_to_cell(
-		#_level.point_b, _level.columns, _level.rows)
+		#current_level.point_b, current_level.columns, current_level.rows)
 #
 	#if not _cell_is_track(start) or not _cell_is_track(goal):
 		#return false
@@ -165,11 +189,11 @@ func _get_cell(col: int, row: int) -> GridCell:
 #func _cell_is_track(pos: Vector2i) -> bool:
 	#if not _in_bounds(pos):
 		#return false
-	#return _cells[pos.x][pos.y].is_track
+	#return cells[pos.x][pos.y].is_track
 #
 #
 #func _in_bounds(pos: Vector2i) -> bool:
-	#return pos.x >= 0 and pos.x < _level.columns and pos.y >= 0 and pos.y < _level.rows
+	#return pos.x >= 0 and pos.x < current_level.columns and pos.y >= 0 and pos.y < current_level.rows
 
 
 #func _on_constraints_updated(row_counts: Array[int], col_counts: Array[int]) -> void:

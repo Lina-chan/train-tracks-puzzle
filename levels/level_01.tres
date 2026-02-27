@@ -6,6 +6,9 @@
 script = ExtResource("1_rmrk3")
 row_clues = Array[int]([8, 5, 4, 3, 2, 1, 2, 4])
 col_clues = Array[int]([3, 4, 4, 1, 3, 5, 6, 3])
+columns = 8
+rows = 8
 point_a = 2
-fixed_cells = Array[Vector2i]([Vector2i(1, 1)])
+fixed_cells_pos = Array[Vector2i]([Vector2i(0, 2), Vector2i(2, 2), Vector2i(7, 7)])
+fixed_tracks = Array[String](["MH", "MV", "LD"])
 metadata/_custom_type_script = "uid://bj2vdu2v6220f"

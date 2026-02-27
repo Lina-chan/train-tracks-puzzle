@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://ch3sb7b1ynumr"]
+
+[ext_resource type="Script" uid="uid://b2riscjqblnyc" path="res://level_space.gd" id="1_eyqmn"]
+[ext_resource type="Script" uid="uid://bg2qde7c0gl7j" path="res://panel_columns.gd" id="2_eh0pm"]
+[ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://puzzle_grid.gd" id="2_eyqmn"]
+[ext_resource type="Script" uid="uid://c7lhhlfbhxdoi" path="res://panel_rows.gd" id="3_1osyp"]
+[ext_resource type="PackedScene" uid="uid://c208mpxub1686" path="res://grid_cell.tscn" id="3_eh0pm"]
+[ext_resource type="Script" uid="uid://doj7q4cbiuy0v" path="res://panel_path_start.gd" id="4_44yly"]
+[ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://panel_path_end.gd" id="5_1d0uc"]
+
+[node name="LevelSpace" type="Control" unique_id=1805947939]
+layout_mode = 3
+anchor_right = 0.25
+anchor_bottom = 0.44400004
+offset_bottom = 0.3199768
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_eyqmn")
+
+[node name="PuzzleGrid" type="GridContainer" parent="." unique_id=376314476]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.90000004
+anchor_bottom = 0.90000004
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+script = ExtResource("2_eyqmn")
+
+[node name="GridCell" parent="PuzzleGrid" unique_id=490602059 instance=ExtResource("3_eh0pm")]
+layout_mode = 2
+
+[node name="PanelColumns" type="GridContainer" parent="." unique_id=489587041]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_right = 0.90000004
+anchor_bottom = 0.1
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("2_eh0pm")
+
+[node name="PanelRows" type="GridContainer" parent="." unique_id=837233305]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90000004
+anchor_top = 0.1
+anchor_right = 1.0
+anchor_bottom = 0.90000004
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("3_1osyp")
+
+[node name="PanelPathStart" type="GridContainer" parent="." unique_id=289789224]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.1
+anchor_right = 0.1
+anchor_bottom = 0.90000004
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("4_44yly")
+
+[node name="PanelPathEnd" type="GridContainer" parent="." unique_id=2089724368]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.90000004
+anchor_right = 0.90000004
+anchor_bottom = 1.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("5_1d0uc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2026196718]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.1
+anchor_bottom = 0.1
+color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1325549751]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.90000004
+anchor_right = 0.1
+anchor_bottom = 1.0
+color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=91173075]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90000004
+anchor_top = 0.90000004
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1040473431]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90000004
+anchor_right = 1.0
+anchor_bottom = 0.1
+color = Color(0.1882353, 0.019607844, 0.12941177, 1)
