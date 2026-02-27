@@ -1,44 +1,22 @@
-## PuzzleLevel.gd
-## A Resource that defines a single puzzle level.
-## Create instances of this in the Godot editor or via code and pass to PuzzleGrid.
 class_name PuzzleLevel
 extends Resource
 
 ## Grid dimensions
-@export var columns: int = 8
-@export var rows: int = 8
 
-## Clue numbers shown beside each row (top to bottom).
-## Must have exactly `rows` entries.
+
 @export var row_clues: Array[int] = []
-
-## Clue numbers shown above each column (left to right).
-## Must have exactly `columns` entries.
 @export var col_clues: Array[int] = []
 
-## Entry point A — given as Vector2i(col, row).
-## Use col = -1 for left edge, col = columns for right edge,
-## row = -1 for top edge, row = rows for bottom edge.
-@export var point_a: int = 1
+@export var columns: int = len(col_clues)
+@export var rows: int = len(row_clues)
 
-## Exit point B — same coordinate convention as point_a.
-@export var point_b: int = 7
+@export var point_a: int = 1 #vertical position
+@export var point_b: int = 7 #horisontal position
 
 ## Pre-placed (locked) track cells. Array of Vector2i(col, row).
 ## These cells are always ON and cannot be toggled by the player.
-@export var fixed_cells: Array[Vector2i] = []
-
-
-## Validates that the level definition is internally consistent.
-func validate() -> bool:
-	if row_clues.size() != rows:
-		push_error("PuzzleLevel: row_clues count (%d) != rows (%d)" % [row_clues.size(), rows])
-		return false
-	if col_clues.size() != columns:
-		push_error("PuzzleLevel: col_clues count (%d) != columns (%d)" % [col_clues.size(), columns])
-		return false
-	return true
-
+@export var fixed_cells_pos: Array[Vector2i] = []
+@export var fixed_tracks: Array[String] = []
 
 ## Returns the grid cell (Vector2i) that point_a or point_b enters from.
 ## For example, a point on the top edge (row = -1) enters cell (col, 0).
