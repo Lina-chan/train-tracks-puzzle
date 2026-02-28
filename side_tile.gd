@@ -1,8 +1,10 @@
 class_name SideTile
 extends Label
 
+@onready var background = $Background
+
 func _ready() -> void:
 	pass
 
 func _change_color(color : String) -> void:
-	$Background.set_color(color)
+	background.set_color(color)

@@ -18,7 +18,7 @@ func load_level(level: PuzzleLevel) -> void:
 	current_level = level
 	undo_stack.clear()
 	build_grid()
-		
+	constraints_updated.emit(get_row_counts(),get_col_counts())
 
 ## Reset all cells to level start.
 func reset_puzzle() -> void:
@@ -99,8 +99,7 @@ func undo() -> void:
 	_on_cell_changed(last_move["pos"])
 
 func _on_cell_changed(_pos) -> void:
-	print(_pos)
-	constraints_updated.emit(get_col_counts(),get_row_counts())
+	constraints_updated.emit(get_row_counts(),get_col_counts())
 	#if check_solution():
 	#	puzzle_solved.emit()
 	pass

@@ -1,22 +1,19 @@
 class_name PuzzleLevel
 extends Resource
 
-## Grid dimensions
+@export var row_clues: 	Array[int] = []
+@export var col_clues: 	Array[int] = []
 
+@export var columns: 	int = len(col_clues)
+@export var rows: 		int = len(row_clues)
 
-@export var row_clues: Array[int] = []
-@export var col_clues: Array[int] = []
-
-@export var columns: int = len(col_clues)
-@export var rows: int = len(row_clues)
-
-@export var point_a: int = 1 #vertical position
-@export var point_b: int = 7 #horisontal position
+@export var point_a: 	int = 1 #vertical position
+@export var point_b: 	int = 7 #horisontal position
 
 ## Pre-placed (locked) track cells. Array of Vector2i(col, row).
 ## These cells are always ON and cannot be toggled by the player.
-@export var fixed_cells_pos: Array[Vector2i] = []
-@export var fixed_tracks: Array[String] = []
+@export var fixed_cells_pos: 	Array[Vector2i] = []
+@export var fixed_tracks: 		Array[String] = []
 
 ## Returns the grid cell (Vector2i) that point_a or point_b enters from.
 ## For example, a point on the top edge (row = -1) enters cell (col, 0).
