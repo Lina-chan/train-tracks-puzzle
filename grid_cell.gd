@@ -30,7 +30,8 @@ var image_dict =  {
 }
 
 func _ready() -> void:
-	self.texture_normal  = image_dict["empty"]
+	pass
+	#self.texture_normal  = image_dict["empty"]
 
 ## Called by PuzzleGrid to set up this cell on load.
 func setup(pos: Vector2i, locked: bool, track : String = "LD") -> void:

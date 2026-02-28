@@ -24,9 +24,10 @@ script = ExtResource("1_emsxx")
 [node name="Background" type="ColorRect" parent="." unique_id=608544692]
 z_index = -1
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_right = 32.210003
+anchor_bottom = 0.282
+offset_bottom = 0.036989212
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19008815, 0.020777082, 0.12961978, 1)
