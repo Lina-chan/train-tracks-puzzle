@@ -5,10 +5,11 @@
 [node name="SideTile" type="Label" unique_id=1434826124]
 custom_minimum_size = Vector2(1, 1)
 anchors_preset = -1
-anchor_right = 0.156
-anchor_bottom = 0.27800003
-offset_right = -99.68001
-offset_bottom = -100.16002
+anchor_right = 0.1
+anchor_bottom = 0.083000004
+offset_left = -0.42000532
+offset_right = -32.21
+offset_bottom = -31.744003
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -20,14 +21,15 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 script = ExtResource("1_emsxx")
+metadata/_edit_group_ = true
 
 [node name="Background" type="ColorRect" parent="." unique_id=608544692]
 z_index = -1
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 32.210003
-anchor_bottom = 0.282
-offset_bottom = 0.036989212
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19008815, 0.020777082, 0.12961978, 1)

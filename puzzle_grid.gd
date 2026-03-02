@@ -9,6 +9,40 @@ var cell_scene : PackedScene = load("res://grid_cell.tscn")
 var cells: Array = []          # 2-D: cells[col][row] → GridCell
 var undo_stack: Array = []     # each entry: Array[Vector2i] of toggled positions
 
+# Tile type enum
+enum TileType {
+	EMPTY,
+	MIDDLE_H,   	# ── left <-> right
+	MIDDLE_V,     	# │  top  <-> bottom
+	RIGHT_UP,     	# ╰  top  <-> right
+	LEFT_UP,     	# ╯  top  <-> left
+	RIGHT_DOWN,     # ╭  bottom <-> right
+	LEFT_DOWN,     	# ╮  bottom <-> left
+}
+
+# Direction indices used throughout this system
+enum Dir { UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3 }
+
+# Socket values: true = rail present on this side, false = no rail
+# sockets[TileType][Dir] -> bool
+const SOCKETS: Dictionary = {
+	TileType.EMPTY:      	[false, false, false, false],
+	TileType.MIDDLE_H: 		[false, true,  false, true ],
+	TileType.MIDDLE_V:   	[true,  false, true,  false],
+	TileType.RIGHT_UP:   	[true,  true,  false, false],
+	TileType.LEFT_UP:   	[true,  false, false, true ],
+	TileType.RIGHT_DOWN:   	[false, true,  true,  false],
+	TileType.LEFT_DOWN:   	[false, false, true,  true ],
+}
+
+# Opposite direction lookup (used to find the socket that must match)
+const OPPOSITE: Dictionary = {
+	Dir.UP:    	Dir.DOWN,
+	Dir.RIGHT:	Dir.LEFT,
+	Dir.DOWN:	Dir.UP,
+	Dir.LEFT:	Dir.RIGHT,
+}
+
 func _ready() -> void:
 	pass
 
@@ -48,7 +82,6 @@ func build_grid() -> void:
 
 	var fixed_set: Dictionary = {}
 	for i in range(len(current_level.fixed_cells_pos)):
-		print(current_level.fixed_cells_pos[i], current_level.fixed_tracks[i])
 		fixed_set.get_or_add(current_level.fixed_cells_pos[i], current_level.fixed_tracks[i])
 	for row in range(current_level.rows):
 		for col in range(current_level.columns):
@@ -135,6 +168,12 @@ func get_col_counts() -> Array[Dictionary]:
 		counts[col] = {"tracks" = tracks, "nulls" = nulls,"sum" = tracks + nulls}
 	return counts
 
+func can_connect(tile_a: TileType, dir: int, tile_b: TileType) -> bool:
+	var socket_a: bool = SOCKETS[tile_a][dir]
+	var socket_b: bool = SOCKETS[tile_b][OPPOSITE[dir]]
+	return socket_a == socket_b
+	
+	
 
 #func _constraints_satisfied() -> bool:
 	#var row_counts := _get_row_counts()
