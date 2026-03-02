@@ -24,15 +24,6 @@ func generate_hud(nrows, row_clues) -> void:
 		self.add_child(new_tile)
 		tiles[i] = new_tile
 
-func _on_constraints_updated(_row_counts: Array[Dictionary], _col_counts: Array[Dictionary]) -> void:
+func _on_constraints_updated(_row_counts: Array[String], _col_counts: Array[String]) -> void:
 	for i in range(ntiles):
-		var current_tile = tiles[i]
-		var row_count =  _row_counts[i]
-		if row_count["sum"] > ntiles:
-			current_tile._change_color("red")
-		else:
-			if row_count["tracks"] == clues[i]:
-				current_tile._change_color("green")
-			else:
-				current_tile._change_color("300521")
-		
+		tiles[i]._change_color(_row_counts[i])
