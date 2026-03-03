@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_6exii")
+columns = null
+rows = null
 metadata/_custom_type_script = "uid://bj2vdu2v6220f"

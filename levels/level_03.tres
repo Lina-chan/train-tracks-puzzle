@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://d1px8wxflgoat"]
+
+[ext_resource type="Script" uid="uid://bj2vdu2v6220f" path="res://puzzle_level.gd" id="1_r0qmw"]
+
+[resource]
+script = ExtResource("1_r0qmw")
+columns = null
+rows = null
+point_a_pos = Vector2i(0, 1)
+point_b_pos = Vector2i(0, 1)
+metadata/_custom_type_script = "uid://bj2vdu2v6220f"

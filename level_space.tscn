@@ -4,8 +4,12 @@
 [ext_resource type="Script" uid="uid://bg2qde7c0gl7j" path="res://panel_columns.gd" id="2_eh0pm"]
 [ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://puzzle_grid.gd" id="2_eyqmn"]
 [ext_resource type="Script" uid="uid://c7lhhlfbhxdoi" path="res://panel_rows.gd" id="3_1osyp"]
+[ext_resource type="PackedScene" uid="uid://c208mpxub1686" path="res://grid_cell.tscn" id="3_44yly"]
+[ext_resource type="Resource" uid="uid://b48xbeo2c2f8p" path="res://levels/level_01.tres" id="3_eh0pm"]
+[ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://solution_checker.tscn" id="4_1osyp"]
 [ext_resource type="Script" uid="uid://doj7q4cbiuy0v" path="res://panel_path_start.gd" id="4_44yly"]
 [ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://panel_path_end.gd" id="5_1d0uc"]
+[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://states.tscn" id="6_1d0uc"]
 
 [node name="LevelSpace" type="Control" unique_id=1805947939]
 layout_mode = 3
@@ -19,7 +23,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("1_eyqmn")
 
-[node name="PuzzleGrid" type="GridContainer" parent="." unique_id=376314476]
+[node name="PuzzleGrid" type="GridContainer" parent="." unique_id=376314476 node_paths=PackedStringArray("states_component")]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 1
 anchors_preset = -1
@@ -32,6 +36,15 @@ theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 2
 script = ExtResource("2_eyqmn")
+cell_scene = ExtResource("3_44yly")
+current_level = ExtResource("3_eh0pm")
+states_component = NodePath("States")
+
+[node name="SolutionChecker" parent="PuzzleGrid" unique_id=1998198097 node_paths=PackedStringArray("puzzle_grid") instance=ExtResource("4_1osyp")]
+puzzle_grid = NodePath("..")
+current_level = ExtResource("3_eh0pm")
+
+[node name="States" parent="PuzzleGrid" unique_id=128884519 instance=ExtResource("6_1d0uc")]
 
 [node name="PanelColumns" type="GridContainer" parent="." unique_id=489587041]
 layout_mode = 1
@@ -109,3 +122,4 @@ color = Color(0.1882353, 0.019607844, 0.12941177, 1)
 
 [connection signal="constraints_updated" from="PuzzleGrid" to="PanelColumns" method="_on_constraints_updated"]
 [connection signal="constraints_updated" from="PuzzleGrid" to="PanelRows" method="_on_constraints_updated"]
+[connection signal="puzzle_solved" from="PuzzleGrid" to="." method="_on_puzzle_solved"]
