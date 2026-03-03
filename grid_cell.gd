@@ -5,18 +5,16 @@ extends TextureButton
 signal cell_toggled(cell: GridCell, is_on: bool)
 signal cell_changed(pos: Vector2i)
 
+@export var states_component: States
+
 ## Grid coordinate of this cell.
 var grid_pos: Vector2i = Vector2i.ZERO
 
 @export var is_locked: bool = false
-@export var is_track: int = 0
+@export var is_track: bool = false
 
-enum TileState {EMPTY, NOT_EMPTY, TRACK, INVALID}
-@export var current_state = TileState.EMPTY
-
-enum TrackState {LD, LU, MH, MV, RD, RU}
-var TrackStateLocs = ["left_down","left_up","middle_h", "middle_v","right_up","right_down"]
-@export var current_track = TrackState.LD
+@export var current_state = states_component.TileState.EMPTY
+@export var current_track = states_component.TrackState.LD
 
 var image_dict =  {
 	"left_down"		:	preload("res://assets/left_down.png"),
@@ -30,72 +28,45 @@ var image_dict =  {
 	"invalid"		:	preload("res://assets/invalid.png"),
 }
 
-# Tile type enum
-enum TileType {
-	EMPTY,
-	MIDDLE_H,   	# ── left <-> right
-	MIDDLE_V,     	# │  top  <-> bottom
-	RIGHT_UP,     	# ╰  top  <-> right
-	LEFT_UP,     	# ╯  top  <-> left
-	RIGHT_DOWN,     # ╭  bottom <-> right
-	LEFT_DOWN,     	# ╮  bottom <-> left
-}
-
-# Direction indices used throughout this system
-enum Dir { UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3 }
-
-# Socket values: true = rail present on this side, false = no rail
-# sockets[TileType][Dir] -> bool
-const SOCKETS: Dictionary = {
-	TileType.EMPTY:      	[false, false, false, false],
-	TileType.MIDDLE_H: 		[false, true,  false, true ],
-	TileType.MIDDLE_V:   	[true,  false, true,  false],
-	TileType.RIGHT_UP:   	[true,  true,  false, false],
-	TileType.LEFT_UP:   	[true,  false, false, true ],
-	TileType.RIGHT_DOWN:   	[false, true,  true,  false],
-	TileType.LEFT_DOWN:   	[false, false, true,  true ],
-}
-
-# Opposite direction lookup (used to find the socket that must match)
-const OPPOSITE: Dictionary = {
-	Dir.UP:    	Dir.DOWN,
-	Dir.RIGHT:	Dir.LEFT,
-	Dir.DOWN:	Dir.UP,
-	Dir.LEFT:	Dir.RIGHT,
-}
-
 func _ready() -> void:
 	pass
-	#self.texture_normal  = image_dict["empty"]
 
 ## Called by PuzzleGrid to set up this cell on load.
-func setup(pos: Vector2i, locked: bool, track : String = "LD") -> void:
+func setup(pos: Vector2i, locked: bool, track: int) -> void:
 	grid_pos  = pos
 	is_locked = locked
 	if is_locked:
 		is_track  		= locked
-		current_state 	= TileState.TRACK
-		current_track 	= TrackState[track]
+		current_state 	= states_component.TileState.TRACK
+		@warning_ignore("int_as_enum_without_cast")
+		current_track 	= track 
 	else:
-		current_state 	= TileState.EMPTY
-		current_track 	= TrackState.LD
+		current_state 	= states_component.TileState.EMPTY
+		current_track 	= states_component.TrackState.NA
 	refresh_visual()
 
 
 func refresh_visual() -> void:
 	match current_state:
-		TileState.EMPTY:
-			self.is_track = 0
+		states_component.TileState.EMPTY:
+			is_track = 0
+			current_track = states_component.TrackState.NA
 			self.setTile("empty")
-		TileState.NOT_EMPTY:
-			self.is_track = 0
+		states_component.TileState.NOT_EMPTY:
+			is_track = 0
+			current_track = states_component.TrackState.NA
 			self.setTile("not_empty")
-		TileState.INVALID:
-			self.is_track = -1
+		states_component.TileState.INVALID:
+			is_track = 0
+			current_track = states_component.TrackState.NA
 			self.setTile("invalid")
-		TileState.TRACK:
-			self.is_track = 1
-			self.setTile(TrackStateLocs[current_track])
+		states_component.TileState.TRACK:
+			is_track = 1
+			if current_track == states_component.TrackState.NA:
+				current_track = states_component.TrackState.LD
+			self.setTile(states_component.track_state_name(current_track))
+	var txt = states_component.tile_state_name(current_state) +"\n"+ states_component.track_state_name(current_track)
+	$Label.set_text(txt)
 		
 func _on_Button_gui_input(event):
 	if event is InputEventMouseButton:
@@ -108,21 +79,28 @@ func toggle_track() -> void:
 	if not is_locked:
 		cell_toggled.emit(self)
 		match current_state:
-			TileState.EMPTY:
-				current_state = TileState.NOT_EMPTY
-			TileState.NOT_EMPTY:
-				current_state = TileState.TRACK
-			TileState.TRACK:
+			states_component.TileState.EMPTY:
+				current_state = states_component.TileState.NOT_EMPTY
+			states_component.TileState.NOT_EMPTY:
+				current_state = states_component.TileState.TRACK
+			states_component.TileState.TRACK:
 				@warning_ignore("int_as_enum_without_cast")
-				current_track = (current_track + 1) % TrackState.size()
+				current_track = (current_track + 1) % (states_component.TrackState.size()-1)
 		refresh_visual()
 		cell_changed.emit(self.grid_pos)
 
 func toggle_cell_mode() -> void:
 	if not is_locked:
 		cell_toggled.emit(self)
-		@warning_ignore("int_as_enum_without_cast")
-		current_state = (current_state + 1) % TileState.size()
+		match current_state:
+			states_component.TileState.EMPTY:
+				current_state = states_component.TileState.INVALID
+			states_component.TileState.NOT_EMPTY:
+				current_state = states_component.TileState.INVALID
+			states_component.TileState.TRACK:
+				current_state = states_component.TileState.INVALID
+			states_component.TileState.INVALID:
+				current_state = states_component.TileState.EMPTY
 		refresh_visual()
 		cell_changed.emit(self.grid_pos)
 

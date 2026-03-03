@@ -1,5 +1,7 @@
 extends Control
 
+signal puzzle_solved()
+
 @export var _level_name = "level_01"
 
 @onready var puzzle_grid = $PuzzleGrid
@@ -28,7 +30,11 @@ func _on_undo_pressed() -> void:
 func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
-func _on_update_hud(row_counts, col_counts) -> void:
-	# Update your row/col label colors here
-	row_counts + col_counts
-	pass
+#func _on_update_hud(row_counts, col_counts) -> void:
+	## Update your row/col label colors here
+	#row_counts + col_counts
+	#pass
+
+
+func _on_puzzle_solved() -> void:
+	puzzle_solved.emit()

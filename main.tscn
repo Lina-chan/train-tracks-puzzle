@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bxbjl5g4437hm" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://ui_button.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://03y1kffncexy" path="res://win_screen.tscn" id="4_1bvp3"]
 
 [node name="Main" type="Node" unique_id=184205993]
 script = ExtResource("1_h2yge")
@@ -52,5 +53,11 @@ offset_bottom = 691.2
 mouse_filter = 2
 color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
 
+[node name="WinScreen" parent="." unique_id=1328778306 instance=ExtResource("4_1bvp3")]
+visible = false
+z_index = 1
+
 [connection signal="pressed" from="Undo" to="LevelSpace" method="_on_undo_pressed"]
 [connection signal="pressed" from="Reset" to="LevelSpace" method="_on_reset_pressed"]
+[connection signal="puzzle_solved" from="LevelSpace" to="." method="_on_puzzle_solved"]
+[connection signal="restart" from="WinScreen" to="." method="_on_win_screen_restart"]
