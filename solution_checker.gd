@@ -45,6 +45,11 @@ func _ready() -> void:
 	else:
 		puzzle_grid = parent
 
+func sum(arr:Array):
+	var result = 0
+	for i in arr:
+		result+=i
+	return result
 
 func get_row_constraints() -> Array[String]:
 	current_level = puzzle_grid.current_level
@@ -63,7 +68,7 @@ func get_row_constraints() -> Array[String]:
 					nulls += 1
 				states_component.TileState.NOT_EMPTY:
 					not_nulls += 1
-		if  tracks + not_nulls < current_level.col_clues[row] - nulls:  #TODO - correct logic
+		if  tracks > current_level.row_clues[row]:  #TODO - correct logic
 			row_colors[row] = ("red")
 		else:
 			if tracks == current_level.row_clues[row]:
@@ -91,7 +96,7 @@ func get_col_constraints() -> Array[String]:
 					nulls += 1
 				states_component.TileState.NOT_EMPTY:
 					not_nulls += 1
-		if  tracks + not_nulls < current_level.col_clues[col] - nulls: #TODO - correct logic
+		if  tracks > current_level.col_clues[col]: #TODO - correct logic
 			col_colors[col] = ("red")
 		else:
 			if tracks == current_level.col_clues[col]:
@@ -143,7 +148,6 @@ func path_exists() -> bool:
 		return false
 	var came_from: Dir = Dir.LEFT
 	var current: Vector2i = current_level.start
-	print(current)
 	var visited: Array[Vector2i] = []
 	visited.clear()
 	while true:
@@ -153,11 +157,11 @@ func path_exists() -> bool:
 		visited.append(current)
 		if current == current_level.goal:
 			print("Goal reached")
-			return true
+			if len(visited) == sum(current_level.col_clues):
+				return true
 		var tile: = puzzle_grid.get_cell(current.x, current.y)
 		var exit: int = exit_dir(tile.current_track, came_from)
 		if exit == came_from:
-			print(current)
 			print("Connect to start")
 			return false
 		if exit == -1:

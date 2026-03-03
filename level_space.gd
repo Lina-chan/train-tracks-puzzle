@@ -2,7 +2,7 @@ extends Control
 
 signal puzzle_solved()
 
-@export var _level_name = "level_01"
+@export var _level_name = "level_03"
 
 @onready var puzzle_grid = $PuzzleGrid
 @onready var panel_path_start = $PanelPathStart
