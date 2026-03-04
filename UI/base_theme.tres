@@ -1,7 +1,85 @@
 [gd_resource type="Theme" format=3 uid="uid://c51qtjvjwlrp4"]
 
 [ext_resource type="FontVariation" uid="uid://btl3wqn1vby27" path="res://UI/VHS  font var.tres" id="2_l30ol"]
+[ext_resource type="FontFile" uid="uid://4g7gkgyq54y4" path="res://UI/GrapeSoda.ttf" id="2_u2udw"]
+[ext_resource type="FontFile" uid="uid://b42h3ims14lii" path="res://UI/alagard.ttf" id="2_ugxw7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugxw7"]
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l30ol"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_senvt"]
+bg_color = Color(0.6549395, 0.9985942, 0.8937516, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l30ol"]
+bg_color = Color(0.93492043, 0.8166798, 0.3733749, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ugxw7"]
 
 [resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 24
 Button/fonts/font = ExtResource("2_l30ol")
+Button/styles/disabled = SubResource("StyleBoxFlat_ugxw7")
+Button/styles/focus = SubResource("StyleBoxEmpty_l30ol")
+Button/styles/hover = SubResource("StyleBoxFlat_senvt")
+Button/styles/normal = SubResource("StyleBoxFlat_l30ol")
+Button/styles/pressed = SubResource("StyleBoxEmpty_ugxw7")
+GameTitle/base_type = &"Label"
+GameTitle/font_sizes/font_size = 100
+GameTitle/fonts/font = ExtResource("2_u2udw")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/line_spacing = 0
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 0
+Label/constants/shadow_outline_size = 0
+Label/font_sizes/font_size = 16
 Label/fonts/font = ExtResource("2_l30ol")
+Label/styles/focus = null
+Label/styles/normal = null
+LevelName/base_type = &"Label"
+LevelName/colors/font_color = Color(1, 1, 1, 1)
+LevelName/font_sizes/font_size = 34
+LevelName/fonts/font = ExtResource("2_l30ol")
+SideTile/base_type = &"Label"
+SideTile/colors/font_color = Color(1, 1, 1, 1)
+SideTile/font_sizes/font_size = 24
+SideTile/fonts/font = ExtResource("2_l30ol")
+TutorialText/base_type = &"Label"
+TutorialText/colors/font_color = Color(1, 1, 1, 1)
+TutorialText/constants/outline_size = 4
+TutorialText/font_sizes/font_size = 32
+TutorialText/fonts/font = ExtResource("2_ugxw7")

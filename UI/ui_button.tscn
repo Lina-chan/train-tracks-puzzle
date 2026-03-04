@@ -3,11 +3,11 @@
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_mnmeg"]
 
 [node name="UIButton" type="Button" unique_id=1783671801]
-custom_minimum_size = Vector2(30, 8)
+custom_minimum_size = Vector2(200, 20)
 anchors_preset = -1
 anchor_right = 0.2
-anchor_bottom = 0.068
-offset_bottom = -2.2240028
+anchor_bottom = 0.066
+offset_bottom = -0.22399902
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("1_mnmeg")
