@@ -1,10 +1,55 @@
 extends Node
 
+@onready var main_menu: Control = $MainMenu
+@onready var level_menu: Control = $LevelMenu
+@onready var gameplay: Control = $Gameplay
+@onready var win_screen: Control = $WinScreen
+@onready var level_space: VBoxContainer = $Gameplay/HBoxContainer/LevelSpace
+@onready var tutorial: Control = $Tutorial
+@onready var settings: Control = $Settings
+
 func _ready() -> void:
-	pass
+	main_menu.show()
+	gameplay.hide()
+	level_menu.hide()
+	win_screen.hide()
+	tutorial.hide()
+	settings.hide()
 
 func _on_win() -> void:
-	$WinScreen.show()
+	win_screen.show()
 
 func _on_puzzle_solved() -> void:
-	pass # Replace with function body.
+	win_screen.show()
+
+func _on_win_screen_restart() -> void:
+	level_space._on_reset_pressed()
+
+func _on_play() -> void:
+	level_space.load_level("level_01")
+	gameplay.show()
+	main_menu.hide()
+
+func _on_select_level() -> void:
+	level_menu.show()
+	main_menu.hide()
+
+
+func _on_settings() -> void:
+	settings.show()
+	#main_menu.hide()
+
+
+func _on_tutorial() -> void:
+	tutorial.show()
+	main_menu.hide()
+
+func _on_level_selected(level_name: Variant) -> void:
+	level_space.load_level(level_name)
+	main_menu.hide()
+	level_menu.hide()
+	gameplay.show()
+
+func _on_back() -> void:
+	_ready()
+	

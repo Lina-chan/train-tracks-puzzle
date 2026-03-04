@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://03y1kffncexy"]
+
+[ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="1_2lw0x"]
+[ext_resource type="Script" uid="uid://c7lyssp27hvsw" path="res://UI/win_screen.gd" id="1_wmwda"]
+[ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="2_w024j"]
+
+[node name="WinScreen" type="Control" unique_id=1328778306]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wmwda")
+
+[node name="Label" type="Label" parent="." unique_id=790429804]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 640.0
+grow_horizontal = 2
+theme = ExtResource("2_w024j")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Congratulations!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1100153591]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0.5372549, 0.3529412)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=747723853]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 856.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0.5372549, 1)
+
+[node name="StartAgain" parent="." unique_id=1783671801 instance=ExtResource("1_2lw0x")]
+layout_mode = 1
+anchor_left = 0.3
+anchor_top = 0.87500006
+anchor_right = 0.70000005
+anchor_bottom = 0.9791667
+offset_top = -6.1035156e-05
+offset_right = -3.0517578e-05
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Start Again"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="StartAgain" to="." method="_on_start_again_pressed"]
