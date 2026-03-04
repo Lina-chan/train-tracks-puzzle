@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3 uid="uid://btl3wqn1vby27"]
+
+[ext_resource type="FontFile" uid="uid://c8fvh6t5oryku" path="res://UI/vhs-vcr-osd.ttf" id="1_aqdun"]
+
+[resource]
+base_font = ExtResource("1_aqdun")
+spacing_top = -8
+spacing_bottom = -33

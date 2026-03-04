@@ -2,55 +2,165 @@
 
 [ext_resource type="Script" uid="uid://bxbjl5g4437hm" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="2_h2yge"]
-[ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://ui_button.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://03y1kffncexy" path="res://UI/win_screen.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dce6dirbr1ku" path="res://UI/main_menu.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bgxqixwk3n4qs" path="res://UI/level_menu.tscn" id="6_7mycd"]
+[ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="7_272bh"]
+[ext_resource type="FontFile" uid="uid://4g7gkgyq54y4" path="res://UI/GrapeSoda.ttf" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://tutorial.tscn" id="9_kek77"]
 
 [node name="Main" type="Node" unique_id=184205993]
 script = ExtResource("1_h2yge")
 
-[node name="Undo" parent="." unique_id=1783671801 instance=ExtResource("3_h2yge")]
+[node name="Gameplay" type="Control" parent="." unique_id=52384166]
+z_index = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Gameplay" unique_id=1767445289]
+layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.70000005
-anchor_top = 0.91800004
-anchor_right = 0.70000005
-anchor_bottom = 0.91800004
-offset_left = -64.00003
-offset_top = -25.024048
-offset_right = 63.99997
-offset_bottom = 24.975952
-text = "Undo
-"
+anchor_top = 0.064
+anchor_right = 1.0
+anchor_bottom = 0.896
+alignment = 1
 
-[node name="Reset" parent="." unique_id=1568534931 instance=ExtResource("3_h2yge")]
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 0.91700006
-anchor_right = 0.3
-anchor_bottom = 0.91700006
-offset_left = -64.0
-offset_top = -24.256042
-offset_right = 64.0
-offset_bottom = 25.743958
-text = "Reset
-"
+[node name="LevelSpace" parent="Gameplay/HBoxContainer" unique_id=1805947939 instance=ExtResource("2_h2yge")]
+layout_mode = 2
 
-[node name="LevelSpace" parent="." unique_id=1805947939 instance=ExtResource("2_h2yge")]
-anchor_left = 0.012
-anchor_top = 0.010000001
-offset_left = -7.6800003
-offset_top = -7.6800003
-grow_horizontal = 1
-grow_vertical = 1
+[node name="UI" type="Control" parent="Gameplay" unique_id=1401499211]
+layout_mode = 1
+anchor_top = 0.896
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1004820363]
+[node name="UIBackground" type="ColorRect" parent="Gameplay/UI" unique_id=1004820363]
 z_index = -2
-anchors_preset = -1
-anchor_right = 0.1
-anchor_bottom = 0.1
-offset_top = 632.0
-offset_right = 576.0
-offset_bottom = 691.2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
 
-[connection signal="pressed" from="Undo" to="LevelSpace" method="_on_undo_pressed"]
-[connection signal="pressed" from="Reset" to="LevelSpace" method="_on_reset_pressed"]
+[node name="MarginContainer" type="MarginContainer" parent="Gameplay/UI" unique_id=921357104]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 35
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Gameplay/UI/MarginContainer" unique_id=220774526]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Undo" parent="Gameplay/UI/MarginContainer/HBoxContainer" unique_id=1783671801 instance=ExtResource("3_h2yge")]
+layout_mode = 2
+keep_pressed_outside = true
+text = "Undo
+"
+
+[node name="Reset" parent="Gameplay/UI/MarginContainer/HBoxContainer" unique_id=1568534931 instance=ExtResource("3_h2yge")]
+layout_mode = 2
+text = "Reset
+"
+
+[node name="Back" parent="Gameplay/UI/MarginContainer/HBoxContainer" unique_id=366663540 instance=ExtResource("3_h2yge")]
+layout_mode = 2
+text = "Menu
+"
+
+[node name="GameTitle" type="Label" parent="Gameplay" unique_id=103622922]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.065000005
+offset_bottom = -1.0000076
+size_flags_vertical = 0
+theme = ExtResource("7_272bh")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_5vw27")
+theme_override_font_sizes/font_size = 64
+text = "Train Track Puzzle"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+uppercase = true
+
+[node name="Background" type="ColorRect" parent="Gameplay" unique_id=165590102]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+
+[node name="GameTitleBG" type="ColorRect" parent="Gameplay" unique_id=1798113191]
+z_index = -2
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.064
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
+
+[node name="WinScreen" parent="." unique_id=1328778306 instance=ExtResource("4_1bvp3")]
+visible = false
+z_index = 10
+mouse_filter = 2
+
+[node name="MainMenu" parent="." unique_id=1015741394 instance=ExtResource("5_lquwl")]
+visible = false
+mouse_filter = 2
+
+[node name="LevelMenu" parent="." unique_id=147539200 instance=ExtResource("6_7mycd")]
+visible = false
+mouse_filter = 2
+
+[node name="Tutorial" parent="." unique_id=1736162416 instance=ExtResource("9_kek77")]
+visible = false
+
+[node name="Settings" type="Control" parent="." unique_id=1487428968]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="puzzle_solved" from="Gameplay/HBoxContainer/LevelSpace" to="." method="_on_puzzle_solved"]
+[connection signal="pressed" from="Gameplay/UI/MarginContainer/HBoxContainer/Undo" to="Gameplay/HBoxContainer/LevelSpace" method="_on_undo_pressed"]
+[connection signal="pressed" from="Gameplay/UI/MarginContainer/HBoxContainer/Reset" to="Gameplay/HBoxContainer/LevelSpace" method="_on_reset_pressed"]
+[connection signal="pressed" from="Gameplay/UI/MarginContainer/HBoxContainer/Back" to="." method="_on_back"]
+[connection signal="restart" from="WinScreen" to="." method="_on_win_screen_restart"]
+[connection signal="play" from="MainMenu" to="." method="_on_play"]
+[connection signal="select_level" from="MainMenu" to="." method="_on_select_level"]
+[connection signal="settings" from="MainMenu" to="." method="_on_settings"]
+[connection signal="tutorial" from="MainMenu" to="." method="_on_tutorial"]
+[connection signal="back_to_menu" from="LevelMenu" to="." method="_on_back"]
+[connection signal="level_selected" from="LevelMenu" to="." method="_on_level_selected"]
+[connection signal="back_to_menu" from="Tutorial" to="." method="_on_back"]

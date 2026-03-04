@@ -2,14 +2,15 @@
 
 [ext_resource type="Script" uid="uid://byw3ikngdhcna" path="res://grid_cell.gd" id="2_yglvi"]
 [ext_resource type="Texture2D" uid="uid://bup0mrhy67peo" path="res://assets/icon.svg" id="3_iusfv"]
+[ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://solution_checker.tscn" id="3_jveu0"]
+[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://states.tscn" id="4_iusfv"]
 
-[node name="GridCell" type="TextureButton" unique_id=490602059]
+[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component")]
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
-anchor_right = 0.1
-anchor_bottom = 0.083000004
-offset_bottom = 0.2559967
+anchor_right = 0.064
+anchor_bottom = 0.064
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_type_variation = &"FlatButton"
@@ -19,5 +20,25 @@ texture_normal = ExtResource("3_iusfv")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_yglvi")
+states_component = NodePath("States")
+
+[node name="Label" type="Label" parent="." unique_id=918526244]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.105882354, 1, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Test"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SolutionChecker" parent="." unique_id=1998198097 instance=ExtResource("3_jveu0")]
+
+[node name="States" parent="." unique_id=128884519 instance=ExtResource("4_iusfv")]
 
 [connection signal="gui_input" from="." to="." method="_on_Button_gui_input"]

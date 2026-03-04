@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bgxqixwk3n4qs"]
+
+[ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_pssaq"]
+[ext_resource type="Script" uid="uid://c0ce5jk322pbc" path="res://UI/level_menu.gd" id="1_u2a6m"]
+[ext_resource type="Script" uid="uid://yf08l7nfjjyv" path="res://level_list.gd" id="2_e3cpa"]
+[ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_7gka2"]
+[ext_resource type="PackedScene" uid="uid://bg0rguxybeyyc" path="res://UI/level_button.tscn" id="3_e3cpa"]
+
+[sub_resource type="Resource" id="Resource_m0t5y"]
+script = ExtResource("2_e3cpa")
+metadata/_custom_type_script = "uid://yf08l7nfjjyv"
+
+[sub_resource type="Theme" id="Theme_m0t5y"]
+
+[node name="LevelMenu" type="Control" unique_id=1015741394]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_u2a6m")
+level_list_res = SubResource("Resource_m0t5y")
+button_scene = ExtResource("3_e3cpa")
+
+[node name="BackGround" type="ColorRect" parent="." unique_id=1273214253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7241132, 0.9135239, 0.99826103, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1279522534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1213756659]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1382035418]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("1_pssaq")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "Level Selection"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1887985568]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 144
+theme_override_constants/margin_bottom = 40
+
+[node name="MenuButtons" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MarginContainer2" unique_id=1494302642]
+layout_mode = 2
+theme = SubResource("Theme_m0t5y")
+theme_override_constants/scrollbar_v_separation = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=301501011]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LevelButton" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1783671801 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="Back" parent="MarginContainer/VBoxContainer" unique_id=1900762655 instance=ExtResource("3_7gka2")]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+text = "Back
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back"]
