@@ -1,6 +1,6 @@
 extends GridContainer
 
-var tile : PackedScene = preload("res://side_tile.tscn")
+var tile : PackedScene = preload("res://UI/side_tile.tscn")
 
 var tiles: Array = []
 var clues: Array[int] = []
