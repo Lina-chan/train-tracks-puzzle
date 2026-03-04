@@ -79,8 +79,11 @@ func on_cell_changed(_pos) -> void:
 			puzzle_solved.emit()
 	pass
 
-func get_cell(col: int, row: int) -> GridCell:
-	return cells[col][row]
+func get_cell(pos: Vector2i) -> GridCell:
+	if in_bounds(pos):
+		return cells[pos.x][pos.y]
+	else:
+		return null
 
 
 func undo() -> void:
@@ -90,7 +93,7 @@ func undo() -> void:
 	#print("\n new undo")
 	#print("undo stack ", undo_stack)
 	#print("undo target ",last_move["pos"], ", state ", last_move["current_state"], ", track ", last_move["current_track"])
-	var cell: GridCell = get_cell(last_move["pos"][0],last_move["pos"][1])
+	var cell: GridCell = get_cell(last_move["pos"])
 	#print("during undo ",cell.grid_pos, ", state ",  cell.current_state, ", track ", cell.current_state)
 	cell.current_state = last_move["current_state"]
 	cell.current_track = last_move["current_track"]

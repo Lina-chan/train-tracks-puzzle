@@ -61,7 +61,8 @@ func get_row_constraints() -> Array[String]:
 		var nulls	: int = 0
 		var not_nulls : int = 0
 		for col in range(current_level.columns):
-			match puzzle_grid.get_cell(col,row).current_state:
+			var pos: Vector2i = Vector2i(col, row)
+			match puzzle_grid.get_cell(pos).current_state:
 				states_component.TileState.TRACK:
 					tracks += 1
 				states_component.TileState.EMPTY:
@@ -89,7 +90,8 @@ func get_col_constraints() -> Array[String]:
 		var nulls	: int = 0
 		var not_nulls : int = 0
 		for row in range(current_level.rows):
-			match puzzle_grid.get_cell(col,row).current_state:
+			var pos : Vector2i = Vector2i(col, row)
+			match puzzle_grid.get_cell(pos).current_state:
 				states_component.TileState.TRACK:
 					tracks += 1
 				states_component.TileState.EMPTY:
@@ -107,10 +109,13 @@ func get_col_constraints() -> Array[String]:
 		all_columns = total == current_level.columns
 	return col_colors
 
-func can_connect(tile_a: int, dir: Dir, tile_b: int) -> bool:
-	var socket_a: bool = SOCKETS[tile_a][dir]
-	var socket_b: bool = SOCKETS[tile_b][OPPOSITE[dir]]
-	return socket_a and socket_b
+func can_connect(tile_a: GridCell, dir: Dir, tile_b: GridCell) -> bool:
+	if tile_a != null and tile_b != null:
+		var socket_a: bool = SOCKETS[tile_a.current_track][dir]
+		var socket_b: bool = SOCKETS[tile_b.current_track][OPPOSITE[dir]]
+		return socket_a and socket_b
+	else:
+		return false
 	
 
 func constraints_satisfied() -> bool:
@@ -159,7 +164,7 @@ func path_exists() -> bool:
 			print("Goal reached")
 			if len(visited) == sum(current_level.col_clues):
 				return true
-		var tile: = puzzle_grid.get_cell(current.x, current.y)
+		var tile: GridCell = puzzle_grid.get_cell(current)
 		var exit: int = exit_dir(tile.current_track, came_from)
 		if exit == came_from:
 			print("Connect to start")
@@ -167,6 +172,10 @@ func path_exists() -> bool:
 		if exit == -1:
 			print("Dead end") 
 		var next_pos : Vector2i = current + DIR_OFFSET[exit]
+		var next_tile : GridCell = puzzle_grid.get_cell(next_pos)
+		if not can_connect(tile, exit, next_tile):
+			print("Path broken")
+			return false
 		if not puzzle_grid.in_bounds(next_pos):
 			print("Out of bounds")
 			return false  

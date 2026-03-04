@@ -1,17 +1,6 @@
-[gd_resource type="Resource" format=3 uid="uid://wfr15jocits7"]
+[gd_resource type="Resource" script_class="LevelList" format=3 uid="uid://wfr15jocits7"]
 
-[sub_resource type="GDScript" id="GDScript_xqf5v"]
-script/source = "class_name LevelList
-expands Resource
-
-func load():
-var dir := DirAccess.open(\"res://my_folder\")
-	if dir == null: printerr(\"Could not open folder\"); return
-	dir.list_dir_begin()
-	for file: String in dir.get_files():
-		var resource := load(dir.get_current_dir() + \"/\" + file)
-		print(resource)
-"
+[ext_resource type="Script" uid="uid://yf08l7nfjjyv" path="res://level_list.gd" id="1_qset6"]
 
 [resource]
-script = SubResource("GDScript_xqf5v")
+script = ExtResource("1_qset6")
