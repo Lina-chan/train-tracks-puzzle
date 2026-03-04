@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://b48xbeo2c2f8p" path="res://levels/level_01.tres" id="3_eh0pm"]
 [ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://solution_checker.tscn" id="4_1osyp"]
 [ext_resource type="Script" uid="uid://doj7q4cbiuy0v" path="res://panel_path_start.gd" id="4_44yly"]
+[ext_resource type="PackedScene" uid="uid://cdyq3mkie6hxq" path="res://UI/side_tile.tscn" id="4_riagl"]
 [ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://panel_path_end.gd" id="5_1d0uc"]
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://states.tscn" id="6_1d0uc"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="11_h3twc"]
@@ -16,36 +17,37 @@
 
 [node name="LevelSpace" type="VBoxContainer" unique_id=1891160210]
 z_index = 4
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_right = 0.32000002
+anchor_bottom = 0.32000002
+offset_right = -3.0517578e-05
+offset_bottom = -3.0517578e-05
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
+alignment = 1
 script = ExtResource("1_eyqmn")
+_level_name = "level_01"
 
 [node name="TitleBox" type="MarginContainer" parent="." unique_id=1519765656]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/margin_left = 300
 theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 300
 theme_override_constants/margin_bottom = 30
 
 [node name="Title" type="Label" parent="TitleBox" unique_id=431684347]
+custom_minimum_size = Vector2(250, 20)
 layout_mode = 2
-size_flags_horizontal = 4
 theme = ExtResource("11_h3twc")
-theme_override_font_sizes/font_size = 34
+theme_type_variation = &"LevelName"
 text = "Level Name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Container" type="CenterContainer" parent="." unique_id=1344664627]
 layout_mode = 2
-size_flags_vertical = 3
 mouse_filter = 2
 
 [node name="Control" type="GridContainer" parent="Container" unique_id=722832294]
@@ -67,7 +69,14 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
+columns = 2
 script = ExtResource("2_eh0pm")
+
+[node name="SideTile" parent="Container/Control/PanelColumns" unique_id=1434826124 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="SideTile2" parent="Container/Control/PanelColumns" unique_id=1791459647 instance=ExtResource("4_riagl")]
+layout_mode = 2
 
 [node name="Panel2" type="Panel" parent="Container/Control" unique_id=737022446 groups=["OutsideGrid"]]
 custom_minimum_size = Vector2(25, 25)
@@ -81,12 +90,22 @@ theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 script = ExtResource("4_44yly")
 
-[node name="ARContainer" type="AspectRatioContainer" parent="Container/Control" unique_id=1651253895]
+[node name="SideTile" parent="Container/Control/PanelPathStart" unique_id=1105688238 instance=ExtResource("4_riagl")]
 layout_mode = 2
+
+[node name="SideTile2" parent="Container/Control/PanelPathStart" unique_id=1962582855 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="ARContainer" type="PanelContainer" parent="Container/Control" unique_id=571644016]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="PuzzleGrid" type="GridContainer" parent="Container/Control/ARContainer" unique_id=376314476 node_paths=PackedStringArray("states_component")]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
@@ -102,12 +121,30 @@ current_level = ExtResource("3_eh0pm")
 
 [node name="States" parent="Container/Control/ARContainer/PuzzleGrid" unique_id=128884519 instance=ExtResource("6_1d0uc")]
 
+[node name="GridCell" parent="Container/Control/ARContainer/PuzzleGrid" unique_id=490602059 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
+[node name="GridCell2" parent="Container/Control/ARContainer/PuzzleGrid" unique_id=1730019073 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
+[node name="GridCell3" parent="Container/Control/ARContainer/PuzzleGrid" unique_id=1342387850 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
+[node name="GridCell4" parent="Container/Control/ARContainer/PuzzleGrid" unique_id=250604457 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
 [node name="PanelRows" type="GridContainer" parent="Container/Control" unique_id=837233305 groups=["OutsideGrid"]]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 script = ExtResource("3_1osyp")
+
+[node name="SideTile3" parent="Container/Control/PanelRows" unique_id=2078695228 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="SideTile4" parent="Container/Control/PanelRows" unique_id=1038384942 instance=ExtResource("4_riagl")]
+layout_mode = 2
 
 [node name="Panel3" type="Panel" parent="Container/Control" unique_id=917633447 groups=["OutsideGrid"]]
 custom_minimum_size = Vector2(25, 25)
@@ -119,7 +156,14 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
+columns = 2
 script = ExtResource("5_1d0uc")
+
+[node name="SideTile5" parent="Container/Control/PanelPathEnd" unique_id=810962021 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="SideTile6" parent="Container/Control/PanelPathEnd" unique_id=481274981 instance=ExtResource("4_riagl")]
+layout_mode = 2
 
 [node name="Panel4" type="Panel" parent="Container/Control" unique_id=981860843 groups=["OutsideGrid"]]
 custom_minimum_size = Vector2(25, 25)

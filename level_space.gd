@@ -19,11 +19,14 @@ func _ready() -> void:
 	load_level(_level_name)
 
 func load_level(level_name) -> void:
-	
 	var path = "res://levels/{level}.tres".format({"level" : level_name})
 	var level = load(path)
-	grid_plus_panels.set_custom_minimum_size(Vector2((level.rows+1)*tile_size, (level.columns+1)*tile_size))
-	puzzle_grid.set_custom_minimum_size(Vector2((level.rows)*tile_size, (level.columns)*tile_size))
+	if level_name.rfind("tutorial") >1:
+		$TitleBox.hide()
+	#grid_plus_panels.set_custom_minimum_size(Vector2((level.rows+2)*tile_size, (level.columns+2)*tile_size))
+	puzzle_grid.set_custom_minimum_size(Vector2((level.columns)*tile_size, (level.rows)*tile_size))
+	panel_rows.set_custom_minimum_size(Vector2(tile_size,(level.rows)*tile_size))
+	panel_columns.set_custom_minimum_size(Vector2((level.columns)*tile_size,tile_size))
 	panel_path_start.generate_hud(level.rows, level.point_a)
 	panel_path_end.generate_hud(level.columns, level.point_b)
 	panel_rows.generate_hud(level.rows, level.row_clues)
@@ -48,6 +51,7 @@ func resize_grid() -> void:
 	var controls = get_tree().get_nodes_in_group("OutsideGrid")
 	for ctrl in controls:
 		ctrl.set_custom_minimum_size(Vector2(tile_size,tile_size))
+
 
 func _on_puzzle_solved() -> void:
 	puzzle_solved.emit()
