@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://c51qtjvjwlrp4"]
+
+[ext_resource type="FontVariation" uid="uid://btl3wqn1vby27" path="res://UI/VHS  font var.tres" id="2_l30ol"]
+
+[resource]
+Button/fonts/font = ExtResource("2_l30ol")
+Label/fonts/font = ExtResource("2_l30ol")

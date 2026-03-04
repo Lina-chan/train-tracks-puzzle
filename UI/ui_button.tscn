@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3shh1y4gdy11"]
+
+[ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_mnmeg"]
+
+[node name="UIButton" type="Button" unique_id=1783671801]
+custom_minimum_size = Vector2(30, 8)
+anchors_preset = -1
+anchor_right = 0.2
+anchor_bottom = 0.068
+offset_bottom = -2.2240028
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_mnmeg")
+theme_override_font_sizes/font_size = 30
+text = "Text"
+autowrap_mode = 2
