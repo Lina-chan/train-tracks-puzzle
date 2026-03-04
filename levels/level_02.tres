@@ -4,6 +4,14 @@
 
 [resource]
 script = ExtResource("1_6exii")
-columns = null
-rows = null
+columns = 8
+rows = 8
+col_clues = Array[int]([8, 3, 2, 4, 8, 5, 4, 4])
+row_clues = Array[int]([7, 7, 6, 6, 3, 2, 3, 4])
+point_a = 7
+point_b = 3
+start = Vector2i(0, 7)
+goal = Vector2i(7, 3)
+fixed_cells_pos = Array[Vector2i]([Vector2i(0, 7), Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 3)])
+fixed_tracks = Array[int]([1, 4, 2, 4])
 metadata/_custom_type_script = "uid://bj2vdu2v6220f"
