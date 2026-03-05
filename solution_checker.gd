@@ -58,17 +58,11 @@ func get_row_constraints() -> Array[String]:
 	var total: int = 0
 	for row in range(current_level.rows):
 		var tracks	: int = 0
-		var nulls	: int = 0
-		var not_nulls : int = 0
 		for col in range(current_level.columns):
 			var pos: Vector2i = Vector2i(col, row)
 			match puzzle_grid.get_cell(pos).current_state:
 				states_component.TileState.TRACK:
 					tracks += 1
-				states_component.TileState.EMPTY:
-					nulls += 1
-				states_component.TileState.NOT_EMPTY:
-					not_nulls += 1
 		if  tracks > current_level.row_clues[row]:  #TODO - correct logic
 			row_colors[row] = ("red")
 		else:
@@ -87,17 +81,11 @@ func get_col_constraints() -> Array[String]:
 	var total: int = 0
 	for col in range(current_level.columns):
 		var tracks	: int = 0
-		var nulls	: int = 0
-		var not_nulls : int = 0
 		for row in range(current_level.rows):
 			var pos : Vector2i = Vector2i(col, row)
 			match puzzle_grid.get_cell(pos).current_state:
 				states_component.TileState.TRACK:
 					tracks += 1
-				states_component.TileState.EMPTY:
-					nulls += 1
-				states_component.TileState.NOT_EMPTY:
-					not_nulls += 1
 		if  tracks > current_level.col_clues[col]: #TODO - correct logic
 			col_colors[col] = ("red")
 		else:
