@@ -5,7 +5,8 @@ signal puzzle_solved()
 @export var _level_name : String = "level_16"
 @export var tile_size : int = 40
 
-@onready var puzzle_grid = $Container/Control/ARContainer/PuzzleGrid
+@onready var puzzle_grid: PuzzleGrid = $Container/Control/NinePatchRect/ARContainer/PuzzleGrid
+@onready var nine_patch_rect: NinePatchRect = $Container/Control/NinePatchRect
 @onready var panel_path_start = $Container/Control/PanelPathStart
 @onready var panel_path_end = $Container/Control/PanelPathEnd
 @onready var panel_rows = $Container/Control/PanelRows
@@ -25,6 +26,7 @@ func load_level(level_name) -> void:
 		$TitleBox.hide()
 	#grid_plus_panels.set_custom_minimum_size(Vector2((level.rows+2)*tile_size, (level.columns+2)*tile_size))
 	puzzle_grid.set_custom_minimum_size(Vector2((level.columns)*tile_size, (level.rows)*tile_size))
+	nine_patch_rect.set_custom_minimum_size(Vector2((level.columns)*tile_size, (level.rows)*tile_size))
 	panel_rows.set_custom_minimum_size(Vector2(tile_size,(level.rows)*tile_size))
 	panel_columns.set_custom_minimum_size(Vector2((level.columns)*tile_size,tile_size))
 	panel_path_start.generate_hud(level.rows, level.point_a)

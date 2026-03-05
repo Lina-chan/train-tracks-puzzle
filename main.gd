@@ -7,6 +7,11 @@ extends Node
 @onready var level_space: VBoxContainer = $Gameplay/HBoxContainer/LevelSpace
 @onready var tutorial: Control = $Tutorial
 @onready var settings: Control = $Settings
+@onready var ui_background: ColorRect = $Gameplay/UI/UIBackground
+@onready var background: ColorRect = $Gameplay/Background
+@onready var game_title_bg: ColorRect = $Gameplay/GameTitleBG
+
+@export var color_selection : ColorSelection 
 
 func _ready() -> void:
 	main_menu.show()
@@ -15,6 +20,9 @@ func _ready() -> void:
 	win_screen.hide()
 	tutorial.hide()
 	settings.hide()
+	ui_background.color = color_selection.gameplay_ui_background_color
+	background.color = color_selection.gameplay_background_color
+	game_title_bg.color = color_selection.game_title_bg_color
 
 func _on_win() -> void:
 	win_screen.show()
