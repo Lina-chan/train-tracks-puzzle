@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://d1ibuep4anl6t"]
+
+[ext_resource type="Texture2D" uid="uid://c5fdqe4gdtip7" path="res://assets/Spritesheet_UI_Flat.png" id="1_g1g7u"]
+
+[resource]
+texture = ExtResource("1_g1g7u")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(128, 32, 96, 64)
