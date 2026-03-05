@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://4g7gkgyq54y4"
-path="res://.godot/imported/GrapeSoda.ttf-04d8cf1e4e7b00cadf5d63870dad6c50.fontdata"
+uid="uid://cdh1b6fu58i8c"
+path="res://.godot/imported/Pixellari.ttf-671219793ec58cc63bade3d3a8e53fc5.fontdata"
 
 [deps]
 
-source_file="res://UI/GrapeSoda.ttf"
-dest_files=["res://.godot/imported/GrapeSoda.ttf-04d8cf1e4e7b00cadf5d63870dad6c50.fontdata"]
+source_file="res://assets/Pixellari.ttf"
+dest_files=["res://.godot/imported/Pixellari.ttf-671219793ec58cc63bade3d3a8e53fc5.fontdata"]
 
 [params]
 

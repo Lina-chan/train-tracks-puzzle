@@ -1,7 +1,0 @@
-[gd_resource type="Theme" format=3 uid="uid://c73jnohlo7dij"]
-
-[ext_resource type="FontVariation" uid="uid://btl3wqn1vby27" path="res://UI/VHS  font var.tres" id="1_ojvmt"]
-
-[resource]
-Label/fonts/font = ExtResource("1_ojvmt")
-SideTile/colors/font_color = Color(1, 1, 1, 1)
