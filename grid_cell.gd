@@ -1,14 +1,12 @@
 class_name GridCell
 extends TextureButton
 
-# Emitted when the player toggles this cell.
 signal cell_toggled(cell: GridCell, is_on: bool)
 signal cell_changed(pos: Vector2i)
 
 @export var states_component: States
 @export var color_selection : ColorSelection 
 
-## Grid coordinate of this cell.
 var grid_pos: Vector2i = Vector2i.ZERO
 
 @export var is_locked: bool = false
@@ -36,7 +34,6 @@ func _ready() -> void:
 	if is_locked:
 		locked_cell_filter.show()
 
-## Called by PuzzleGrid to set up this cell on load.
 func setup(pos: Vector2i, locked: bool, track: int) -> void:
 	grid_pos  = pos
 	is_locked = locked
@@ -71,7 +68,7 @@ func refresh_visual() -> void:
 			if current_track == states_component.TrackState.NA:
 				current_track = states_component.TrackState.LD
 			self.setTile(states_component.track_state_name(current_track))
-	
+	##for  debugging
 	#var txt = states_component.tile_state_name(current_state) +"\n"+ states_component.track_state_name(current_track)
 	#$Label.set_text(txt)
 		
@@ -111,6 +108,5 @@ func toggle_cell_mode() -> void:
 		refresh_visual()
 		cell_changed.emit(self.grid_pos)
 
-#Loads target tile when asked
 func setTile(TileName):
 	self.texture_normal = image_dict[TileName]

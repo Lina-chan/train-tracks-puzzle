@@ -71,6 +71,7 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Play" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=1783671801 instance=ExtResource("1_p8ccj")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 5
 text = "PLAY"
@@ -88,6 +89,7 @@ size_flags_horizontal = 5
 text = "TUTORIAL"
 
 [node name="Settings" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=859413015 instance=ExtResource("1_p8ccj")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 5
 text = "SETTINGS"

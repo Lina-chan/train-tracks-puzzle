@@ -124,7 +124,6 @@ func connection_dirs(tile: int) -> Array[int]:
 	return result
 
 func exit_dir(tile: int, incoming_dir: Dir) -> int:
-	# The side we entered through is the OPPOSITE of our travel direction
 	var entry_side: Dir = incoming_dir
 	# Find the exit: the one connected socket that isn't the entry side
 	for dir in Dir.values():

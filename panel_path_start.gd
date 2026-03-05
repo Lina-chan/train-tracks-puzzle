@@ -1,9 +1,9 @@
 extends GridContainer
 
-var tile : PackedScene = preload("res://UI/side_tile.tscn")
+var tile : PackedScene = preload("res://side_tile.tscn")
 
 func _ready() -> void:
-	pass # Replace with function body.
+	pass 
 	
 func generate_hud(rows, Aloc) -> void:
 	
