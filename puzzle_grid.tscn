@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cdrsy12roowvn"]
 
 [ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://puzzle_grid.gd" id="1_nef7l"]
-[ext_resource type="Theme" uid="uid://c73jnohlo7dij" path="res://UI/puzzle_grid_theme.tres" id="1_nfhy8"]
+[ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_nfhy8"]
 [ext_resource type="PackedScene" uid="uid://c208mpxub1686" path="res://grid_cell.tscn" id="2_dsrob"]
 [ext_resource type="Resource" uid="uid://cjh7iqubo6ayf" path="res://levels/level_11.tres" id="3_dsrob"]
 [ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://solution_checker.tscn" id="4_dsrob"]

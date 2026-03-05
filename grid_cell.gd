@@ -6,6 +6,7 @@ signal cell_toggled(cell: GridCell, is_on: bool)
 signal cell_changed(pos: Vector2i)
 
 @export var states_component: States
+@export var color_selection : ColorSelection 
 
 ## Grid coordinate of this cell.
 var grid_pos: Vector2i = Vector2i.ZERO
@@ -15,6 +16,8 @@ var grid_pos: Vector2i = Vector2i.ZERO
 
 @export var current_state = states_component.TileState.EMPTY
 @export var current_track = states_component.TrackState.LD
+
+@onready var locked_cell_filter: ColorRect = $LockedCellFilter
 
 var image_dict =  {
 	"left_down"		:	preload("res://assets/left_down.png"),
@@ -29,7 +32,9 @@ var image_dict =  {
 }
 
 func _ready() -> void:
-	pass
+	locked_cell_filter.set_color(color_selection.locked_grid_cell_color)
+	if is_locked:
+		locked_cell_filter.show()
 
 ## Called by PuzzleGrid to set up this cell on load.
 func setup(pos: Vector2i, locked: bool, track: int) -> void:
@@ -39,7 +44,8 @@ func setup(pos: Vector2i, locked: bool, track: int) -> void:
 		is_track  		= locked
 		current_state 	= states_component.TileState.TRACK
 		@warning_ignore("int_as_enum_without_cast")
-		current_track 	= track 
+		current_track 	= track
+		
 	else:
 		current_state 	= states_component.TileState.EMPTY
 		current_track 	= states_component.TrackState.NA
@@ -65,8 +71,9 @@ func refresh_visual() -> void:
 			if current_track == states_component.TrackState.NA:
 				current_track = states_component.TrackState.LD
 			self.setTile(states_component.track_state_name(current_track))
-	var txt = states_component.tile_state_name(current_state) +"\n"+ states_component.track_state_name(current_track)
-	$Label.set_text(txt)
+	
+	#var txt = states_component.tile_state_name(current_state) +"\n"+ states_component.track_state_name(current_track)
+	#$Label.set_text(txt)
 		
 func _on_Button_gui_input(event):
 	if event is InputEventMouseButton:

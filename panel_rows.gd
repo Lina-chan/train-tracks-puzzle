@@ -24,6 +24,6 @@ func generate_hud(nrows, row_clues) -> void:
 		self.add_child(new_tile)
 		tiles[i] = new_tile
 
-func _on_constraints_updated(_row_counts: Array[String], _col_counts: Array[String]) -> void:
+func _on_constraints_updated(_row_counts: Array[Color], _col_counts: Array[Color]) -> void:
 	for i in range(ntiles):
 		tiles[i]._change_color(_row_counts[i])

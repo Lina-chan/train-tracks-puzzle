@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://yf08l7nfjjyv" path="res://level_list.gd" id="2_e3cpa"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_7gka2"]
 [ext_resource type="PackedScene" uid="uid://bg0rguxybeyyc" path="res://UI/level_button.tscn" id="3_e3cpa"]
+[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="6_m0t5y"]
 
 [sub_resource type="Resource" id="Resource_m0t5y"]
 script = ExtResource("2_e3cpa")
@@ -12,7 +13,7 @@ metadata/_custom_type_script = "uid://yf08l7nfjjyv"
 
 [sub_resource type="Theme" id="Theme_m0t5y"]
 
-[node name="LevelMenu" type="Control" unique_id=1015741394]
+[node name="LevelMenu" type="Control" unique_id=1015741394 node_paths=PackedStringArray("color_selection")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,6 +25,7 @@ size_flags_vertical = 3
 script = ExtResource("1_u2a6m")
 level_list_res = SubResource("Resource_m0t5y")
 button_scene = ExtResource("3_e3cpa")
+color_selection = NodePath("ColorSelection")
 
 [node name="BackGround" type="ColorRect" parent="." unique_id=1273214253]
 layout_mode = 1
@@ -32,7 +34,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.7241132, 0.9135239, 0.99826103, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1279522534]
 layout_mode = 1
@@ -41,10 +42,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 100
+theme = ExtResource("1_pssaq")
+theme_type_variation = &"MarginContainerBase"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1213756659]
 layout_mode = 2
@@ -55,8 +54,7 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("1_pssaq")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 46
+theme_type_variation = &"HeaderLarge"
 text = "Level Selection"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -85,6 +83,22 @@ alignment = 1
 layout_mode = 2
 text = "Level 1"
 
+[node name="LevelButton2" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1666247768 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton3" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=709681650 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton4" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1903042105 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton5" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1030386470 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
 [node name="Back" parent="MarginContainer/VBoxContainer" unique_id=1900762655 instance=ExtResource("3_7gka2")]
 custom_minimum_size = Vector2(200, 30)
 layout_mode = 2
@@ -92,5 +106,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 1
 text = "Back
 "
+
+[node name="ColorSelection" parent="." unique_id=600629849 instance=ExtResource("6_m0t5y")]
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back"]

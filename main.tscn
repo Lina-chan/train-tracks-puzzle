@@ -5,13 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://03y1kffncexy" path="res://UI/win_screen.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://dce6dirbr1ku" path="res://UI/main_menu.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="6_4c57u"]
 [ext_resource type="PackedScene" uid="uid://bgxqixwk3n4qs" path="res://UI/level_menu.tscn" id="6_7mycd"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="7_272bh"]
-[ext_resource type="FontFile" uid="uid://4g7gkgyq54y4" path="res://UI/GrapeSoda.ttf" id="8_5vw27"]
-[ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://tutorial.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://UI/tutorial.tscn" id="9_kek77"]
 
-[node name="Main" type="Node" unique_id=184205993]
+[node name="Main" type="Node" unique_id=184205993 node_paths=PackedStringArray("color_selection")]
 script = ExtResource("1_h2yge")
+color_selection = NodePath("Gameplay/ColorSelection")
 
 [node name="Gameplay" type="Control" parent="." unique_id=52384166]
 z_index = 3
@@ -99,13 +100,9 @@ anchor_bottom = 0.065000005
 offset_bottom = -1.0000076
 size_flags_vertical = 0
 theme = ExtResource("7_272bh")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("8_5vw27")
-theme_override_font_sizes/font_size = 64
+theme_type_variation = &"GameplayGameTitle"
 text = "Train Track Puzzle"
 horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
 uppercase = true
 
 [node name="Background" type="ColorRect" parent="Gameplay" unique_id=165590102]
@@ -128,6 +125,8 @@ anchor_bottom = 0.064
 grow_horizontal = 2
 mouse_filter = 2
 color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
+
+[node name="ColorSelection" parent="Gameplay" unique_id=600629849 instance=ExtResource("6_4c57u")]
 
 [node name="WinScreen" parent="." unique_id=1328778306 instance=ExtResource("4_1bvp3")]
 visible = false

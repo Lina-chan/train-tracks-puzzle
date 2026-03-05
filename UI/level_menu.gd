@@ -5,13 +5,16 @@ signal level_selected(level_name)
 
 @export var level_list_res: LevelList
 @export var button_scene : PackedScene
+@export var color_selection : ColorSelection 
 
+@onready var back_ground: ColorRect = $BackGround
 @onready var buttons_container = $MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer
 @onready var levels: Dictionary = {}
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	back_ground.color = color_selection.level_selection_color
 	for button in get_tree().get_nodes_in_group("LevelButtons"):
 		button.queue_free()
 	
