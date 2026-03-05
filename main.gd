@@ -45,7 +45,6 @@ func _on_select_level() -> void:
 
 func _on_settings() -> void:
 	settings.show()
-	#main_menu.hide()
 
 
 func _on_tutorial() -> void:
