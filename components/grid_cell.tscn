@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c208mpxub1686"]
 
-[ext_resource type="Script" uid="uid://byw3ikngdhcna" path="res://grid_cell.gd" id="2_yglvi"]
+[ext_resource type="Script" uid="uid://byw3ikngdhcna" path="res://components/grid_cell.gd" id="2_yglvi"]
 [ext_resource type="Texture2D" uid="uid://bup0mrhy67peo" path="res://assets/icon.svg" id="3_iusfv"]
-[ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://solution_checker.tscn" id="3_jveu0"]
-[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://states.tscn" id="4_iusfv"]
+[ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://components/solution_checker.tscn" id="3_jveu0"]
+[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="4_iusfv"]
 [ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="5_0rlrg"]
 
 [node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component", "color_selection")]

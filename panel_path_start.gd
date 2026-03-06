@@ -1,6 +1,6 @@
 extends GridContainer
 
-var tile : PackedScene = preload("res://side_tile.tscn")
+@export var tile : PackedScene
 
 func _ready() -> void:
 	pass 
