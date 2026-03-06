@@ -11,6 +11,7 @@ var grid_pos: Vector2i = Vector2i.ZERO
 
 @export var is_locked: bool = false
 @export var is_track: bool = false
+@export var is_selected: bool = false
 
 @export var current_state = states_component.TileState.EMPTY
 @export var current_track = states_component.TrackState.LD
@@ -110,3 +111,24 @@ func toggle_cell_mode() -> void:
 
 func setTile(TileName):
 	self.texture_normal = image_dict[TileName]
+	
+func select():
+	if is_locked: return
+	if is_selected: return
+	is_selected = 1
+	locked_cell_filter.set_color(color_selection.selected_cell_color)
+	locked_cell_filter.show()
+	add_to_group('selected_cells')
+
+func deselect():
+	if is_locked: return
+	if not is_selected: return
+	is_selected = 0
+	locked_cell_filter.hide()
+	remove_from_group('selected_cells')
+	
+func is_in_selection_box(box:  Rect2):
+	var p = global_position + size / 2
+	return box.has_point(p)
+	
+	

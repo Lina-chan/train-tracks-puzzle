@@ -8,6 +8,7 @@ signal puzzle_solved()
 @export var current_level: PuzzleLevel
 @onready var solution_checker: SolutionChecker = $SolutionChecker
 @export var states_component: States
+@export var tile_size : int = 20
 
 var cells: Array[Array] = [] 
 var undo_stack: Array[Dictionary] = [] 
@@ -109,3 +110,7 @@ func cell_is_track(pos: Vector2i) -> bool:
 
 func in_bounds(pos: Vector2i) -> bool:
 	return pos.x >= 0 and pos.x < current_level.columns and pos.y >= 0 and pos.y < current_level.rows
+	
+func get_cell_from_position(pos: Vector2):
+	return get_cell((pos - global_position) / tile_size)
+	

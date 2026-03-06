@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bjj25rvsm4ffj" path="res://assets/grass.png" id="6_0jaam"]
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="6_1d0uc"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="11_h3twc"]
+[ext_resource type="Script" uid="uid://cspkxtbgo221r" path="res://components/cell_selector.gd" id="14_kowef"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h3twc"]
 
@@ -33,6 +34,13 @@ mouse_filter = 2
 alignment = 1
 script = ExtResource("1_eyqmn")
 _level_name = "level_01"
+
+[node name="CellSelector" type="Control" parent="." unique_id=1751123503]
+top_level = true
+z_index = 20
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("14_kowef")
 
 [node name="TitleBox" type="MarginContainer" parent="." unique_id=1519765656]
 layout_mode = 2

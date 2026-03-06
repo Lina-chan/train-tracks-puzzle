@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="4_iusfv"]
 [ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="5_0rlrg"]
 
-[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component", "color_selection")]
+[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component", "color_selection") groups=["selectable_cell"]]
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
@@ -47,7 +47,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.27058825)
+color = Color(0, 0, 0, 0.1)
 
 [node name="SolutionChecker" parent="." unique_id=1998198097 instance=ExtResource("3_jveu0")]
 

@@ -13,11 +13,11 @@ signal puzzle_solved()
 @onready var panel_columns = $Container/Control/PanelColumns
 @onready var title = $TitleBox/Title
 @onready var grid_plus_panels = $Container/Control
+@onready var cell_selector: Control = $CellSelector
 
 
 func _ready() -> void:
 	resize_grid()
-	load_level(_level_name)
 
 func load_level(level_name) -> void:
 	var path = "res://levels/{level}.tres".format({"level" : level_name})
@@ -33,7 +33,9 @@ func load_level(level_name) -> void:
 	panel_rows.generate_hud(level.rows, level.row_clues)
 	panel_columns.generate_hud(level.columns, level.col_clues)
 	puzzle_grid.load_level(level)
+	puzzle_grid.tile_size = tile_size
 	title.set_text(level_name.to_upper())
+	cell_selector.level_started = true
 
 func resize_grid() -> void:
 	var controls = get_tree().get_nodes_in_group("OutsideGrid")
@@ -47,4 +49,5 @@ func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
 func _on_puzzle_solved() -> void:
+	cell_selector.level_started = false
 	puzzle_solved.emit()

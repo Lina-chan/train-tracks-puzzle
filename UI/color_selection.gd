@@ -13,3 +13,4 @@ extends Node
 @export var side_tile_color_bad : Color
 @export var side_tile_color_good : Color
 @export var locked_grid_cell_color : Color
+@export var selected_cell_color : Color
