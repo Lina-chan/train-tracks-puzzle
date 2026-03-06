@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://c208mpxub1686"]
 
-[ext_resource type="Script" uid="uid://byw3ikngdhcna" path="res://grid_cell.gd" id="2_yglvi"]
+[ext_resource type="Script" uid="uid://byw3ikngdhcna" path="res://components/grid_cell.gd" id="2_yglvi"]
 [ext_resource type="Texture2D" uid="uid://bup0mrhy67peo" path="res://assets/icon.svg" id="3_iusfv"]
-[ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://solution_checker.tscn" id="3_jveu0"]
-[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://states.tscn" id="4_iusfv"]
+[ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://components/solution_checker.tscn" id="3_jveu0"]
+[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="4_iusfv"]
+[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="5_0rlrg"]
 
-[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component")]
+[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component", "color_selection")]
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
@@ -21,6 +22,7 @@ ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_yglvi")
 states_component = NodePath("States")
+color_selection = NodePath("ColorSelection")
 
 [node name="Label" type="Label" parent="." unique_id=918526244]
 visible = false
@@ -37,8 +39,20 @@ text = "Test"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="LockedCellFilter" type="ColorRect" parent="." unique_id=640273992]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.27058825)
+
 [node name="SolutionChecker" parent="." unique_id=1998198097 instance=ExtResource("3_jveu0")]
 
 [node name="States" parent="." unique_id=128884519 instance=ExtResource("4_iusfv")]
+
+[node name="ColorSelection" parent="." unique_id=600629849 instance=ExtResource("5_0rlrg")]
 
 [connection signal="gui_input" from="." to="." method="_on_Button_gui_input"]

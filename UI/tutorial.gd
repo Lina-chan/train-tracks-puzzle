@@ -2,6 +2,9 @@ extends Control
 
 signal back_to_menu()
 
+@export var color_selection : ColorSelection 
+@onready var background: ColorRect = $Background
+
 @onready var part_1: PanelContainer = $"MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1"
 @onready var text_1: Label = $"MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/Text1"
 @onready var button: HBoxContainer = $"MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/ButtonContainer1"
@@ -14,6 +17,7 @@ signal back_to_menu()
 @onready var text_3: Label = $"MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/Text3"
 
 func _ready() -> void:
+	background.color = color_selection.tutorial_color
 	part_1.show()
 
 func _on_back() -> void:

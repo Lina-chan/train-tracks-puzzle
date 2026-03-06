@@ -1,20 +1,19 @@
 [gd_scene format=3 uid="uid://dg2w4c7egdxh"]
 
-[ext_resource type="Script" uid="uid://lotes1esmjm2" path="res://tutorial.gd" id="1_5mrt3"]
+[ext_resource type="Script" uid="uid://lotes1esmjm2" path="res://UI/tutorial.gd" id="1_5mrt3"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="2_rwowx"]
+[ext_resource type="StyleBox" uid="uid://d1ibuep4anl6t" path="res://assets/tutorial_panel_texture.tres" id="3_0cr88"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="3_hu44a"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="4_0cr88"]
+[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="5_rwowx"]
 
 [sub_resource type="Theme" id="Theme_5mrt3"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwowx"]
-bg_color = Color(0.18538517, 0.6909058, 0.5888335, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hu44a"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0cr88"]
 
-[node name="Tutorial" type="Control" unique_id=1736162416]
+[node name="Tutorial" type="Control" unique_id=1736162416 node_paths=PackedStringArray("color_selection")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,15 +21,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5mrt3")
+color_selection = NodePath("ColorSelection")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=372931175]
+[node name="Background" type="ColorRect" parent="." unique_id=372931175]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.48333448, 0.95243484, 0.8591998, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1009798176]
 layout_mode = 1
@@ -39,22 +38,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 100
+theme = ExtResource("2_rwowx")
+theme_type_variation = &"MarginContainerBase"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1762476901]
 layout_mode = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=130427281]
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("2_rwowx")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 46
+theme_type_variation = &"HeaderLarge"
 text = "Tutorial"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -62,27 +58,27 @@ vertical_alignment = 1
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1125470946]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 150
+theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 144
+theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 40
 
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer/MarginContainer2" unique_id=810612216]
 layout_mode = 2
-current_tab = 2
+current_tab = 1
 tabs_visible = false
 
 [node name="Part 1" type="PanelContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer" unique_id=2025357694]
 visible = false
 layout_mode = 2
 theme = SubResource("Theme_5mrt3")
-theme_override_styles/panel = SubResource("StyleBoxFlat_rwowx")
+theme_override_styles/panel = ExtResource("3_0cr88")
 metadata/_tab_index = 0
 
 [node name="Vbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1" unique_id=2072725753]
 layout_mode = 2
 theme = ExtResource("2_rwowx")
-theme_override_constants/separation = 30
+theme_override_constants/separation = 20
 
 [node name="HSeparator1" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox" unique_id=637781133]
 layout_mode = 2
@@ -100,7 +96,6 @@ layout_mode = 2
 theme = ExtResource("2_rwowx")
 theme_type_variation = &"TutorialText"
 text = "Connect A to B.
-
 Left-click to cycle through tracks."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -148,16 +143,15 @@ theme_override_constants/separation = 20
 theme_override_styles/separator = SubResource("StyleBoxEmpty_0cr88")
 
 [node name="Part 2" type="PanelContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer" unique_id=2084515452]
-visible = false
 layout_mode = 2
 theme = SubResource("Theme_5mrt3")
-theme_override_styles/panel = SubResource("StyleBoxFlat_rwowx")
+theme_override_styles/panel = ExtResource("3_0cr88")
 metadata/_tab_index = 1
 
 [node name="Vbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2" unique_id=948332605]
 layout_mode = 2
 theme = ExtResource("2_rwowx")
-theme_override_constants/separation = 30
+theme_override_constants/separation = 20
 
 [node name="HSeparator1" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=342008192]
 layout_mode = 2
@@ -174,8 +168,7 @@ custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 theme = ExtResource("2_rwowx")
 theme_type_variation = &"TutorialText"
-text = "Numbers show number of tracks in grid/column.
-
+text = "Numbers show number of tracks in grid or column.
 Right-click to mark tiles without tracks."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -213,7 +206,7 @@ alignment = 1
 custom_minimum_size = Vector2(200, 30)
 layout_mode = 2
 size_flags_horizontal = 1
-text = "Previos"
+text = "Previous"
 
 [node name="Next" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/ButtonContainer2" unique_id=526475000 instance=ExtResource("4_0cr88")]
 visible = false
@@ -229,15 +222,16 @@ theme_override_constants/separation = 20
 theme_override_styles/separator = SubResource("StyleBoxEmpty_0cr88")
 
 [node name="Part 3" type="PanelContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer" unique_id=447438566]
+visible = false
 layout_mode = 2
 theme = SubResource("Theme_5mrt3")
-theme_override_styles/panel = SubResource("StyleBoxFlat_rwowx")
+theme_override_styles/panel = ExtResource("3_0cr88")
 metadata/_tab_index = 2
 
 [node name="Vbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3" unique_id=1850778022]
 layout_mode = 2
 theme = ExtResource("2_rwowx")
-theme_override_constants/separation = 30
+theme_override_constants/separation = 20
 
 [node name="HSeparator1" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=1617275008]
 layout_mode = 2
@@ -254,7 +248,8 @@ custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 theme = ExtResource("2_rwowx")
 theme_type_variation = &"TutorialText"
-text = "Loops are not allowed."
+text = "All tracks must be connected.
+Loops are not allowed."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -290,7 +285,7 @@ alignment = 1
 custom_minimum_size = Vector2(200, 30)
 layout_mode = 2
 size_flags_horizontal = 1
-text = "Previos"
+text = "Previous"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=334150548]
 layout_mode = 2
@@ -303,6 +298,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 text = "Back To Menu"
+
+[node name="ColorSelection" parent="." unique_id=600629849 instance=ExtResource("5_rwowx")]
 
 [connection signal="puzzle_solved" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/CenterContainer/LevelSpace1" to="." method="_on_puzzle_1_solved"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/ButtonContainer1/Next" to="." method="_on_next_p1_pressed"]
