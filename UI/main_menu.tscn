@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://dbop771yvss31" path="res://UI/main_menu.gd" id="1_d8nwk"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="1_p8ccj"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="2_4cwpn"]
+[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="4_4cwpn"]
 
-[node name="MainMenu" type="Control" unique_id=1015741394]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f40uw"]
+
+[node name="MainMenu" type="Control" unique_id=1015741394 node_paths=PackedStringArray("color_selection")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,6 +18,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_4cwpn")
 script = ExtResource("1_d8nwk")
+color_selection = NodePath("ColorSelection")
 
 [node name="BackGround" type="ColorRect" parent="." unique_id=1273214253]
 layout_mode = 1
@@ -23,7 +27,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.48444265, 0.98719054, 0.83647287, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1279522534]
 layout_mode = 1
@@ -32,10 +35,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 60
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 60
-theme_override_constants/margin_bottom = 100
+theme = ExtResource("2_4cwpn")
+theme_type_variation = &"MarginContainerBase"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1213756659]
 layout_mode = 2
@@ -51,10 +52,15 @@ theme_type_variation = &"GameTitle"
 text = "Train Track Puzzle"
 horizontal_alignment = 1
 vertical_alignment = 1
-uppercase = true
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1957750156]
+layout_mode = 2
+theme_override_constants/separation = 40
+theme_override_styles/separator = SubResource("StyleBoxEmpty_f40uw")
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1887985568]
 layout_mode = 2
+theme = ExtResource("2_4cwpn")
 theme_override_constants/margin_left = 60
 theme_override_constants/margin_right = 60
 
@@ -94,6 +100,8 @@ size_flags_horizontal = 5
 text = "EXIT
 
 "
+
+[node name="ColorSelection" parent="." unique_id=600629849 instance=ExtResource("4_4cwpn")]
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Select Level" to="." method="_on_select_level_pressed"]

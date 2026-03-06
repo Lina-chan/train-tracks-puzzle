@@ -1,13 +1,13 @@
 extends GridContainer
 
-var tile : PackedScene = preload("res://UI/side_tile.tscn")
+@export var tile : PackedScene
 
 var tiles: Array = []
 var clues: Array[int] = []
 var ntiles: int = 0
 
 func _ready() -> void:
-	pass # Replace with function body.
+	pass 
 	
 func generate_hud(nrows, row_clues) -> void:
 	ntiles = nrows
@@ -24,6 +24,6 @@ func generate_hud(nrows, row_clues) -> void:
 		self.add_child(new_tile)
 		tiles[i] = new_tile
 
-func _on_constraints_updated(_row_counts: Array[String], _col_counts: Array[String]) -> void:
+func _on_constraints_updated(_row_counts: Array[Color], _col_counts: Array[Color]) -> void:
 	for i in range(ntiles):
 		tiles[i]._change_color(_row_counts[i])

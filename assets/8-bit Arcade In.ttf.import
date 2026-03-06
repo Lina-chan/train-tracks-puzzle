@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://b42h3ims14lii"
-path="res://.godot/imported/alagard.ttf-6c7280e49eb283857990b5c3a5043898.fontdata"
+uid="uid://civpajwbj0gbv"
+path="res://.godot/imported/8-bit Arcade In.ttf-195f4a8f8e7081b3590511447e1581f9.fontdata"
 
 [deps]
 
-source_file="res://UI/alagard.ttf"
-dest_files=["res://.godot/imported/alagard.ttf-6c7280e49eb283857990b5c3a5043898.fontdata"]
+source_file="res://assets/8-bit Arcade In.ttf"
+dest_files=["res://.godot/imported/8-bit Arcade In.ttf-195f4a8f8e7081b3590511447e1581f9.fontdata"]
 
 [params]
 

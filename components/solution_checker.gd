@@ -4,9 +4,10 @@ extends Node
 @onready var states_component: States = $States
 @export var puzzle_grid: PuzzleGrid
 @export var current_level: PuzzleLevel
+@export var color_selection : ColorSelection 
 
-var row_colors	:	Array[String] = []
-var col_colors	:	Array[String] = []
+var row_colors	:	Array[Color] = []
+var col_colors	:	Array[Color] = []
 
 var all_columns	:	bool = 0
 var all_rows 	:	bool = 0
@@ -51,7 +52,7 @@ func sum(arr:Array):
 		result+=i
 	return result
 
-func get_row_constraints() -> Array[String]:
+func get_row_constraints() -> Array[Color]:
 	current_level = puzzle_grid.current_level
 	row_colors.clear()
 	row_colors.resize(current_level.rows)
@@ -64,17 +65,17 @@ func get_row_constraints() -> Array[String]:
 				states_component.TileState.TRACK:
 					tracks += 1
 		if  tracks > current_level.row_clues[row]:  #TODO - correct logic
-			row_colors[row] = ("red")
+			row_colors[row] = color_selection.side_tile_color_bad
 		else:
 			if tracks == current_level.row_clues[row]:
-				row_colors[row] = ("green")
+				row_colors[row] = color_selection.side_tile_color_good
 				total += 1
 			else:
-				row_colors[row] = ("300521")
+				row_colors[row] = color_selection.side_tile_color
 		all_rows = total == current_level.rows
 	return row_colors
 
-func get_col_constraints() -> Array[String]:
+func get_col_constraints() -> Array[Color]:
 	current_level = puzzle_grid.current_level
 	col_colors.clear()
 	col_colors.resize(current_level.columns)
@@ -87,13 +88,13 @@ func get_col_constraints() -> Array[String]:
 				states_component.TileState.TRACK:
 					tracks += 1
 		if  tracks > current_level.col_clues[col]: #TODO - correct logic
-			col_colors[col] = ("red")
+			col_colors[col] = color_selection.side_tile_color_bad
 		else:
 			if tracks == current_level.col_clues[col]:
-				col_colors[col] = ("green")
+				col_colors[col] = color_selection.side_tile_color_good
 				total += 1
 			else:
-				col_colors[col] = ("300521")
+				col_colors[col] = color_selection.side_tile_color
 		all_columns = total == current_level.columns
 	return col_colors
 
@@ -123,7 +124,6 @@ func connection_dirs(tile: int) -> Array[int]:
 	return result
 
 func exit_dir(tile: int, incoming_dir: Dir) -> int:
-	# The side we entered through is the OPPOSITE of our travel direction
 	var entry_side: Dir = incoming_dir
 	# Find the exit: the one connected socket that isn't the entry side
 	for dir in Dir.values():
