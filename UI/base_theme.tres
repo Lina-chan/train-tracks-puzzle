@@ -49,6 +49,7 @@ spacing_bottom = -6
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2udw"]
 
 [resource]
+default_base_scale = 1.5
 default_font = ExtResource("3_u2udw")
 default_font_size = 24
 Button/colors/font_color = Color(0, 0, 0, 1)
@@ -80,11 +81,11 @@ GameTitle/colors/font_shadow_color = Color(1, 1, 1, 1)
 GameTitle/constants/shadow_offset_x = 4
 GameTitle/constants/shadow_offset_y = 3
 GameTitle/constants/shadow_outline_size = 4
-GameTitle/font_sizes/font_size = 100
+GameTitle/font_sizes/font_size = 70
 GameTitle/fonts/font = ExtResource("2_ugxw7")
 GameplayGameTitle/base_type = &"Label"
 GameplayGameTitle/colors/font_color = Color(1, 1, 1, 1)
-GameplayGameTitle/font_sizes/font_size = 100
+GameplayGameTitle/font_sizes/font_size = 80
 GameplayGameTitle/fonts/font = SubResource("FontVariation_ugxw7")
 GameplayGameTitle/styles/focus = SubResource("StyleBoxEmpty_ugxw7")
 GameplayGameTitle/styles/normal = SubResource("StyleBoxEmpty_u2udw")

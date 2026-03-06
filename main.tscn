@@ -103,6 +103,7 @@ theme = ExtResource("7_272bh")
 theme_type_variation = &"GameplayGameTitle"
 text = "Train Track Puzzle"
 horizontal_alignment = 1
+vertical_alignment = 1
 uppercase = true
 
 [node name="Background" type="ColorRect" parent="Gameplay" unique_id=165590102]
