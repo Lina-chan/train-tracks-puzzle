@@ -4,7 +4,7 @@ signal puzzle_solved()
 
 @export var _level_name : String = "level_16"
 @export var tile_size : int = 40
-
+@export var controls_state : ControlsState
 @onready var puzzle_grid: PuzzleGrid = $Container/Control/NinePatchRect/ARContainer/PuzzleGrid
 @onready var nine_patch_rect: NinePatchRect = $Container/Control/NinePatchRect
 @onready var panel_path_start = $Container/Control/PanelPathStart
@@ -15,9 +15,11 @@ signal puzzle_solved()
 @onready var grid_plus_panels = $Container/Control
 @onready var cell_selector: Control = $CellSelector
 
-
 func _ready() -> void:
 	resize_grid()
+	cell_selector.controls_state = controls_state
+	cell_selector.load_state()
+	load_level(_level_name)
 
 func load_level(level_name) -> void:
 	var path = "res://levels/{level}.tres".format({"level" : level_name})
@@ -35,7 +37,6 @@ func load_level(level_name) -> void:
 	puzzle_grid.load_level(level)
 	puzzle_grid.tile_size = tile_size
 	title.set_text(level_name.to_upper())
-	cell_selector.level_started = true
 
 func resize_grid() -> void:
 	var controls = get_tree().get_nodes_in_group("OutsideGrid")
@@ -49,5 +50,8 @@ func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
 func _on_puzzle_solved() -> void:
-	cell_selector.level_started = false
 	puzzle_solved.emit()
+
+
+func _on_not_empty_to_track_pressed() -> void:
+	pass # Replace with function body.

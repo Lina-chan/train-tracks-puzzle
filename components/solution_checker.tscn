@@ -1,13 +1,11 @@
 [gd_scene format=3 uid="uid://dfmy6k2j4l535"]
 
 [ext_resource type="Script" uid="uid://2mw8v11453rf" path="res://components/solution_checker.gd" id="1_sgsch"]
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="2_1f6p8"]
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="2_qdo38"]
-[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="3_jfj5b"]
 
-[node name="SolutionChecker" type="Node" unique_id=1998198097 node_paths=PackedStringArray("color_selection")]
+[node name="SolutionChecker" type="Node" unique_id=1998198097]
 script = ExtResource("1_sgsch")
-color_selection = NodePath("ColorSelection")
+color_selection = ExtResource("2_1f6p8")
 
 [node name="States" parent="." unique_id=128884519 instance=ExtResource("2_qdo38")]
-
-[node name="ColorSelection" parent="." unique_id=600629849 instance=ExtResource("3_jfj5b")]

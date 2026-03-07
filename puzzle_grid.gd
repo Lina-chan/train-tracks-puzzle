@@ -76,7 +76,9 @@ func on_cell_changed(_pos) -> void:
 	constraints_updated.emit(solution_checker.get_row_constraints(),solution_checker.get_col_constraints())
 	if solution_checker.constraints_satisfied():
 		if solution_checker.check_solution():
-			print("Done!")
+			for child in self.get_children():
+				if child is GridCell:
+					child.is_locked = 1
 			puzzle_solved.emit()
 	pass
 

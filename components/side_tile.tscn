@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c18yugksgk86o" path="res://components/side_tile.gd" id="1_emsxx"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_wlghj"]
-[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="3_rbhnt"]
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="3_8yucl"]
 
-[node name="SideTile" type="Label" unique_id=1434826124 node_paths=PackedStringArray("color_selection")]
+[node name="SideTile" type="Label" unique_id=1434826124]
 custom_minimum_size = Vector2(8, 8)
 anchors_preset = -1
 anchor_right = 0.128
@@ -25,7 +25,7 @@ autowrap_mode = 2
 autowrap_trim_flags = 0
 visible_characters_behavior = 1
 script = ExtResource("1_emsxx")
-color_selection = NodePath("ColorSelection")
+color_selection = ExtResource("3_8yucl")
 metadata/_edit_group_ = true
 
 [node name="Background" type="ColorRect" parent="." unique_id=608544692]
@@ -38,5 +38,3 @@ offset_right = 1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19008815, 0.020777082, 0.12961978, 1)
-
-[node name="ColorSelection" parent="." unique_id=600629849 instance=ExtResource("3_rbhnt")]

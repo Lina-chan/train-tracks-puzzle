@@ -7,37 +7,58 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ugxw7"]
 texture = ExtResource("2_u2udw")
 texture_margin_left = 3.0
+texture_margin_top = 3.0
 texture_margin_right = 3.0
-texture_margin_bottom = 2.0
+texture_margin_bottom = 4.0
 region_rect = Rect2(256, 80, 48, 16)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u2udw"]
 texture = ExtResource("2_u2udw")
 texture_margin_left = 3.0
+texture_margin_top = 3.0
 texture_margin_right = 3.0
-texture_margin_bottom = 3.0
-region_rect = Rect2(0, 112, 48, 16)
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 48, 48, 16)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2xvu5"]
 texture = ExtResource("2_u2udw")
 texture_margin_left = 3.0
+texture_margin_top = 3.0
 texture_margin_right = 3.0
-texture_margin_bottom = 2.0
+texture_margin_bottom = 4.0
 region_rect = Rect2(128, 114, 48, 14)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_76sb2"]
 texture = ExtResource("2_u2udw")
 texture_margin_left = 3.0
+texture_margin_top = 3.0
 texture_margin_right = 3.0
-texture_margin_bottom = 3.0
+texture_margin_bottom = 4.0
 region_rect = Rect2(0, 80, 48, 16)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tj625"]
 texture = ExtResource("2_u2udw")
 texture_margin_left = 3.0
+texture_margin_top = 3.0
 texture_margin_right = 3.0
-texture_margin_bottom = 2.0
+texture_margin_bottom = 4.0
 region_rect = Rect2(128, 82, 48, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ndatm"]
+texture = ExtResource("2_u2udw")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(128, 50, 48, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lgklb"]
+texture = ExtResource("2_u2udw")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(128, 114, 48, 14)
 
 [sub_resource type="FontVariation" id="FontVariation_ugxw7"]
 base_font = ExtResource("2_ugxw7")
@@ -47,6 +68,25 @@ spacing_bottom = -6
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ugxw7"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2udw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugxw7"]
+bg_color = Color(0.08627451, 0.003921569, 0.050980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u2udw"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5449743, 0.54497427, 0.54497427, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+shadow_color = Color(0.46229059, 0.46229059, 0.46229059, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(1, 1)
+anti_aliasing = false
+anti_aliasing_size = 2.062
 
 [resource]
 default_base_scale = 1.5
@@ -76,6 +116,20 @@ Button/styles/hover = SubResource("StyleBoxTexture_u2udw")
 Button/styles/hover_pressed = SubResource("StyleBoxTexture_2xvu5")
 Button/styles/normal = SubResource("StyleBoxTexture_76sb2")
 Button/styles/pressed = SubResource("StyleBoxTexture_tj625")
+ButtonControls/base_type = &"Button"
+ButtonControls/colors/font_color = Color(0, 0, 0, 1)
+ButtonControls/colors/font_disabled_color = Color(0, 0, 0, 1)
+ButtonControls/colors/font_focus_color = Color(0, 0, 0, 1)
+ButtonControls/colors/font_hover_color = Color(0, 0, 0, 1)
+ButtonControls/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+ButtonControls/colors/font_outline_color = Color(0, 0, 0, 1)
+ButtonControls/colors/font_pressed_color = Color(0, 0, 0, 1)
+ButtonControls/constants/align_to_largest_stylebox = 0
+ButtonControls/constants/h_separation = 0
+ButtonControls/constants/icon_max_width = 0
+ButtonControls/constants/outline_size = 0
+ButtonControls/styles/hover_pressed = SubResource("StyleBoxTexture_ndatm")
+ButtonControls/styles/pressed = SubResource("StyleBoxTexture_lgklb")
 GameTitle/base_type = &"Label"
 GameTitle/colors/font_shadow_color = Color(1, 1, 1, 1)
 GameTitle/constants/shadow_offset_x = 4
@@ -89,6 +143,8 @@ GameplayGameTitle/font_sizes/font_size = 80
 GameplayGameTitle/fonts/font = SubResource("FontVariation_ugxw7")
 GameplayGameTitle/styles/focus = SubResource("StyleBoxEmpty_ugxw7")
 GameplayGameTitle/styles/normal = SubResource("StyleBoxEmpty_u2udw")
+HBoxContainerGameControls/base_type = &"HBoxContainer"
+HBoxContainerGameControls/constants/separation = 27
 HeaderLarge/font_sizes/font_size = 46
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/constants/line_spacing = 0
@@ -104,6 +160,10 @@ MarginContainerBase/constants/margin_bottom = 100
 MarginContainerBase/constants/margin_left = 40
 MarginContainerBase/constants/margin_right = 40
 MarginContainerBase/constants/margin_top = 100
+PanelContainerGameControls/base_type = &"PanelSubContainerGameControls"
+PanelContainerGameControls/styles/panel = SubResource("StyleBoxFlat_ugxw7")
+PanelSubContainerGameControls/base_type = &"PanelContainer"
+PanelSubContainerGameControls/styles/panel = SubResource("StyleBoxFlat_u2udw")
 SideTile/base_type = &"Label"
 SideTile/colors/font_color = Color(1, 1, 1, 1)
 SideTile/font_sizes/font_size = 24
