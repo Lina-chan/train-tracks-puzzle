@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dce6dirbr1ku"]
 
-[ext_resource type="Script" uid="uid://dbop771yvss31" path="res://UI/main_menu.gd" id="1_d8nwk"]
+[ext_resource type="Script" uid="uid://dbop771yvss31" path="res://scripts/main_menu.gd" id="1_d8nwk"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="1_p8ccj"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="2_4cwpn"]
-[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="3_4cwpn"]
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="3_4cwpn"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f40uw"]
 

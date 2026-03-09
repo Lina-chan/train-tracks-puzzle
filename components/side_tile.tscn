@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cdyq3mkie6hxq"]
 
-[ext_resource type="Script" uid="uid://c18yugksgk86o" path="res://components/side_tile.gd" id="1_emsxx"]
+[ext_resource type="Script" uid="uid://c18yugksgk86o" path="res://scripts/components/side_tile.gd" id="1_emsxx"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_wlghj"]
-[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="3_8yucl"]
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="3_8yucl"]
 
 [node name="SideTile" type="Label" unique_id=1434826124]
 custom_minimum_size = Vector2(8, 8)
