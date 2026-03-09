@@ -8,6 +8,7 @@ signal puzzle_solved()
 @export var current_level: PuzzleLevel
 @onready var solution_checker: SolutionChecker = $SolutionChecker
 @export var states_component: States
+@export var tile_size : int = 20
 
 var cells: Array[Array] = [] 
 var undo_stack: Array[Dictionary] = [] 
@@ -75,7 +76,9 @@ func on_cell_changed(_pos) -> void:
 	constraints_updated.emit(solution_checker.get_row_constraints(),solution_checker.get_col_constraints())
 	if solution_checker.constraints_satisfied():
 		if solution_checker.check_solution():
-			print("Done!")
+			for child in self.get_children():
+				if child is GridCell:
+					child.is_locked = 1
 			puzzle_solved.emit()
 	pass
 
@@ -109,3 +112,7 @@ func cell_is_track(pos: Vector2i) -> bool:
 
 func in_bounds(pos: Vector2i) -> bool:
 	return pos.x >= 0 and pos.x < current_level.columns and pos.y >= 0 and pos.y < current_level.rows
+	
+func get_cell_from_position(pos: Vector2):
+	return get_cell((pos - global_position) / tile_size)
+	

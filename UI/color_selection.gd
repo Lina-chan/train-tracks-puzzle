@@ -1,5 +1,5 @@
 class_name ColorSelection
-extends Node
+extends Resource
 
 @export var main_menu_color : Color
 @export var level_selection_color : Color
@@ -13,3 +13,6 @@ extends Node
 @export var side_tile_color_bad : Color
 @export var side_tile_color_good : Color
 @export var locked_grid_cell_color : Color
+@export var selected_cell_color : Color
+@export var measure_mode_font : FontFile
+@export var measure_mode_font_size : int

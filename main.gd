@@ -4,12 +4,12 @@ extends Node
 @onready var level_menu: Control = $LevelMenu
 @onready var gameplay: Control = $Gameplay
 @onready var win_screen: Control = $WinScreen
-@onready var level_space: VBoxContainer = $Gameplay/HBoxContainer/LevelSpace
+@onready var level_space: VBoxContainer = $Gameplay/VBoxContainer/HBoxContainer/LevelSpace
 @onready var tutorial: Control = $Tutorial
 @onready var settings: Control = $Settings
-@onready var ui_background: ColorRect = $Gameplay/UI/UIBackground
+@onready var ui_background: ColorRect = $Gameplay/VBoxContainer/UIBackground
 @onready var background: ColorRect = $Gameplay/Background
-@onready var game_title_bg: ColorRect = $Gameplay/GameTitleBG
+@onready var game_title_bg: ColorRect = $Gameplay/VBoxContainer/GameTitleBG
 
 @export var color_selection : ColorSelection 
 
@@ -41,11 +41,10 @@ func _on_play() -> void:
 func _on_select_level() -> void:
 	level_menu.show()
 	main_menu.hide()
-
+	gameplay.hide()
 
 func _on_settings() -> void:
 	settings.show()
-
 
 func _on_tutorial() -> void:
 	tutorial.show()
@@ -59,4 +58,3 @@ func _on_level_selected(level_name: Variant) -> void:
 
 func _on_back() -> void:
 	_ready()
-	

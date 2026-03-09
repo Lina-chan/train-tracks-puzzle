@@ -6,8 +6,8 @@
 script = ExtResource("1_0mkpn")
 columns = 4
 rows = 4
-col_clues = Array[int]([4, 4, 4, 4])
-row_clues = Array[int]([4, 4, 4, 4])
+col_clues = Array[int]([3, 4, 4, 1])
+row_clues = Array[int]([3, 3, 2, 4])
 point_a = 3
 point_b = 3
 start = Vector2i(0, 3)
