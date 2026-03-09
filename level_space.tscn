@@ -1,21 +1,22 @@
 [gd_scene format=3 uid="uid://ch3sb7b1ynumr"]
 
-[ext_resource type="Script" uid="uid://b2riscjqblnyc" path="res://level_space.gd" id="1_eyqmn"]
-[ext_resource type="Script" uid="uid://bg2qde7c0gl7j" path="res://panel_columns.gd" id="2_eh0pm"]
-[ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://puzzle_grid.gd" id="2_eyqmn"]
-[ext_resource type="Script" uid="uid://c7lhhlfbhxdoi" path="res://panel_rows.gd" id="3_1osyp"]
+[ext_resource type="Script" uid="uid://b2riscjqblnyc" path="res://scripts/level_space.gd" id="1_eyqmn"]
+[ext_resource type="Script" uid="uid://bg2qde7c0gl7j" path="res://scripts/panel_columns.gd" id="2_eh0pm"]
+[ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://scripts/puzzle_grid.gd" id="2_eyqmn"]
+[ext_resource type="Script" uid="uid://c7lhhlfbhxdoi" path="res://scripts/panel_rows.gd" id="3_1osyp"]
 [ext_resource type="PackedScene" uid="uid://c208mpxub1686" path="res://components/grid_cell.tscn" id="3_44yly"]
-[ext_resource type="Resource" uid="uid://b48xbeo2c2f8p" path="res://levels/level_01.tres" id="3_eh0pm"]
-[ext_resource type="Resource" uid="uid://f2upgu1pse7o" path="res://Resources/current_controls_state.tres" id="3_rri4r"]
+[ext_resource type="Resource" uid="uid://b48xbeo2c2f8p" path="res://resources/levels/level_01.tres" id="3_eh0pm"]
+[ext_resource type="Resource" uid="uid://wfr15jocits7" path="res://resources/level_list.tres" id="3_ocv2m"]
+[ext_resource type="Resource" uid="uid://f2upgu1pse7o" path="res://resources/current_controls_state.tres" id="3_rri4r"]
 [ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://components/solution_checker.tscn" id="4_1osyp"]
-[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="4_7wnau"]
-[ext_resource type="Script" uid="uid://doj7q4cbiuy0v" path="res://panel_path_start.gd" id="4_44yly"]
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="4_7wnau"]
+[ext_resource type="Script" uid="uid://doj7q4cbiuy0v" path="res://scripts/panel_path_start.gd" id="4_44yly"]
 [ext_resource type="PackedScene" uid="uid://cdyq3mkie6hxq" path="res://components/side_tile.tscn" id="4_riagl"]
-[ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://panel_path_end.gd" id="5_1d0uc"]
+[ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://scripts/panel_path_end.gd" id="5_1d0uc"]
 [ext_resource type="Texture2D" uid="uid://bjj25rvsm4ffj" path="res://assets/grass.png" id="6_0jaam"]
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="6_1d0uc"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="11_h3twc"]
-[ext_resource type="Script" uid="uid://cspkxtbgo221r" path="res://components/cell_selector.gd" id="14_kowef"]
+[ext_resource type="Script" uid="uid://cspkxtbgo221r" path="res://scripts/components/cell_selector.gd" id="14_kowef"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h3twc"]
 
@@ -33,8 +34,8 @@ size_flags_vertical = 3
 mouse_filter = 2
 alignment = 1
 script = ExtResource("1_eyqmn")
-_level_name = "level_01"
 controls_state = ExtResource("3_rri4r")
+level_list = ExtResource("3_ocv2m")
 
 [node name="CellSelector" type="Control" parent="." unique_id=1751123503 node_paths=PackedStringArray("states_component")]
 top_level = true

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ColorSelection" format=3 uid="uid://d2a2hjugncw3j"]
+
+[ext_resource type="FontFile" uid="uid://civpajwbj0gbv" path="res://assets/8-bit Arcade In.ttf" id="1_6yl8j"]
+[ext_resource type="Script" uid="uid://cftaqa8by4alb" path="res://scripts/resources/color_selection.gd" id="1_8tfnr"]
+
+[resource]
+script = ExtResource("1_8tfnr")
+main_menu_color = Color(0.36862746, 0.70980394, 0.7254902, 1)
+level_selection_color = Color(0.54901963, 0.6039216, 0.78039217, 1)
+tutorial_color = Color(0.3529412, 0.7764706, 0.44313726, 1)
+gameplay_ui_background_color = Color(0.08627451, 0.003921569, 0.050980393, 1)
+gameplay_background_color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+game_title_bg_color = Color(0.08627451, 0.003921569, 0.050980393, 1)
+win_screen_color = Color(1, 1, 0.5372549, 1)
+win_screen_bg_color = Color(1, 1, 0.5372549, 0.3529412)
+side_tile_color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+side_tile_color_bad = Color(0.35686275, 0, 0, 1)
+side_tile_color_good = Color(0, 0.37254903, 0, 1)
+locked_grid_cell_color = Color(0, 0, 0, 0.39215687)
+selected_cell_color = Color(0, 0, 1, 0.23529412)
+measure_mode_font = ExtResource("1_6yl8j")
+measure_mode_font_size = 60
+metadata/_custom_type_script = "uid://cftaqa8by4alb"

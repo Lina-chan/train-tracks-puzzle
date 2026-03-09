@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://03y1kffncexy"]
 
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="1_2lw0x"]
-[ext_resource type="Script" uid="uid://c7lyssp27hvsw" path="res://UI/win_screen.gd" id="1_wmwda"]
-[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="2_qpj51"]
+[ext_resource type="Script" uid="uid://c7lyssp27hvsw" path="res://scripts/win_screen.gd" id="1_wmwda"]
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="2_qpj51"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="2_w024j"]
 
 [node name="WinScreen" type="Control" unique_id=1328778306]

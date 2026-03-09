@@ -1,6 +1,0 @@
-[gd_resource type="Resource" script_class="LevelList" format=3 uid="uid://wfr15jocits7"]
-
-[ext_resource type="Script" uid="uid://yf08l7nfjjyv" path="res://level_list.gd" id="1_qset6"]
-
-[resource]
-script = ExtResource("1_qset6")

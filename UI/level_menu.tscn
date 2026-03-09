@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://bgxqixwk3n4qs"]
 
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_pssaq"]
-[ext_resource type="Script" uid="uid://c0ce5jk322pbc" path="res://UI/level_menu.gd" id="1_u2a6m"]
-[ext_resource type="Script" uid="uid://yf08l7nfjjyv" path="res://level_list.gd" id="2_e3cpa"]
+[ext_resource type="Script" uid="uid://c0ce5jk322pbc" path="res://scripts/level_menu.gd" id="1_u2a6m"]
+[ext_resource type="Resource" uid="uid://wfr15jocits7" path="res://resources/level_list.tres" id="2_m0t5y"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_7gka2"]
 [ext_resource type="PackedScene" uid="uid://bg0rguxybeyyc" path="res://UI/level_button.tscn" id="3_e3cpa"]
-[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="4_m0t5y"]
-
-[sub_resource type="Resource" id="Resource_m0t5y"]
-script = ExtResource("2_e3cpa")
-metadata/_custom_type_script = "uid://yf08l7nfjjyv"
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="4_m0t5y"]
 
 [sub_resource type="Theme" id="Theme_m0t5y"]
 
@@ -23,7 +19,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_u2a6m")
-level_list_res = SubResource("Resource_m0t5y")
+level_list_res = ExtResource("2_m0t5y")
 button_scene = ExtResource("3_e3cpa")
 color_selection = ExtResource("4_m0t5y")
 
