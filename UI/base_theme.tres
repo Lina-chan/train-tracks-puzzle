@@ -69,8 +69,7 @@ spacing_bottom = -6
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u2udw"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugxw7"]
-bg_color = Color(0.08627451, 0.003921569, 0.050980393, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_76sb2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u2udw"]
 border_width_left = 2
@@ -109,7 +108,7 @@ Button/constants/align_to_largest_stylebox = 0
 Button/constants/h_separation = 4
 Button/constants/icon_max_width = 0
 Button/constants/outline_size = 0
-Button/font_sizes/font_size = 24
+Button/font_sizes/font_size = 40
 Button/styles/disabled = SubResource("StyleBoxTexture_ugxw7")
 Button/styles/focus = SubResource("StyleBoxTexture_u2udw")
 Button/styles/hover = SubResource("StyleBoxTexture_u2udw")
@@ -135,7 +134,7 @@ GameTitle/colors/font_shadow_color = Color(1, 1, 1, 1)
 GameTitle/constants/shadow_offset_x = 4
 GameTitle/constants/shadow_offset_y = 3
 GameTitle/constants/shadow_outline_size = 4
-GameTitle/font_sizes/font_size = 70
+GameTitle/font_sizes/font_size = 160
 GameTitle/fonts/font = ExtResource("2_ugxw7")
 GameplayGameTitle/base_type = &"Label"
 GameplayGameTitle/colors/font_color = Color(1, 1, 1, 1)
@@ -145,7 +144,7 @@ GameplayGameTitle/styles/focus = SubResource("StyleBoxEmpty_ugxw7")
 GameplayGameTitle/styles/normal = SubResource("StyleBoxEmpty_u2udw")
 HBoxContainerGameControls/base_type = &"HBoxContainer"
 HBoxContainerGameControls/constants/separation = 27
-HeaderLarge/font_sizes/font_size = 46
+HeaderLarge/font_sizes/font_size = 100
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/constants/line_spacing = 0
 Label/constants/shadow_offset_x = 0
@@ -161,7 +160,7 @@ MarginContainerBase/constants/margin_left = 40
 MarginContainerBase/constants/margin_right = 40
 MarginContainerBase/constants/margin_top = 100
 PanelContainerGameControls/base_type = &"PanelSubContainerGameControls"
-PanelContainerGameControls/styles/panel = SubResource("StyleBoxFlat_ugxw7")
+PanelContainerGameControls/styles/panel = SubResource("StyleBoxEmpty_76sb2")
 PanelSubContainerGameControls/base_type = &"PanelContainer"
 PanelSubContainerGameControls/styles/panel = SubResource("StyleBoxFlat_u2udw")
 SideTile/base_type = &"Label"
@@ -170,4 +169,4 @@ SideTile/font_sizes/font_size = 24
 TutorialText/base_type = &"Label"
 TutorialText/colors/font_color = Color(1, 1, 1, 1)
 TutorialText/constants/paragraph_spacing = 15
-TutorialText/font_sizes/font_size = 42
+TutorialText/font_sizes/font_size = 34

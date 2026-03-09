@@ -52,6 +52,7 @@ theme_type_variation = &"GameTitle"
 text = "Train Track Puzzle"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1957750156]
 layout_mode = 2

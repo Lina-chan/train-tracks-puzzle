@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d3tgwy0bdajt0" path="res://assets/icons/draw_measure.svg" id="3_klhro"]
 [ext_resource type="ButtonGroup" uid="uid://brc1a43gyapxv" path="res://resources/mouse_drag_mode_button_group.tres" id="5_d7cde"]
 [ext_resource type="Texture2D" uid="uid://q67lcmina36b" path="res://assets/icons/draw_free.svg" id="5_e823y"]
+[ext_resource type="Script" uid="uid://f1tlpqf7xmfp" path="res://scripts/components/flex_box_container.gd" id="5_mnci7"]
 [ext_resource type="Texture2D" uid="uid://c6nuowhtrcyky" path="res://assets/icons/draw_box.svg" id="6_xr2id"]
 [ext_resource type="Texture2D" uid="uid://c6dvydyassfs8" path="res://assets/icons/not_empty.svg" id="7_d7cde"]
 [ext_resource type="Texture2D" uid="uid://coheaw6sfngse" path="res://assets/icons/draw_line.svg" id="8_d7cde"]
@@ -46,11 +47,13 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1302475800]
+[node name="HBoxContainer" type="BoxContainer" parent="MarginContainer" unique_id=1694254108]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 48
 alignment = 1
+script = ExtResource("5_mnci7")
+metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="Left Side" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1561246482]
 layout_mode = 2
