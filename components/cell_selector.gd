@@ -6,6 +6,8 @@ extends Control
 @export var color_selection : ColorSelection
 @export var states_component: States
 
+@onready var title: Label = $"../TitleBox/Title"
+
 var selecting : bool = false
 var drag_start : Vector2
 var select_box: Rect2
@@ -34,7 +36,9 @@ func _on_grid_input(e: InputEvent) -> void:
 			if e.is_released():
 				if drag_start.is_equal_approx(event_position):
 					selecting = false
-					puzzle_grid.get_cell_from_position(event_position).toggle_track()
+					puzzle_grid.get_cell_from_position(event_position).select()
+					set_cells_state()
+					puzzle_grid.get_cell_from_position(event_position).deselect()
 				else:
 					if current_mouse_drag_mode != MouseDragMode.MEASURE \
 					and selecting:

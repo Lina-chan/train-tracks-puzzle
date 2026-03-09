@@ -14,6 +14,8 @@ signal puzzle_solved()
 @onready var title = $TitleBox/Title
 @onready var grid_plus_panels = $Container/Control
 @onready var cell_selector: Control = $CellSelector
+@onready var hint_box: MarginContainer = $"Hint Box"
+@onready var path_hint: Label = $"Hint Box/Path hint"
 
 func _ready() -> void:
 	resize_grid()
@@ -24,6 +26,7 @@ func _ready() -> void:
 func load_level(level_name) -> void:
 	var path = "res://levels/{level}.tres".format({"level" : level_name})
 	var level = load(path)
+	hint_box.hide()
 	if level_name.rfind("tutorial") >1:
 		$TitleBox.hide()
 	puzzle_grid.set_custom_minimum_size(Vector2((level.columns)*tile_size, (level.rows)*tile_size))
@@ -50,6 +53,7 @@ func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
 func _on_puzzle_solved() -> void:
+	hint_box.hide()
 	puzzle_solved.emit()
 
 

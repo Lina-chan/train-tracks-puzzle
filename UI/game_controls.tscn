@@ -78,17 +78,20 @@ alignment = 1
 [node name="Undo" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=2675570]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
+action_mode = 0
 icon = ExtResource("1_jk2tn")
 
 [node name="Reset" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=449203388]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
+action_mode = 0
 icon = ExtResource("2_tx12b")
 
 [node name="Measure" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=1385116491]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("5_d7cde")
 icon = ExtResource("3_klhro")
 metadata/MouseDragMode = 3
@@ -115,6 +118,7 @@ layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
 button_pressed = true
+action_mode = 0
 button_group = ExtResource("5_d7cde")
 icon = ExtResource("4_m26rq")
 metadata/MouseDragMode = 1
@@ -123,6 +127,7 @@ metadata/MouseDragMode = 1
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("5_d7cde")
 icon = ExtResource("5_e823y")
 metadata/MouseDragMode = 0
@@ -131,6 +136,7 @@ metadata/MouseDragMode = 0
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("5_d7cde")
 icon = ExtResource("6_xr2id")
 metadata/MouseDragMode = 2
@@ -152,6 +158,7 @@ custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"HBoxContainerGameControls"
+action_mode = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack" unique_id=939698210]
 layout_mode = 1
@@ -216,28 +223,28 @@ alignment = 1
 
 [node name="Empty" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=34288263]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 theme_override_icons/icon = ExtResource("10_nifil")
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("11_tx12b")
 metadata/TrackState = -10
 
 [node name="Invalid" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=1124949273]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("12_klhro")
 metadata/TrackState = -20
 
 [node name="NotEmpty" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=2059096230]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("13_m26rq")
 metadata/TrackState = -30
@@ -259,27 +266,27 @@ alignment = 1
 
 [node name="MiddleV" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=2056765076]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("14_e823y")
 metadata/TrackState = 3
 
 [node name="RightDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=1302877001]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("15_xr2id")
 metadata/TrackState = 4
 
 [node name="LeftDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=881077771]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("16_d7cde")
 icon_alignment = 1
@@ -301,27 +308,27 @@ alignment = 1
 
 [node name="MiddleH" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=1553138561]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("17_mnci7")
 metadata/TrackState = 2
 
 [node name="RightUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=554782918]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("18_f105m")
 metadata/TrackState = 5
 
 [node name="LeftUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=933395323]
 layout_mode = 2
-mouse_filter = 1
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
+action_mode = 0
 button_group = ExtResource("14_mnci7")
 icon = ExtResource("19_nifil")
 metadata/TrackState = 1

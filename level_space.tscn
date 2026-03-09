@@ -140,9 +140,11 @@ cell_scene = ExtResource("3_44yly")
 current_level = ExtResource("3_eh0pm")
 states_component = NodePath("States")
 
-[node name="SolutionChecker" parent="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=1998198097 node_paths=PackedStringArray("puzzle_grid") instance=ExtResource("4_1osyp")]
+[node name="SolutionChecker" parent="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=1998198097 node_paths=PackedStringArray("puzzle_grid", "hint_box", "path_hint") instance=ExtResource("4_1osyp")]
 puzzle_grid = NodePath("..")
 current_level = ExtResource("3_eh0pm")
+hint_box = NodePath("../../../../../../Hint Box")
+path_hint = NodePath("../../../../../../Hint Box/Path hint")
 
 [node name="States" parent="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=128884519 instance=ExtResource("6_1d0uc")]
 
@@ -183,6 +185,21 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
 
 [node name="States" parent="." unique_id=1047446968 instance=ExtResource("6_1d0uc")]
+
+[node name="Hint Box" type="MarginContainer" parent="." unique_id=1697788580]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 15
+
+[node name="Path hint" type="Label" parent="Hint Box" unique_id=471536776]
+custom_minimum_size = Vector2(250, 20)
+layout_mode = 2
+theme = ExtResource("11_h3twc")
+theme_type_variation = &"LevelName"
+text = "Almost there!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="constraints_updated" from="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="Container/Control/PanelColumns" method="_on_constraints_updated"]
 [connection signal="constraints_updated" from="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="Container/Control/PanelRows" method="_on_constraints_updated"]

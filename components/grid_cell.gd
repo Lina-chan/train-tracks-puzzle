@@ -124,7 +124,6 @@ func select():
 	add_to_group('selected_cells')
 
 func deselect():
-	if is_locked: return
 	if not is_selected: return
 	is_selected = 0
 	locked_cell_filter.hide()
