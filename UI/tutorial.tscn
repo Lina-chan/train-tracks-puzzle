@@ -6,6 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://d1ibuep4anl6t" path="res://assets/tutorial_panel_texture.tres" id="3_0cr88"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="3_hu44a"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="4_0cr88"]
+[ext_resource type="Script" uid="uid://f1tlpqf7xmfp" path="res://scripts/components/flex_box_container.gd" id="5_84do4"]
 [ext_resource type="Resource" uid="uid://b6prr3wfihl0j" path="res://resources/tutorial_controls_state.tres" id="6_m8qsh"]
 [ext_resource type="Resource" uid="uid://18a405w3aayr" path="res://resources/tutorial_level_list.tres" id="7_oe8iu"]
 [ext_resource type="PackedScene" uid="uid://y8totljqrm36" path="res://UI/game_controls.tscn" id="7_yfxfi"]
@@ -16,17 +17,17 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0cr88"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_oe8iu"]
-resource_name = "mouse_drag_mode"
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_84do4"]
-resource_name = "track_selected_mode"
-allow_unpress = true
-
 [sub_resource type="ButtonGroup" id="ButtonGroup_x5oks"]
 resource_name = "mouse_drag_mode"
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_5vyj0"]
+resource_name = "track_selected_mode"
+allow_unpress = true
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_4wu57"]
+resource_name = "mouse_drag_mode"
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_ymi0t"]
 resource_name = "track_selected_mode"
 allow_unpress = true
 
@@ -118,11 +119,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="CenterContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox" unique_id=1215977148]
+[node name="CenterContainer" type="BoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox" unique_id=758487626]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 alignment = 1
+script = ExtResource("5_84do4")
+metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="LevelSpace1" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/CenterContainer" unique_id=1891160210 instance=ExtResource("3_hu44a")]
 layout_mode = 2
@@ -195,12 +198,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="CenterContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=703289954]
+[node name="CenterContainer" type="BoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=922126219]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 theme_override_constants/separation = 20
 alignment = 1
+script = ExtResource("5_84do4")
+metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="LevelSpace2" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/CenterContainer" unique_id=2084069143 instance=ExtResource("3_hu44a")]
 layout_mode = 2
@@ -213,8 +218,8 @@ level_list = ExtResource("7_oe8iu")
 [node name="GameControls" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/CenterContainer/LevelSpace2" unique_id=693870577 instance=ExtResource("7_yfxfi")]
 layout_mode = 2
 controls_state = ExtResource("6_m8qsh")
-mouse_drag_mode_bgr = SubResource("ButtonGroup_oe8iu")
-track_selected_bgr = SubResource("ButtonGroup_84do4")
+mouse_drag_mode_bgr = SubResource("ButtonGroup_x5oks")
+track_selected_bgr = SubResource("ButtonGroup_5vyj0")
 
 [node name="Text2" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=728595781]
 visible = false
@@ -284,11 +289,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="CenterContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=970485891]
+[node name="CenterContainer" type="BoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=115611998]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 alignment = 1
+script = ExtResource("5_84do4")
+metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="LevelSpace3" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/CenterContainer" unique_id=1359439827 instance=ExtResource("3_hu44a")]
 layout_mode = 2
@@ -300,8 +307,8 @@ level_list = ExtResource("7_oe8iu")
 [node name="GameControls" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/CenterContainer/LevelSpace3" unique_id=129186739 instance=ExtResource("7_yfxfi")]
 layout_mode = 2
 controls_state = ExtResource("6_m8qsh")
-mouse_drag_mode_bgr = SubResource("ButtonGroup_x5oks")
-track_selected_bgr = SubResource("ButtonGroup_5vyj0")
+mouse_drag_mode_bgr = SubResource("ButtonGroup_4wu57")
+track_selected_bgr = SubResource("ButtonGroup_ymi0t")
 
 [node name="Text3" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=324691437]
 visible = false

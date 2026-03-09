@@ -6,15 +6,16 @@
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://03y1kffncexy" path="res://UI/win_screen.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://y8totljqrm36" path="res://UI/game_controls.tscn" id="5_4c57u"]
+[ext_resource type="Script" uid="uid://f1tlpqf7xmfp" path="res://scripts/components/flex_box_container.gd" id="5_efxa6"]
 [ext_resource type="PackedScene" uid="uid://dce6dirbr1ku" path="res://UI/main_menu.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bgxqixwk3n4qs" path="res://UI/level_menu.tscn" id="6_7mycd"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://UI/tutorial.tscn" id="9_kek77"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_4c57u"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_dg77c"]
 resource_name = "mouse_drag_mode"
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_efxa6"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_ycdy4"]
 resource_name = "track_selected_mode"
 allow_unpress = true
 
@@ -112,19 +113,22 @@ size_flags_horizontal = 1
 text = "Select Level
 "
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Gameplay/VBoxContainer" unique_id=1767445289]
+[node name="HBoxContainer" type="BoxContainer" parent="Gameplay/VBoxContainer" unique_id=1380577084]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 alignment = 1
+vertical = true
+script = ExtResource("5_efxa6")
+metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="LevelSpace" parent="Gameplay/VBoxContainer/HBoxContainer" unique_id=1805947939 instance=ExtResource("2_h2yge")]
 layout_mode = 2
 
-[node name="GameControls" parent="Gameplay/VBoxContainer" unique_id=693870577 instance=ExtResource("5_4c57u")]
+[node name="GameControls" parent="Gameplay/VBoxContainer/HBoxContainer" unique_id=693870577 instance=ExtResource("5_4c57u")]
 layout_mode = 2
-mouse_drag_mode_bgr = SubResource("ButtonGroup_4c57u")
-track_selected_bgr = SubResource("ButtonGroup_efxa6")
+mouse_drag_mode_bgr = SubResource("ButtonGroup_dg77c")
+track_selected_bgr = SubResource("ButtonGroup_ycdy4")
 
 [node name="Background" type="ColorRect" parent="Gameplay" unique_id=165590102]
 z_index = -10
@@ -166,9 +170,9 @@ offset_bottom = 40.0
 [connection signal="pressed" from="Gameplay/VBoxContainer/UIBackground/MarginContainer/HBoxContainer/Back" to="." method="_on_back"]
 [connection signal="pressed" from="Gameplay/VBoxContainer/UIBackground/MarginContainer/HBoxContainer/Levels" to="." method="_on_select_level"]
 [connection signal="puzzle_solved" from="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" to="." method="_on_puzzle_solved"]
-[connection signal="not_empty_to_track_pressed" from="Gameplay/VBoxContainer/GameControls" to="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" method="_on_not_empty_to_track_pressed"]
-[connection signal="reset_pressed" from="Gameplay/VBoxContainer/GameControls" to="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" method="_on_reset_pressed"]
-[connection signal="undo_pressed" from="Gameplay/VBoxContainer/GameControls" to="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" method="_on_undo_pressed"]
+[connection signal="not_empty_to_track_pressed" from="Gameplay/VBoxContainer/HBoxContainer/GameControls" to="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" method="_on_not_empty_to_track_pressed"]
+[connection signal="reset_pressed" from="Gameplay/VBoxContainer/HBoxContainer/GameControls" to="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" method="_on_reset_pressed"]
+[connection signal="undo_pressed" from="Gameplay/VBoxContainer/HBoxContainer/GameControls" to="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" method="_on_undo_pressed"]
 [connection signal="restart" from="WinScreen" to="." method="_on_win_screen_restart"]
 [connection signal="play" from="MainMenu" to="." method="_on_play"]
 [connection signal="select_level" from="MainMenu" to="." method="_on_select_level"]
