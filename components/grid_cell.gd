@@ -7,15 +7,20 @@ signal cell_changed(pos: Vector2i)
 @export var states_component: States
 @export var color_selection : ColorSelection 
 
+var TileState = states_component.TileState
+var TrackState = states_component.TrackState
+
 var grid_pos: Vector2i = Vector2i.ZERO
 
 @export var is_locked: bool = false
 @export var is_track: bool = false
+@export var is_selected: bool = false
 
-@export var current_state = states_component.TileState.EMPTY
-@export var current_track = states_component.TrackState.LD
+@export var current_state = TileState.EMPTY
+@export var current_track = TrackState.LD
 
 @onready var locked_cell_filter: ColorRect = $LockedCellFilter
+
 
 var image_dict =  {
 	"left_down"		:	preload("res://assets/left_down.png"),
@@ -39,57 +44,56 @@ func setup(pos: Vector2i, locked: bool, track: int) -> void:
 	is_locked = locked
 	if is_locked:
 		is_track  		= locked
-		current_state 	= states_component.TileState.TRACK
+		current_state 	= TileState.TRACK
 		@warning_ignore("int_as_enum_without_cast")
 		current_track 	= track
 		
 	else:
-		current_state 	= states_component.TileState.EMPTY
-		current_track 	= states_component.TrackState.NA
+		current_state 	= TileState.EMPTY
+		current_track 	= TrackState.NA
 	refresh_visual()
 
 
 func refresh_visual() -> void:
 	match current_state:
-		states_component.TileState.EMPTY:
+		TileState.EMPTY:
 			is_track = 0
-			current_track = states_component.TrackState.NA
+			current_track = TrackState.NA
 			self.setTile("empty")
-		states_component.TileState.NOT_EMPTY:
+		TileState.NOT_EMPTY:
 			is_track = 0
-			current_track = states_component.TrackState.NA
+			current_track = TrackState.NA
 			self.setTile("not_empty")
-		states_component.TileState.INVALID:
+		TileState.INVALID:
 			is_track = 0
-			current_track = states_component.TrackState.NA
+			current_track = TrackState.NA
 			self.setTile("invalid")
-		states_component.TileState.TRACK:
+		TileState.TRACK:
 			is_track = 1
-			if current_track == states_component.TrackState.NA:
-				current_track = states_component.TrackState.LD
+			if current_track == TrackState.NA:
+				current_track = TrackState.LD
 			self.setTile(states_component.track_state_name(current_track))
-	##for  debugging
-	#var txt = states_component.tile_state_name(current_state) +"\n"+ states_component.track_state_name(current_track)
-	#$Label.set_text(txt)
+	
 		
-func _on_Button_gui_input(event):
-	if event is InputEventMouseButton:
-		if Input.is_action_pressed("left_click"):
-			toggle_track()
-		if Input.is_action_pressed("right_click"):
-			toggle_cell_mode()
+func _on_Button_gui_input(_event):
+	pass
+	#if event is InputEventMouseButton:
+		#if Input.is_action_pressed("left_click"):
+			#toggle_track()
+		#if Input.is_action_pressed("right_click"):
+			#toggle_cell_mode()
 
 func toggle_track() -> void:
 	if not is_locked:
 		cell_toggled.emit(self)
 		match current_state:
-			states_component.TileState.EMPTY:
-				current_state = states_component.TileState.NOT_EMPTY
-			states_component.TileState.NOT_EMPTY:
-				current_state = states_component.TileState.TRACK
-			states_component.TileState.TRACK:
+			TileState.EMPTY:
+				current_state = TileState.NOT_EMPTY
+			TileState.NOT_EMPTY:
+				current_state = TileState.TRACK
+			TileState.TRACK:
 				@warning_ignore("int_as_enum_without_cast")
-				current_track = (current_track + 1) % (states_component.TrackState.size()-1)
+				current_track = (current_track + 1) % (TrackState.size()-1)
 		refresh_visual()
 		cell_changed.emit(self.grid_pos)
 
@@ -97,16 +101,39 @@ func toggle_cell_mode() -> void:
 	if not is_locked:
 		cell_toggled.emit(self)
 		match current_state:
-			states_component.TileState.EMPTY:
-				current_state = states_component.TileState.INVALID
-			states_component.TileState.NOT_EMPTY:
-				current_state = states_component.TileState.INVALID
-			states_component.TileState.TRACK:
-				current_state = states_component.TileState.INVALID
-			states_component.TileState.INVALID:
-				current_state = states_component.TileState.EMPTY
+			TileState.EMPTY:
+				current_state = TileState.INVALID
+			TileState.NOT_EMPTY:
+				current_state = TileState.EMPTY
+			TileState.TRACK:
+				current_state = TileState.EMPTY
+			TileState.INVALID:
+				current_state = TileState.EMPTY
 		refresh_visual()
 		cell_changed.emit(self.grid_pos)
 
 func setTile(TileName):
 	self.texture_normal = image_dict[TileName]
+	
+func select():
+	if is_locked: return
+	if is_selected: return
+	is_selected = 1
+	locked_cell_filter.set_color(color_selection.selected_cell_color)
+	locked_cell_filter.show()
+	add_to_group('selected_cells')
+
+func deselect():
+	if not is_selected: return
+	is_selected = 0
+	locked_cell_filter.hide()
+	remove_from_group('selected_cells')
+	
+func is_in_selection_box(box:  Rect2):
+	var p = global_position + size / 2
+	return box.has_point(p)
+	
+func set_label(mouse_drag_mode, track_selected_mode):
+	var txt : String = str("MouseDragMode " , mouse_drag_mode , ",\nTrackState " ,  track_selected_mode)
+	$Label.set_text(txt)
+	

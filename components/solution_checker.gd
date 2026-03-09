@@ -4,7 +4,9 @@ extends Node
 @onready var states_component: States = $States
 @export var puzzle_grid: PuzzleGrid
 @export var current_level: PuzzleLevel
-@export var color_selection : ColorSelection 
+@export var color_selection : ColorSelection
+@export var hint_box : Control
+@export var path_hint : Label
 
 var row_colors	:	Array[Color] = []
 var col_colors	:	Array[Color] = []
@@ -134,10 +136,11 @@ func exit_dir(tile: int, incoming_dir: Dir) -> int:
 	return -1
 
 func path_exists() -> bool:
-	print("Start path check")
+	path_hint.text = "Searching for path from A to B ..."
+	hint_box.show()
 	print("start: ", current_level.start,", goal: ", current_level.goal )
 	if not puzzle_grid.cell_is_track(current_level.start) or not puzzle_grid.cell_is_track(current_level.goal):
-		print("Start and goal not tracks")
+		path_hint.text = "Level info error"
 		return false
 	var came_from: Dir = Dir.LEFT
 	var current: Vector2i = current_level.start
@@ -145,31 +148,34 @@ func path_exists() -> bool:
 	visited.clear()
 	while true:
 		if not puzzle_grid.cell_is_track(current):
-			print("Not on track")
+			path_hint.text = "Path broken"
 			return false
 		visited.append(current)
 		if current == current_level.goal:
-			print("Goal reached")
+			path_hint.text = "Goal reached"
 			if len(visited) == sum(current_level.col_clues):
+				hint_box.hide()
 				return true
+			else:
+				path_hint.text = "Some tracks disconnected from path"
 		var tile: GridCell = puzzle_grid.get_cell(current)
 		var exit: int = exit_dir(tile.current_track, came_from)
 		if exit == came_from:
-			print("Connect to start")
+			path_hint.text = "Loop!"
 			return false
 		if exit == -1:
-			print("Dead end") 
+			path_hint.text = "Path broken"
 		var next_pos : Vector2i = current + DIR_OFFSET[exit]
 		var next_tile : GridCell = puzzle_grid.get_cell(next_pos)
 		if not can_connect(tile, exit, next_tile):
-			print("Path broken")
+			path_hint.text = "Path broken"
 			return false
 		if not puzzle_grid.in_bounds(next_pos):
-			print("Out of bounds")
+			path_hint.text = "Error - out of bounds"
 			return false  
 		if next_pos in visited:
 			print(current, next_pos)
-			print("Loop!")
+			path_hint.text = "Loop!"
 			return false  
 		came_from = OPPOSITE[exit]
 		current = next_pos

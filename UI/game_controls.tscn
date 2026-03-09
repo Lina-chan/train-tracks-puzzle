@@ -1,0 +1,340 @@
+[gd_scene format=3 uid="uid://y8totljqrm36"]
+
+[ext_resource type="Texture2D" uid="uid://3o0j55w406kj" path="res://assets/icons/Navigation-Left--Streamline-Ultimate.png" id="1_jk2tn"]
+[ext_resource type="Script" uid="uid://ci3gk50a5foka" path="res://UI/game_controls.gd" id="1_klhro"]
+[ext_resource type="Resource" uid="uid://f2upgu1pse7o" path="res://Resources/current_controls_state.tres" id="2_m26rq"]
+[ext_resource type="Texture2D" uid="uid://q858bj52lfk2" path="res://assets/icons/Interface-Essential-Refresh--Streamline-Pixel.svg" id="2_tx12b"]
+[ext_resource type="Texture2D" uid="uid://d3tgwy0bdajt0" path="res://assets/icons/Design-Half-Circle-Ruler--Streamline-Pixel.svg" id="3_klhro"]
+[ext_resource type="Texture2D" uid="uid://coheaw6sfngse" path="res://assets/icons/Interface-Essential-Pencil-Edit-2--Streamline-Pixel.svg" id="4_m26rq"]
+[ext_resource type="ButtonGroup" uid="uid://brc1a43gyapxv" path="res://Resources/mouse_drag_mode_button_group.tres" id="5_d7cde"]
+[ext_resource type="Texture2D" uid="uid://q67lcmina36b" path="res://assets/icons/Design-Color-Brush-Paint--Streamline-Pixel.svg" id="5_e823y"]
+[ext_resource type="Texture2D" uid="uid://c6nuowhtrcyky" path="res://assets/icons/Interface-Essential-Edit-Fill--Streamline-Pixel.svg" id="6_xr2id"]
+[ext_resource type="Texture2D" uid="uid://c6dvydyassfs8" path="res://assets/icons/Interface-Essential-Hammer-2--Streamline-Pixel.svg" id="7_d7cde"]
+[ext_resource type="Texture2D" uid="uid://cx2syjh7ckeng" path="res://assets/icons/Arrow-Right-Alt--Streamline-Rounded-Streamline-Material.png" id="8_mnci7"]
+[ext_resource type="Texture2D" uid="uid://c48fu2dv7wjp5" path="res://assets/icons/Railroad--Streamline-Ultimate.png" id="9_f105m"]
+[ext_resource type="Texture2D" uid="uid://dlswn3rdvx47" path="res://assets/empty.png" id="10_nifil"]
+[ext_resource type="Texture2D" uid="uid://b0rv0xma0d0fy" path="res://assets/tiles without lines/empty.png" id="11_tx12b"]
+[ext_resource type="Texture2D" uid="uid://bgvbklte4jqd" path="res://assets/tiles without lines/invalid.png" id="12_klhro"]
+[ext_resource type="Texture2D" uid="uid://dqo2l3e5l4iqg" path="res://assets/tiles without lines/not_empty.png" id="13_m26rq"]
+[ext_resource type="Texture2D" uid="uid://b7ohov577p23f" path="res://assets/tiles without lines/middle_v.png" id="14_e823y"]
+[ext_resource type="ButtonGroup" uid="uid://b0g6jiv7bphmm" path="res://Resources/track_selected_mode_button_group.tres" id="14_mnci7"]
+[ext_resource type="Texture2D" uid="uid://c1tr8ogyabum7" path="res://assets/tiles without lines/right_down.png" id="15_xr2id"]
+[ext_resource type="Texture2D" uid="uid://bcwpjkuptf860" path="res://assets/tiles without lines/left_down.png" id="16_d7cde"]
+[ext_resource type="Texture2D" uid="uid://dm361sluk2vjo" path="res://assets/tiles without lines/middle_h.png" id="17_mnci7"]
+[ext_resource type="Texture2D" uid="uid://kqg3xodw5san" path="res://assets/tiles without lines/right_up.png" id="18_f105m"]
+[ext_resource type="Texture2D" uid="uid://b4xleef01my1g" path="res://assets/tiles without lines/left_up.png" id="19_nifil"]
+[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="22_e823y"]
+
+[node name="GameControls" type="PanelContainer" unique_id=693870577 node_paths=PackedStringArray("states_component")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"PanelContainerGameControls"
+script = ExtResource("1_klhro")
+controls_state = ExtResource("2_m26rq")
+states_component = NodePath("States")
+mouse_drag_mode_bgr = ExtResource("5_d7cde")
+track_selected_bgr = ExtResource("14_mnci7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1114982213]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1302475800]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="Left Side" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1561246482]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+alignment = 1
+
+[node name="TopContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/Left Side" unique_id=993153962]
+layout_mode = 2
+theme_type_variation = &"PanelSubContainerGameControls"
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/Left Side/TopContainer" unique_id=1130909368]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin" unique_id=73682365]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"HBoxContainerGameControls"
+alignment = 1
+
+[node name="Undo" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=2675570]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+action_mode = 0
+icon = ExtResource("1_jk2tn")
+
+[node name="Reset" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=449203388]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+action_mode = 0
+icon = ExtResource("2_tx12b")
+
+[node name="Measure" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=1385116491]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("5_d7cde")
+icon = ExtResource("3_klhro")
+metadata/MouseDragMode = 3
+
+[node name="MiddleContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/Left Side" unique_id=960484177]
+layout_mode = 2
+theme_type_variation = &"PanelSubContainerGameControls"
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer" unique_id=1949672429]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin" unique_id=1171564144]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"HBoxContainerGameControls"
+alignment = 1
+
+[node name="DrawLine" type="Button" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox" unique_id=718794640]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = ExtResource("5_d7cde")
+icon = ExtResource("4_m26rq")
+metadata/MouseDragMode = 1
+
+[node name="DrawFree" type="Button" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox" unique_id=1477448926]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("5_d7cde")
+icon = ExtResource("5_e823y")
+metadata/MouseDragMode = 0
+
+[node name="DrawBox" type="Button" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox" unique_id=967780488]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("5_d7cde")
+icon = ExtResource("6_xr2id")
+metadata/MouseDragMode = 2
+
+[node name="BottomContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/Left Side" unique_id=780349534]
+visible = false
+layout_mode = 2
+theme_type_variation = &"PanelSubContainerGameControls"
+
+[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer" unique_id=927472186]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="NotEmptyToTrack" type="Button" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin" unique_id=895138973]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"HBoxContainerGameControls"
+action_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack" unique_id=939698210]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 27
+alignment = 1
+
+[node name="Hammer" type="TextureButton" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=265129394]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ButtonControls"
+disabled = true
+texture_normal = ExtResource("7_d7cde")
+
+[node name="To" type="TextureButton" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1284163265]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+disabled = true
+texture_normal = ExtResource("8_mnci7")
+stretch_mode = 3
+
+[node name="Track" type="TextureButton" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1032566247]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ButtonControls"
+disabled = true
+texture_normal = ExtResource("9_f105m")
+
+[node name="RightSide" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=678534504]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"PanelSubContainerGameControls"
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer/RightSide" unique_id=235116843]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+alignment = 1
+
+[node name="TopContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=1223203748]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 16
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer" unique_id=508792997]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"HBoxContainerGameControls"
+alignment = 1
+
+[node name="Empty" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=34288263]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+theme_override_icons/icon = ExtResource("10_nifil")
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("11_tx12b")
+metadata/TrackState = -10
+
+[node name="Invalid" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=1124949273]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("12_klhro")
+metadata/TrackState = -20
+
+[node name="NotEmpty" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=2059096230]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("13_m26rq")
+metadata/TrackState = -30
+
+[node name="MiddleContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=990164574]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 11
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 11
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer" unique_id=1815152839]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"HBoxContainerGameControls"
+alignment = 1
+
+[node name="MiddleV" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=2056765076]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("14_e823y")
+metadata/TrackState = 3
+
+[node name="RightDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=1302877001]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("15_xr2id")
+metadata/TrackState = 4
+
+[node name="LeftDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=881077771]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("16_d7cde")
+icon_alignment = 1
+metadata/TrackState = 0
+
+[node name="BottomContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=1832810234]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 5
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer" unique_id=1273395780]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"HBoxContainerGameControls"
+alignment = 1
+
+[node name="MiddleH" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=1553138561]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("17_mnci7")
+metadata/TrackState = 2
+
+[node name="RightUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=554782918]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("18_f105m")
+metadata/TrackState = 5
+
+[node name="LeftUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=933395323]
+layout_mode = 2
+theme_type_variation = &"ButtonControls"
+toggle_mode = true
+action_mode = 0
+button_group = ExtResource("14_mnci7")
+icon = ExtResource("19_nifil")
+metadata/TrackState = 1
+
+[node name="States" parent="." unique_id=128884519 instance=ExtResource("22_e823y")]
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox/Undo" to="." method="_on_undo_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack" to="." method="_on_not_empty_to_track_pressed"]

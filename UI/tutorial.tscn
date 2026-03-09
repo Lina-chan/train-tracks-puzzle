@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://lotes1esmjm2" path="res://UI/tutorial.gd" id="1_5mrt3"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="2_rwowx"]
+[ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://Resources/colors.tres" id="2_sdy2q"]
 [ext_resource type="StyleBox" uid="uid://d1ibuep4anl6t" path="res://assets/tutorial_panel_texture.tres" id="3_0cr88"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="3_hu44a"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="4_0cr88"]
-[ext_resource type="PackedScene" uid="uid://bknf0i7std14h" path="res://UI/color_selection.tscn" id="5_rwowx"]
+[ext_resource type="Resource" uid="uid://b6prr3wfihl0j" path="res://Resources/tutorial_controls_state.tres" id="6_m8qsh"]
+[ext_resource type="PackedScene" uid="uid://y8totljqrm36" path="res://UI/game_controls.tscn" id="7_yfxfi"]
 
 [sub_resource type="Theme" id="Theme_5mrt3"]
 
@@ -13,7 +15,21 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0cr88"]
 
-[node name="Tutorial" type="Control" unique_id=1736162416 node_paths=PackedStringArray("color_selection")]
+[sub_resource type="ButtonGroup" id="ButtonGroup_yfxfi"]
+resource_name = "mouse_drag_mode"
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_oe8iu"]
+resource_name = "track_selected_mode"
+allow_unpress = true
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_84do4"]
+resource_name = "mouse_drag_mode"
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_x5oks"]
+resource_name = "track_selected_mode"
+allow_unpress = true
+
+[node name="Tutorial" type="Control" unique_id=1736162416]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +37,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5mrt3")
-color_selection = NodePath("ColorSelection")
+color_selection = ExtResource("2_sdy2q")
 
 [node name="Background" type="ColorRect" parent="." unique_id=372931175]
 layout_mode = 1
@@ -109,8 +125,10 @@ alignment = 1
 
 [node name="LevelSpace1" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/CenterContainer" unique_id=1891160210 instance=ExtResource("3_hu44a")]
 layout_mode = 2
+theme_override_constants/separation = 20
 _level_name = "tutorial/tutorial_01"
 tile_size = 60
+controls_state = ExtResource("6_m8qsh")
 
 [node name="Text1" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox" unique_id=1701649156]
 visible = false
@@ -169,7 +187,8 @@ layout_mode = 2
 theme = ExtResource("2_rwowx")
 theme_type_variation = &"TutorialText"
 text = "Numbers show number of tracks in grid or column.
-Right-click to mark tiles without tracks."
+Use controls to paint with different track types.
+On Desktop - Right-click to mark or un-mark tiles without tracks."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -178,12 +197,21 @@ autowrap_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="LevelSpace2" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/CenterContainer" unique_id=2084069143 instance=ExtResource("3_hu44a")]
 layout_mode = 2
+theme_override_constants/separation = 20
 _level_name = "tutorial/tutorial_02"
 tile_size = 60
+controls_state = ExtResource("6_m8qsh")
+
+[node name="GameControls" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/CenterContainer/LevelSpace2" unique_id=693870577 instance=ExtResource("7_yfxfi")]
+layout_mode = 2
+controls_state = ExtResource("6_m8qsh")
+mouse_drag_mode_bgr = SubResource("ButtonGroup_yfxfi")
+track_selected_bgr = SubResource("ButtonGroup_oe8iu")
 
 [node name="Text2" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=728595781]
 visible = false
@@ -248,8 +276,7 @@ custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 theme = ExtResource("2_rwowx")
 theme_type_variation = &"TutorialText"
-text = "All tracks must be connected.
-Loops are not allowed."
+text = "All tracks must be connected into a single path."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -262,7 +289,15 @@ alignment = 1
 
 [node name="LevelSpace3" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/CenterContainer" unique_id=1359439827 instance=ExtResource("3_hu44a")]
 layout_mode = 2
+theme_override_constants/separation = 20
 _level_name = "tutorial/tutorial_03"
+controls_state = ExtResource("6_m8qsh")
+
+[node name="GameControls" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/CenterContainer/LevelSpace3" unique_id=129186739 instance=ExtResource("7_yfxfi")]
+layout_mode = 2
+controls_state = ExtResource("6_m8qsh")
+mouse_drag_mode_bgr = SubResource("ButtonGroup_84do4")
+track_selected_bgr = SubResource("ButtonGroup_x5oks")
 
 [node name="Text3" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=324691437]
 visible = false
@@ -298,8 +333,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
 text = "Back To Menu"
-
-[node name="ColorSelection" parent="." unique_id=600629849 instance=ExtResource("5_rwowx")]
 
 [connection signal="puzzle_solved" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/CenterContainer/LevelSpace1" to="." method="_on_puzzle_1_solved"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/ButtonContainer1/Next" to="." method="_on_next_p1_pressed"]
