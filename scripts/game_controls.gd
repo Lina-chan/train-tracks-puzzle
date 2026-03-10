@@ -14,10 +14,10 @@ const MouseDragMode = controls_state.MouseDragMode
 const TrackState = States.TrackState
 
 @onready var draw_mode_button_mapping :  Dictionary = {
-	 MouseDragMode.MEASURE : $"MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox/Measure",
-	 MouseDragMode.LINE : $"MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox/DrawLine",
-	 MouseDragMode.FREE : $"MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox/DrawFree",
-	 MouseDragMode.BOX : $"MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox/DrawBox"
+	 MouseDragMode.MEASURE : $"MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Measure",
+	 MouseDragMode.LINE : $"MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox/DrawLine",
+	 MouseDragMode.FREE : $"MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox/DrawFree",
+	 MouseDragMode.BOX : $"MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox/DrawBox"
 }
 
 @onready var track_selected_mode_mapping :  Dictionary = {
@@ -39,8 +39,6 @@ func _ready() -> void:
 		button.toggled.connect(_on_track_button_toggled)
 	controls_state.changed.connect(_on_controls_state_changed)
 	_on_controls_state_changed()
-	if get_parent() != null:
-		controls_state= level_space.controls_state
 
 func load_new_state(state : ControlsState) -> void:
 	controls_state.changed.disconnect(_on_controls_state_changed)

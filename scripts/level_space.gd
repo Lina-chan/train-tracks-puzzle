@@ -3,11 +3,13 @@ extends Control
 signal puzzle_solved()
 
 @export var _level_name : String
-@export var tile_size : int
+@export var _tile_size : int
+
 @export var controls_state : ControlsState
 @export var level_list : LevelList
 @export var controls_visible : bool = true
 @export var title_visible : bool = true
+@export var tutorial_text : String
 
 @export_subgroup("Nodes")
 @export var puzzle_grid: PuzzleGrid
@@ -23,14 +25,20 @@ signal puzzle_solved()
 @export var hint_box : Control
 @export var path_hint : Label
 @export var game_controls: Control
+@export var tutorial_text_label: Label 
+@export var tutorial_box: MarginContainer
 
+
+@onready var tile_size : int
 @onready var level : PuzzleLevel
 @onready var levels_dict : Dictionary = level_list.load()
-
 
 func _ready() -> void:
 	game_controls.load_new_state(controls_state)
 	cell_selector.load_state(controls_state)
+	if tutorial_text != '':
+		tutorial_text_label.set_text(tutorial_text)
+		tutorial_box.show()
 	
 	if controls_visible:
 		game_controls.show()
@@ -48,28 +56,34 @@ func _ready() -> void:
 func load_level(level_name) -> void:
 	var path = levels_dict[level_name]
 	level = load(path)
-	if tile_size == 0:
+	if _tile_size == 0:
 		if max(level.columns, level.rows) <= 10:
-			tile_size = 60
-		else:
 			tile_size = 40
-	resize_grid()
+		else:
+			tile_size = 20
+	else:
+		tile_size = _tile_size
+	
 	panel_path_start.generate_hud(level.rows, level.point_a)
 	panel_path_end.generate_hud(level.columns, level.point_b)
 	panel_rows.generate_hud(level.rows, level.row_clues)
 	panel_columns.generate_hud(level.columns, level.col_clues)
 	puzzle_grid.load_level(level)
 	puzzle_grid.tile_size = tile_size
+	resize_grid()
 	title.set_text(level_name.to_upper())
 
 func resize_grid() -> void:
+	grid_plus_panels.set_custom_minimum_size(Vector2((level.columns+2)*tile_size, (level.rows+2)*tile_size))
+	grid_plus_panels.set_custom_minimum_size(Vector2((level.columns+2)*tile_size, (level.rows+2)*tile_size))
 	puzzle_grid.set_custom_minimum_size(Vector2((level.columns)*tile_size, (level.rows)*tile_size))
-	nine_patch_rect.set_custom_minimum_size(Vector2((level.columns)*tile_size, (level.rows)*tile_size))
 	panel_rows.set_custom_minimum_size(Vector2(tile_size,(level.rows)*tile_size))
 	panel_columns.set_custom_minimum_size(Vector2((level.columns)*tile_size,tile_size))
+	panel_path_start.set_custom_minimum_size(Vector2(tile_size,(level.rows)*tile_size))
+	panel_path_end.set_custom_minimum_size(Vector2((level.columns)*tile_size,tile_size))
 	var controls = get_tree().get_nodes_in_group("OutsideGrid")
 	for ctrl in controls:
-		ctrl.set_custom_minimum_size(Vector2(tile_size,tile_size))
+		ctrl.set_size(Vector2(tile_size,tile_size))
 
 func _on_undo_pressed() -> void:
 	puzzle_grid.undo()

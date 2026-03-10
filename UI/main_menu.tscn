@@ -40,8 +40,6 @@ theme_type_variation = &"MarginContainerBase"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1213756659]
 layout_mode = 2
-theme = ExtResource("2_4cwpn")
-theme_override_constants/separation = 80
 alignment = 1
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1382035418]
@@ -56,12 +54,11 @@ autowrap_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1957750156]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 80
 theme_override_styles/separator = SubResource("StyleBoxEmpty_f40uw")
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1887985568]
 layout_mode = 2
-theme = ExtResource("2_4cwpn")
 theme_override_constants/margin_left = 60
 theme_override_constants/margin_right = 60
 

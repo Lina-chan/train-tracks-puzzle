@@ -4,16 +4,11 @@
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="2_4c57u"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://03y1kffncexy" path="res://UI/win_screen.tscn" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://f1tlpqf7xmfp" path="res://scripts/components/flex_box_container.gd" id="5_efxa6"]
+[ext_resource type="Script" uid="uid://c7lyssp27hvsw" path="res://scripts/win_screen.gd" id="3_kek77"]
 [ext_resource type="PackedScene" uid="uid://dce6dirbr1ku" path="res://UI/main_menu.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bgxqixwk3n4qs" path="res://UI/level_menu.tscn" id="6_7mycd"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://UI/tutorial.tscn" id="9_kek77"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_efxa6"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dg77c"]
 
 [node name="Main" type="Control" unique_id=363617549 node_paths=PackedStringArray("main_menu", "level_menu", "gameplay", "win_screen", "level_space", "tutorial", "settings", "ui_background", "background", "game_title_bg")]
 layout_mode = 3
@@ -26,17 +21,16 @@ script = ExtResource("1_h2yge")
 main_menu = NodePath("MainMenu")
 level_menu = NodePath("LevelMenu")
 gameplay = NodePath("Gameplay")
-win_screen = NodePath("WinScreen")
-level_space = NodePath("Gameplay/VBoxContainer/HBoxContainer/LevelSpace")
+win_screen = NodePath("Gameplay/WinScreen")
+level_space = NodePath("Gameplay/LevelSpace")
 tutorial = NodePath("Tutorial")
 settings = NodePath("Settings")
-ui_background = NodePath("Gameplay/VBoxContainer/FlexBoxContainer/Control2/UIBackground")
+ui_background = NodePath("Gameplay/UIBackground")
 background = NodePath("Gameplay/Background")
-game_title_bg = NodePath("Gameplay/VBoxContainer/FlexBoxContainer/Control/GameTitleBG")
+game_title_bg = NodePath("Gameplay/Title/GameTitleBG")
 color_selection = ExtResource("2_4c57u")
 
 [node name="Gameplay" type="Control" parent="." unique_id=52384166]
-z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,30 +39,141 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Gameplay" unique_id=1304606445]
+[node name="WinScreen" type="Control" parent="Gameplay" unique_id=1441628910 node_paths=PackedStringArray("background", "color_rect_3")]
+visible = false
+z_index = 2
+layout_mode = 1
+anchor_right = 0.75000006
+anchor_bottom = 1.0
+offset_right = -6.1035156e-05
+script = ExtResource("3_kek77")
+color_selection = ExtResource("2_4c57u")
+background = NodePath("Background")
+color_rect_3 = NodePath("Label/ColorRect3")
+
+[node name="Background" type="ColorRect" parent="Gameplay/WinScreen" unique_id=1692338736]
+z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(1, 1, 0.5372549, 0.3529412)
+
+[node name="Label" type="Label" parent="Gameplay/WinScreen" unique_id=1488268426]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.18100001
+offset_bottom = -2.3200073
+size_flags_vertical = 1
+theme = ExtResource("7_272bh")
+theme_type_variation = &"HeaderLarge"
+text = "Congratulations!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect3" type="ColorRect" parent="Gameplay/WinScreen/Label" unique_id=939523104]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0.5372549, 1)
+
+[node name="Background" type="ColorRect" parent="Gameplay" unique_id=165590102]
+z_index = -10
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.178
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.16000366
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+color = Color(0.1882353, 0.019607844, 0.12941177, 1)
 
-[node name="FlexBoxContainer" type="BoxContainer" parent="Gameplay/VBoxContainer" unique_id=431854297]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-script = ExtResource("5_efxa6")
-metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
+[node name="UIBackground" type="ColorRect" parent="Gameplay" unique_id=1004820363]
+z_index = -2
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75000006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.1035156e-05
+mouse_filter = 2
+color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
 
-[node name="Control" type="PanelContainer" parent="Gameplay/VBoxContainer/FlexBoxContainer" unique_id=2017194427]
-layout_mode = 2
+[node name="Buttons" type="Control" parent="Gameplay" unique_id=70228313]
+layout_mode = 1
+anchor_left = 0.75000006
+anchor_right = 1.0
+anchor_bottom = 0.27400002
+offset_left = -6.1035156e-05
+offset_bottom = -0.28001404
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_efxa6")
+size_flags_vertical = 0
 
-[node name="GameTitle" type="Label" parent="Gameplay/VBoxContainer/FlexBoxContainer/Control" unique_id=103622922]
-custom_minimum_size = Vector2(400, 80)
+[node name="VBoxContainer" type="VBoxContainer" parent="Gameplay/Buttons" unique_id=277729456]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.119
+anchor_top = 0.094000004
+anchor_right = 0.89400005
+anchor_bottom = 1.0990001
+offset_left = -0.08000183
+offset_top = -0.07400131
+offset_right = -0.08001709
+offset_bottom = 0.07098389
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Back" parent="Gameplay/Buttons/VBoxContainer" unique_id=366663540 instance=ExtResource("3_h2yge")]
+custom_minimum_size = Vector2(200, 12)
 layout_mode = 2
+size_flags_horizontal = 1
+size_flags_vertical = 0
+text = "Main Menu
+"
+
+[node name="Levels" parent="Gameplay/Buttons/VBoxContainer" unique_id=1783671801 instance=ExtResource("3_h2yge")]
+custom_minimum_size = Vector2(240, 12)
+layout_mode = 2
+size_flags_horizontal = 1
+size_flags_vertical = 0
+text = "Select Level
+"
+
+[node name="Next Level" parent="Gameplay/Buttons/VBoxContainer" unique_id=315679268 instance=ExtResource("3_h2yge")]
+visible = false
+custom_minimum_size = Vector2(200, 12)
+layout_mode = 2
+size_flags_horizontal = 1
+size_flags_vertical = 0
+text = "Next Level"
+
+[node name="Title" type="Control" parent="Gameplay" unique_id=1994462495]
+layout_mode = 1
+anchor_right = 0.75000006
+anchor_bottom = 0.178
+offset_right = -6.1035156e-05
+offset_bottom = -0.16000366
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="GameTitle" type="Label" parent="Gameplay/Title" unique_id=103622922]
+custom_minimum_size = Vector2(400, 80)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 1
 theme = ExtResource("7_272bh")
 theme_type_variation = &"GameplayGameTitle"
@@ -78,86 +183,25 @@ vertical_alignment = 1
 autowrap_mode = 2
 uppercase = true
 
-[node name="GameTitleBG" type="ColorRect" parent="Gameplay/VBoxContainer/FlexBoxContainer/Control" unique_id=1798113191]
+[node name="GameTitleBG" type="ColorRect" parent="Gameplay/Title" unique_id=1798113191]
 z_index = -2
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
-
-[node name="Control2" type="PanelContainer" parent="Gameplay/VBoxContainer/FlexBoxContainer" unique_id=383756880]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxEmpty_dg77c")
-
-[node name="UIBackground" type="ColorRect" parent="Gameplay/VBoxContainer/FlexBoxContainer/Control2" unique_id=1004820363]
-z_index = -2
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 2
-mouse_filter = 2
-color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
-
-[node name="MarginContainer" type="MarginContainer" parent="Gameplay/VBoxContainer/FlexBoxContainer/Control2" unique_id=921357104]
-z_index = 1
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
-
-[node name="HBoxContainer" type="BoxContainer" parent="Gameplay/VBoxContainer/FlexBoxContainer/Control2/MarginContainer" unique_id=1704970941]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 40
-alignment = 1
-vertical = true
-script = ExtResource("5_efxa6")
-metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
-
-[node name="Back" parent="Gameplay/VBoxContainer/FlexBoxContainer/Control2/MarginContainer/HBoxContainer" unique_id=366663540 instance=ExtResource("3_h2yge")]
-layout_mode = 2
-size_flags_horizontal = 1
-size_flags_vertical = 0
-text = "Main Menu
-"
-
-[node name="Levels" parent="Gameplay/VBoxContainer/FlexBoxContainer/Control2/MarginContainer/HBoxContainer" unique_id=1783671801 instance=ExtResource("3_h2yge")]
-custom_minimum_size = Vector2(240, 12)
-layout_mode = 2
-size_flags_horizontal = 1
-size_flags_vertical = 0
-text = "Select Level
-"
-
-[node name="HBoxContainer" type="BoxContainer" parent="Gameplay/VBoxContainer" unique_id=1380577084]
-layout_mode = 2
-size_flags_vertical = 3
-mouse_filter = 2
-alignment = 1
-vertical = true
-script = ExtResource("5_efxa6")
-metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
-
-[node name="LevelSpace" parent="Gameplay/VBoxContainer/HBoxContainer" unique_id=1805947939 instance=ExtResource("2_h2yge")]
-layout_mode = 2
-
-[node name="Background" type="ColorRect" parent="Gameplay" unique_id=165590102]
-z_index = -10
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
 mouse_filter = 2
-color = Color(0.1882353, 0.019607844, 0.12941177, 1)
+color = Color(0.08527266, 0.0052193375, 0.051343508, 1)
 
-[node name="WinScreen" parent="." unique_id=1328778306 instance=ExtResource("4_1bvp3")]
-visible = false
-z_index = 10
+[node name="LevelSpace" parent="Gameplay" unique_id=1805947939 instance=ExtResource("2_h2yge")]
 layout_mode = 1
-mouse_filter = 2
+anchors_preset = -1
+anchor_top = 0.178
+anchor_right = 0.98700005
+offset_top = -0.16000366
+offset_right = 0.6398926
 
 [node name="MainMenu" parent="." unique_id=1015741394 instance=ExtResource("5_lquwl")]
 visible = false
@@ -179,10 +223,13 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[connection signal="pressed" from="Gameplay/VBoxContainer/FlexBoxContainer/Control2/MarginContainer/HBoxContainer/Back" to="." method="_on_back"]
-[connection signal="pressed" from="Gameplay/VBoxContainer/FlexBoxContainer/Control2/MarginContainer/HBoxContainer/Levels" to="." method="_on_select_level"]
-[connection signal="puzzle_solved" from="Gameplay/VBoxContainer/HBoxContainer/LevelSpace" to="." method="_on_puzzle_solved"]
-[connection signal="restart" from="WinScreen" to="." method="_on_win_screen_restart"]
+[connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Back" to="." method="_on_back"]
+[connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Back" to="Gameplay/WinScreen" method="_on_back_pressed"]
+[connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Levels" to="." method="_on_select_level"]
+[connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Levels" to="Gameplay/WinScreen" method="_on_levels_pressed"]
+[connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Next Level" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Next Level" to="Gameplay/WinScreen" method="_on_next_level_pressed"]
+[connection signal="puzzle_solved" from="Gameplay/LevelSpace" to="." method="_on_puzzle_solved"]
 [connection signal="play" from="MainMenu" to="." method="_on_play"]
 [connection signal="select_level" from="MainMenu" to="." method="_on_select_level"]
 [connection signal="settings" from="MainMenu" to="." method="_on_settings"]

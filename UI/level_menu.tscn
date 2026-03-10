@@ -38,7 +38,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_pssaq")
 theme_type_variation = &"MarginContainerBase"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1213756659]
@@ -68,11 +67,10 @@ layout_mode = 2
 theme = SubResource("Theme_m0t5y")
 theme_override_constants/scrollbar_v_separation = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=301501011]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=451622199]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 20
 alignment = 1
 
 [node name="LevelButton" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1783671801 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]

@@ -10,10 +10,9 @@
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
-anchor_right = 0.178
-anchor_bottom = 0.1
-offset_right = -80.16
-offset_bottom = -80.0
+anchor_right = 0.05
+anchor_bottom = 0.089
+offset_bottom = -0.08000183
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
