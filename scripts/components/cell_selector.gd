@@ -1,7 +1,7 @@
 extends Control
 
 @export var puzzle_grid: PuzzleGrid
-@export var level_space: VBoxContainer 
+@export var level_space: Container 
 @export var controls_state : ControlsState
 @export var color_selection : ColorSelection
 @export var states_component: States

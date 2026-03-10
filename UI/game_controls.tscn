@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://d3tgwy0bdajt0" path="res://assets/icons/draw_measure.svg" id="3_klhro"]
 [ext_resource type="ButtonGroup" uid="uid://brc1a43gyapxv" path="res://resources/mouse_drag_mode_button_group.tres" id="5_d7cde"]
 [ext_resource type="Texture2D" uid="uid://q67lcmina36b" path="res://assets/icons/draw_free.svg" id="5_e823y"]
-[ext_resource type="Script" uid="uid://f1tlpqf7xmfp" path="res://scripts/components/flex_box_container.gd" id="5_mnci7"]
 [ext_resource type="Texture2D" uid="uid://c6nuowhtrcyky" path="res://assets/icons/draw_box.svg" id="6_xr2id"]
 [ext_resource type="Texture2D" uid="uid://c6dvydyassfs8" path="res://assets/icons/not_empty.svg" id="7_d7cde"]
 [ext_resource type="Texture2D" uid="uid://coheaw6sfngse" path="res://assets/icons/draw_line.svg" id="8_d7cde"]
@@ -16,20 +15,188 @@
 [ext_resource type="Texture2D" uid="uid://dlswn3rdvx47" path="res://assets/empty.png" id="10_nifil"]
 [ext_resource type="Texture2D" uid="uid://b0rv0xma0d0fy" path="res://assets/tiles without lines/empty.png" id="11_tx12b"]
 [ext_resource type="Texture2D" uid="uid://bgvbklte4jqd" path="res://assets/tiles without lines/invalid.png" id="12_klhro"]
-[ext_resource type="Texture2D" uid="uid://dqo2l3e5l4iqg" path="res://assets/tiles without lines/not_empty.png" id="13_m26rq"]
 [ext_resource type="Texture2D" uid="uid://b7ohov577p23f" path="res://assets/tiles without lines/middle_v.png" id="14_e823y"]
 [ext_resource type="ButtonGroup" uid="uid://b0g6jiv7bphmm" path="res://resources/track_selected_mode_button_group.tres" id="14_mnci7"]
 [ext_resource type="Texture2D" uid="uid://c1tr8ogyabum7" path="res://assets/tiles without lines/right_down.png" id="15_xr2id"]
 [ext_resource type="Texture2D" uid="uid://bcwpjkuptf860" path="res://assets/tiles without lines/left_down.png" id="16_d7cde"]
+[ext_resource type="Texture2D" uid="uid://dqo2l3e5l4iqg" path="res://assets/tiles without lines/not_empty.png" id="17_d7cde"]
 [ext_resource type="Texture2D" uid="uid://dm361sluk2vjo" path="res://assets/tiles without lines/middle_h.png" id="17_mnci7"]
 [ext_resource type="Texture2D" uid="uid://kqg3xodw5san" path="res://assets/tiles without lines/right_up.png" id="18_f105m"]
 [ext_resource type="Texture2D" uid="uid://b4xleef01my1g" path="res://assets/tiles without lines/left_up.png" id="19_nifil"]
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="22_e823y"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_37em8"]
+device = -1
+ctrl_pressed = true
+keycode = 90
+unicode = 122
+
+[sub_resource type="Shortcut" id="Shortcut_hjbja"]
+events = [SubResource("InputEventKey_37em8")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_gug16"]
+device = -1
+keycode = 82
+unicode = 114
+
+[sub_resource type="Shortcut" id="Shortcut_okxhw"]
+events = [SubResource("InputEventKey_gug16")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_jdotg"]
+device = -1
+keycode = 52
+unicode = 52
+
+[sub_resource type="Shortcut" id="Shortcut_dkwky"]
+events = [SubResource("InputEventKey_jdotg")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_hr5ye"]
+device = -1
+keycode = 49
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_ii1cc"]
+events = [SubResource("InputEventKey_hr5ye")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_cunjx"]
+device = -1
+keycode = 50
+unicode = 50
+
+[sub_resource type="Shortcut" id="Shortcut_16qad"]
+events = [SubResource("InputEventKey_cunjx")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_431bp"]
+device = -1
+keycode = 51
+unicode = 51
+
+[sub_resource type="Shortcut" id="Shortcut_cpkj0"]
+events = [SubResource("InputEventKey_431bp")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_mnci7"]
+device = -1
+keycode = 4194445
+unicode = 55
+
+[sub_resource type="InputEventKey" id="InputEventKey_f105m"]
+device = -1
+keycode = 81
+unicode = 113
+
+[sub_resource type="Shortcut" id="Shortcut_nifil"]
+events = [SubResource("InputEventKey_mnci7"), SubResource("InputEventKey_f105m")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_nifil"]
+device = -1
+keycode = 87
+unicode = 119
+
+[sub_resource type="InputEventKey" id="InputEventKey_3y1fx"]
+device = -1
+keycode = 4194446
+unicode = 56
+
+[sub_resource type="Shortcut" id="Shortcut_ui6iu"]
+events = [SubResource("InputEventKey_nifil"), SubResource("InputEventKey_3y1fx")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_ui6iu"]
+device = -1
+keycode = 69
+unicode = 101
+
+[sub_resource type="InputEventKey" id="InputEventKey_p8xp4"]
+device = -1
+keycode = 4194447
+unicode = 57
+
+[sub_resource type="Shortcut" id="Shortcut_37em8"]
+events = [SubResource("InputEventKey_ui6iu"), SubResource("InputEventKey_p8xp4")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_hjbja"]
+device = -1
+keycode = 65
+unicode = 97
+
+[sub_resource type="InputEventKey" id="InputEventKey_cplby"]
+device = -1
+keycode = 4194442
+unicode = 52
+
+[sub_resource type="Shortcut" id="Shortcut_gug16"]
+events = [SubResource("InputEventKey_hjbja"), SubResource("InputEventKey_cplby")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_okxhw"]
+device = -1
+keycode = 4194443
+unicode = 53
+
+[sub_resource type="InputEventKey" id="InputEventKey_g7nm2"]
+device = -1
+keycode = 83
+unicode = 115
+
+[sub_resource type="Shortcut" id="Shortcut_jdotg"]
+events = [SubResource("InputEventKey_okxhw"), SubResource("InputEventKey_g7nm2")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_dkwky"]
+device = -1
+keycode = 68
+unicode = 100
+
+[sub_resource type="InputEventKey" id="InputEventKey_nbgt6"]
+device = -1
+keycode = 4194444
+unicode = 54
+
+[sub_resource type="Shortcut" id="Shortcut_hr5ye"]
+events = [SubResource("InputEventKey_dkwky"), SubResource("InputEventKey_nbgt6")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_ii1cc"]
+device = -1
+keycode = 90
+unicode = 122
+
+[sub_resource type="InputEventKey" id="InputEventKey_ue466"]
+device = -1
+keycode = 4194439
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_cunjx"]
+events = [SubResource("InputEventKey_ii1cc"), SubResource("InputEventKey_ue466")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_16qad"]
+device = -1
+keycode = 88
+unicode = 120
+
+[sub_resource type="InputEventKey" id="InputEventKey_gqqlj"]
+device = -1
+keycode = 4194440
+unicode = 50
+
+[sub_resource type="Shortcut" id="Shortcut_431bp"]
+events = [SubResource("InputEventKey_16qad"), SubResource("InputEventKey_gqqlj")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_cpkj0"]
+device = -1
+keycode = 4194441
+unicode = 51
+
+[sub_resource type="InputEventKey" id="InputEventKey_edq52"]
+device = -1
+keycode = 67
+unicode = 99
+
+[sub_resource type="Shortcut" id="Shortcut_t3iq5"]
+events = [SubResource("InputEventKey_cpkj0"), SubResource("InputEventKey_edq52")]
+
 [node name="GameControls" type="PanelContainer" unique_id=693870577 node_paths=PackedStringArray("states_component")]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_right = 0.22200002
+anchor_bottom = 0.629
+offset_right = -0.16003418
+offset_bottom = 0.11999512
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"PanelContainerGameControls"
@@ -42,128 +209,132 @@ track_selected_bgr = ExtResource("14_mnci7")
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1114982213]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 32
+theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 32
+theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="BoxContainer" parent="MarginContainer" unique_id=1694254108]
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2013609248]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 48
+theme_override_constants/separation = 4
 alignment = 1
-script = ExtResource("5_mnci7")
-metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
-[node name="Left Side" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1561246482]
+[node name="LeftSide" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1561246482]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 alignment = 1
 
-[node name="TopContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/Left Side" unique_id=993153962]
+[node name="TopContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/LeftSide" unique_id=993153962]
 layout_mode = 2
 theme_type_variation = &"PanelSubContainerGameControls"
 
-[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/Left Side/TopContainer" unique_id=1130909368]
+[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer" unique_id=1130909368]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 5
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin" unique_id=73682365]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin" unique_id=73682365]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"HBoxContainerGameControls"
 alignment = 1
 
-[node name="Undo" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=2675570]
+[node name="Undo" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox" unique_id=2675570]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 action_mode = 0
+shortcut = SubResource("Shortcut_hjbja")
 icon = ExtResource("1_jk2tn")
 
-[node name="Reset" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=449203388]
+[node name="Reset" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox" unique_id=449203388]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 action_mode = 0
+shortcut = SubResource("Shortcut_okxhw")
 icon = ExtResource("2_tx12b")
 
-[node name="Measure" type="Button" parent="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox" unique_id=1385116491]
+[node name="Measure" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox" unique_id=1385116491]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("5_d7cde")
+shortcut = SubResource("Shortcut_dkwky")
 icon = ExtResource("3_klhro")
 metadata/MouseDragMode = 3
 
-[node name="MiddleContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/Left Side" unique_id=960484177]
+[node name="MiddleContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/LeftSide" unique_id=960484177]
 layout_mode = 2
 theme_type_variation = &"PanelSubContainerGameControls"
 
-[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer" unique_id=1949672429]
+[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer" unique_id=1949672429]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 5
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin" unique_id=1171564144]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin" unique_id=1171564144]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"HBoxContainerGameControls"
 alignment = 1
 
-[node name="DrawLine" type="Button" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox" unique_id=718794640]
+[node name="DrawLine" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox" unique_id=718794640]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
 button_pressed = true
 action_mode = 0
 button_group = ExtResource("5_d7cde")
+shortcut = SubResource("Shortcut_ii1cc")
 icon = ExtResource("8_d7cde")
 metadata/MouseDragMode = 1
 
-[node name="DrawFree" type="Button" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox" unique_id=1477448926]
+[node name="DrawFree" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox" unique_id=1477448926]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("5_d7cde")
+shortcut = SubResource("Shortcut_16qad")
 icon = ExtResource("5_e823y")
 metadata/MouseDragMode = 0
 
-[node name="DrawBox" type="Button" parent="MarginContainer/HBoxContainer/Left Side/MiddleContainer/Margin/HBox" unique_id=967780488]
+[node name="DrawBox" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox" unique_id=967780488]
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("5_d7cde")
+shortcut = SubResource("Shortcut_cpkj0")
 icon = ExtResource("6_xr2id")
 metadata/MouseDragMode = 2
 
-[node name="BottomContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/Left Side" unique_id=780349534]
+[node name="BottomContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/LeftSide" unique_id=780349534]
 visible = false
 layout_mode = 2
 theme_type_variation = &"PanelSubContainerGameControls"
 
-[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer" unique_id=927472186]
+[node name="Margin" type="MarginContainer" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer" unique_id=927472186]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 5
 
-[node name="NotEmptyToTrack" type="Button" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin" unique_id=895138973]
+[node name="NotEmptyToTrack" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin" unique_id=895138973]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"HBoxContainerGameControls"
 action_mode = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack" unique_id=939698210]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack" unique_id=939698210]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -174,7 +345,7 @@ mouse_filter = 2
 theme_override_constants/separation = 27
 alignment = 1
 
-[node name="Hammer" type="TextureButton" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=265129394]
+[node name="Hammer" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=265129394]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 mouse_filter = 2
@@ -182,7 +353,7 @@ theme_type_variation = &"ButtonControls"
 disabled = true
 texture_normal = ExtResource("7_d7cde")
 
-[node name="To" type="TextureButton" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1284163265]
+[node name="To" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1284163265]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 mouse_filter = 2
@@ -190,7 +361,7 @@ disabled = true
 texture_normal = ExtResource("8_mnci7")
 stretch_mode = 3
 
-[node name="Track" type="TextureButton" parent="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1032566247]
+[node name="Track" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1032566247]
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"ButtonControls"
@@ -231,6 +402,7 @@ theme_override_icons/icon = ExtResource("10_nifil")
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_nifil")
 icon = ExtResource("11_tx12b")
 metadata/TrackState = -10
 
@@ -240,6 +412,7 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_ui6iu")
 icon = ExtResource("12_klhro")
 metadata/TrackState = -20
 
@@ -249,7 +422,8 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
-icon = ExtResource("13_m26rq")
+shortcut = SubResource("Shortcut_37em8")
+icon = ExtResource("17_d7cde")
 metadata/TrackState = -30
 
 [node name="MiddleContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=990164574]
@@ -273,6 +447,7 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_gug16")
 icon = ExtResource("14_e823y")
 metadata/TrackState = 3
 
@@ -282,6 +457,7 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_jdotg")
 icon = ExtResource("15_xr2id")
 metadata/TrackState = 4
 
@@ -291,6 +467,7 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_hr5ye")
 icon = ExtResource("16_d7cde")
 icon_alignment = 1
 metadata/TrackState = 0
@@ -315,6 +492,7 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_cunjx")
 icon = ExtResource("17_mnci7")
 metadata/TrackState = 2
 
@@ -324,6 +502,7 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_431bp")
 icon = ExtResource("18_f105m")
 metadata/TrackState = 5
 
@@ -333,11 +512,12 @@ theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("14_mnci7")
+shortcut = SubResource("Shortcut_t3iq5")
 icon = ExtResource("19_nifil")
 metadata/TrackState = 1
 
 [node name="States" parent="." unique_id=128884519 instance=ExtResource("22_e823y")]
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox/Undo" to="." method="_on_undo_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/Left Side/TopContainer/Margin/HBox/Reset" to="." method="_on_reset_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer/Left Side/BottomContainer/Margin/NotEmptyToTrack" to="." method="_on_not_empty_to_track_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Undo" to="." method="_on_undo_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack" to="." method="_on_not_empty_to_track_pressed"]

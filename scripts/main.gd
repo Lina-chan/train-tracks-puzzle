@@ -4,7 +4,7 @@ extends Node
 @export var level_menu: Control 
 @export var gameplay: Control 
 @export var win_screen: Control 
-@export var level_space: VBoxContainer 
+@export var level_space: Container 
 @export var tutorial: Control 
 @export var settings: Control 
 @export var ui_background: ColorRect 
@@ -58,3 +58,7 @@ func _on_level_selected(level_name: Variant) -> void:
 
 func _on_back() -> void:
 	_ready()
+
+
+func _on_next_level_pressed() -> void:
+	pass # Replace with function body.

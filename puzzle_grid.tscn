@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://cdrsy12roowvn"]
 
 [ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://scripts/puzzle_grid.gd" id="1_nef7l"]
-[ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_nfhy8"]
 [ext_resource type="PackedScene" uid="uid://c208mpxub1686" path="res://components/grid_cell.tscn" id="2_dsrob"]
 [ext_resource type="Resource" uid="uid://cjh7iqubo6ayf" path="res://resources/levels/level_11.tres" id="3_dsrob"]
 
-[node name="PuzzleGrid" type="GridContainer" unique_id=953797570 node_paths=PackedStringArray("solution_checker", "states_component")]
+[node name="PuzzleGrid" type="GridContainer" unique_id=953797570]
 anchors_preset = -1
 anchor_right = 0.178
 anchor_bottom = 0.1
@@ -13,12 +12,9 @@ offset_right = -0.16000366
 size_flags_horizontal = 2
 size_flags_vertical = 6
 mouse_filter = 2
-theme = ExtResource("1_nfhy8")
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 2
 script = ExtResource("1_nef7l")
 cell_scene = ExtResource("2_dsrob")
 current_level = ExtResource("3_dsrob")
-solution_checker = NodePath("")
-states_component = NodePath("")
