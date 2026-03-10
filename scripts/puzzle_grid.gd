@@ -1,12 +1,12 @@
 class_name PuzzleGrid
 extends GridContainer
 
-signal constraints_updated(row_colors: Array[String], col_colors: Array[String])
+signal constraints_updated(row_colors: Array[Color], col_colors: Array[Color])
 signal puzzle_solved()
 
 @export var cell_scene : PackedScene
 @export var current_level: PuzzleLevel
-@onready var solution_checker: SolutionChecker = $SolutionChecker
+@export var solution_checker: SolutionChecker
 @export var states_component: States
 @export var tile_size : int = 20
 
@@ -17,7 +17,7 @@ var ncols: int = 0
 var nrows: int = 0
 
 func _ready() -> void:
-	load_level(current_level)
+	#load_level(current_level)
 	pass
 
 func load_level(level: PuzzleLevel) -> void:

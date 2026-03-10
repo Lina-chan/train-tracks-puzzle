@@ -13,7 +13,7 @@ func generate_hud(rows, Aloc) -> void:
 	for i in range(rows):
 		var new_tile: SideTile = tile.instantiate()
 		if i == Aloc:
-			new_tile.text = "A"
+			new_tile.start_text = "A"
 		else:
-			new_tile.text = " "
+			new_tile.start_text = " "
 		self.add_child(new_tile)

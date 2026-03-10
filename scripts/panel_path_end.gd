@@ -14,7 +14,7 @@ func generate_hud(ncolumns, Bloc) -> void:
 	for i in range(ncolumns):
 		var new_tile: SideTile = tile.instantiate()
 		if i == Bloc:
-			new_tile.text = "B"
+			new_tile.start_text = "B"
 		else:
-			new_tile.text = " "
+			new_tile.start_text = " "
 		self.add_child(new_tile)

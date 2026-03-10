@@ -1,15 +1,15 @@
 extends Node
 
-@onready var main_menu: Control = $MainMenu
-@onready var level_menu: Control = $LevelMenu
-@onready var gameplay: Control = $Gameplay
-@onready var win_screen: Control = $WinScreen
-@onready var level_space: VBoxContainer = $Gameplay/VBoxContainer/HBoxContainer/LevelSpace
-@onready var tutorial: Control = $Tutorial
-@onready var settings: Control = $Settings
-@onready var ui_background: ColorRect = $Gameplay/VBoxContainer/UIBackground
-@onready var background: ColorRect = $Gameplay/Background
-@onready var game_title_bg: ColorRect = $Gameplay/VBoxContainer/GameTitleBG
+@export var main_menu: Control 
+@export var level_menu: Control 
+@export var gameplay: Control 
+@export var win_screen: Control 
+@export var level_space: VBoxContainer 
+@export var tutorial: Control 
+@export var settings: Control 
+@export var ui_background: ColorRect 
+@export var background: ColorRect 
+@export var game_title_bg: ColorRect 
 
 @export var color_selection : ColorSelection 
 

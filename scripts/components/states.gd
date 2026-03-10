@@ -5,14 +5,14 @@ enum TileState {EMPTY, NOT_EMPTY, TRACK, INVALID}
 
 enum TrackState {LD, LU, MH, MV, RD, RU, NA = -1} #Also created in 
 
-var TileStateNames: Dictionary = {
+@export var TileStateNames: Dictionary = {
 	TileState.EMPTY: "EMPTY",
 	TileState.NOT_EMPTY: "NOT_EMPTY",
 	TileState.TRACK: "TRACK",
 	TileState.INVALID: "INVALID",
 }
 
-var TrackStateLocs: Dictionary = {
+@export var TrackStateLocs: Dictionary = {
 	TrackState.LD: "left_down",
 	TrackState.LU: "left_up",
 	TrackState.MH: "middle_h",

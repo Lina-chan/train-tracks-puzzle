@@ -2,10 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b2riscjqblnyc" path="res://scripts/level_space.gd" id="1_eyqmn"]
 [ext_resource type="Script" uid="uid://bg2qde7c0gl7j" path="res://scripts/panel_columns.gd" id="2_eh0pm"]
-[ext_resource type="Script" uid="uid://dd6g3pc7wq28j" path="res://scripts/puzzle_grid.gd" id="2_eyqmn"]
 [ext_resource type="Script" uid="uid://c7lhhlfbhxdoi" path="res://scripts/panel_rows.gd" id="3_1osyp"]
 [ext_resource type="PackedScene" uid="uid://c208mpxub1686" path="res://components/grid_cell.tscn" id="3_44yly"]
-[ext_resource type="Resource" uid="uid://b48xbeo2c2f8p" path="res://resources/levels/level_01.tres" id="3_eh0pm"]
 [ext_resource type="Resource" uid="uid://wfr15jocits7" path="res://resources/level_list.tres" id="3_ocv2m"]
 [ext_resource type="Resource" uid="uid://f2upgu1pse7o" path="res://resources/current_controls_state.tres" id="3_rri4r"]
 [ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://components/solution_checker.tscn" id="4_1osyp"]
@@ -15,18 +13,32 @@
 [ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://scripts/panel_path_end.gd" id="5_1d0uc"]
 [ext_resource type="Texture2D" uid="uid://bjj25rvsm4ffj" path="res://assets/grass.png" id="6_0jaam"]
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="6_1d0uc"]
+[ext_resource type="Script" uid="uid://f1tlpqf7xmfp" path="res://scripts/components/flex_box_container.gd" id="7_trmr0"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="11_h3twc"]
+[ext_resource type="PackedScene" uid="uid://cdrsy12roowvn" path="res://puzzle_grid.tscn" id="11_kowef"]
 [ext_resource type="Script" uid="uid://cspkxtbgo221r" path="res://scripts/components/cell_selector.gd" id="14_kowef"]
+[ext_resource type="PackedScene" uid="uid://y8totljqrm36" path="res://UI/game_controls.tscn" id="17_ocv2m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rri4r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h3twc"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0jaam"]
 
-[node name="LevelSpace" type="VBoxContainer" unique_id=1891160210]
+[sub_resource type="ButtonGroup" id="ButtonGroup_trmr0"]
+resource_name = "mouse_drag_mode"
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_by63t"]
+resource_name = "track_selected_mode"
+allow_unpress = true
+
+[node name="LevelSpace" type="VBoxContainer" unique_id=1891160210 node_paths=PackedStringArray("puzzle_grid", "nine_patch_rect", "panel_path_start", "panel_path_end", "panel_rows", "panel_columns", "title_box", "title", "grid_plus_panels", "cell_selector", "hint_box", "path_hint", "game_controls")]
 z_index = 4
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_right = 0.85600007
+anchor_bottom = 0.448
+offset_right = -0.32006836
+offset_bottom = -0.44000244
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -34,17 +46,39 @@ size_flags_vertical = 3
 mouse_filter = 2
 alignment = 1
 script = ExtResource("1_eyqmn")
+_level_name = "level_16"
 controls_state = ExtResource("3_rri4r")
 level_list = ExtResource("3_ocv2m")
+puzzle_grid = NodePath("FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid")
+nine_patch_rect = NodePath("FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect")
+panel_path_start = NodePath("FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelPathStart")
+panel_path_end = NodePath("FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelPathEnd")
+panel_rows = NodePath("FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelRows")
+panel_columns = NodePath("FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelColumns")
+title_box = NodePath("TitleBox")
+title = NodePath("TitleBox/Title")
+grid_plus_panels = NodePath("FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control")
+cell_selector = NodePath("CellSelector")
+hint_box = NodePath("Hint Box")
+path_hint = NodePath("Hint Box/Path hint")
+game_controls = NodePath("FlexBoxContainer/GameControls")
 
-[node name="CellSelector" type="Control" parent="." unique_id=1751123503 node_paths=PackedStringArray("states_component")]
+[node name="HSeparator" type="HSeparator" parent="." unique_id=601455770]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_rri4r")
+
+[node name="CellSelector" type="Control" parent="." unique_id=1751123503 node_paths=PackedStringArray("puzzle_grid", "level_space", "states_component", "title")]
 top_level = true
 z_index = 20
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("14_kowef")
+puzzle_grid = NodePath("../FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid")
+level_space = NodePath("..")
+controls_state = ExtResource("3_rri4r")
 color_selection = ExtResource("4_7wnau")
 states_component = NodePath("../States")
+title = NodePath("../TitleBox/Title")
 
 [node name="TitleBox" type="MarginContainer" parent="." unique_id=1519765656]
 layout_mode = 2
@@ -61,132 +95,6 @@ text = "Level Name"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Container" type="CenterContainer" parent="." unique_id=1344664627]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Control" type="GridContainer" parent="Container" unique_id=722832294]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 0
-columns = 3
-
-[node name="Panel" type="Panel" parent="Container/Control" unique_id=230490943 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
-
-[node name="PanelColumns" type="GridContainer" parent="Container/Control" unique_id=489587041 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 0
-columns = 2
-script = ExtResource("2_eh0pm")
-tile = ExtResource("4_riagl")
-
-[node name="SideTile" parent="Container/Control/PanelColumns" unique_id=1434826124 instance=ExtResource("4_riagl")]
-layout_mode = 2
-
-[node name="Panel2" type="Panel" parent="Container/Control" unique_id=737022446 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
-
-[node name="PanelPathStart" type="GridContainer" parent="Container/Control" unique_id=289789224 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 0
-script = ExtResource("4_44yly")
-tile = ExtResource("4_riagl")
-
-[node name="SideTile" parent="Container/Control/PanelPathStart" unique_id=1105688238 instance=ExtResource("4_riagl")]
-layout_mode = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Container/Control" unique_id=547869050]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = ExtResource("6_0jaam")
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-
-[node name="ARContainer" type="PanelContainer" parent="Container/Control/NinePatchRect" unique_id=571644016]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_0jaam")
-
-[node name="PuzzleGrid" type="GridContainer" parent="Container/Control/NinePatchRect/ARContainer" unique_id=376314476 node_paths=PackedStringArray("states_component")]
-custom_minimum_size = Vector2(1, 1)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 0
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 0
-columns = 2
-script = ExtResource("2_eyqmn")
-cell_scene = ExtResource("3_44yly")
-current_level = ExtResource("3_eh0pm")
-states_component = NodePath("States")
-
-[node name="SolutionChecker" parent="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=1998198097 node_paths=PackedStringArray("puzzle_grid", "hint_box", "path_hint") instance=ExtResource("4_1osyp")]
-puzzle_grid = NodePath("..")
-current_level = ExtResource("3_eh0pm")
-hint_box = NodePath("../../../../../../Hint Box")
-path_hint = NodePath("../../../../../../Hint Box/Path hint")
-
-[node name="States" parent="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=128884519 instance=ExtResource("6_1d0uc")]
-
-[node name="GridCell" parent="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=490602059 instance=ExtResource("3_44yly")]
-layout_mode = 2
-
-[node name="PanelRows" type="GridContainer" parent="Container/Control" unique_id=837233305 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 0
-script = ExtResource("3_1osyp")
-tile = ExtResource("4_riagl")
-
-[node name="SideTile3" parent="Container/Control/PanelRows" unique_id=2078695228 instance=ExtResource("4_riagl")]
-layout_mode = 2
-
-[node name="Panel3" type="Panel" parent="Container/Control" unique_id=917633447 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
-
-[node name="PanelPathEnd" type="GridContainer" parent="Container/Control" unique_id=2089724368 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_constants/h_separation = 0
-theme_override_constants/v_separation = 0
-columns = 2
-script = ExtResource("5_1d0uc")
-tile = ExtResource("4_riagl")
-
-[node name="SideTile5" parent="Container/Control/PanelPathEnd" unique_id=810962021 instance=ExtResource("4_riagl")]
-layout_mode = 2
-
-[node name="Panel4" type="Panel" parent="Container/Control" unique_id=981860843 groups=["OutsideGrid"]]
-custom_minimum_size = Vector2(25, 25)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
-
-[node name="States" parent="." unique_id=1047446968 instance=ExtResource("6_1d0uc")]
-
 [node name="Hint Box" type="MarginContainer" parent="." unique_id=1697788580]
 layout_mode = 2
 size_flags_vertical = 0
@@ -198,11 +106,173 @@ custom_minimum_size = Vector2(250, 20)
 layout_mode = 2
 theme = ExtResource("11_h3twc")
 theme_type_variation = &"LevelName"
-text = "Almost there!"
+text = "Connect A to B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="constraints_updated" from="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="Container/Control/PanelColumns" method="_on_constraints_updated"]
-[connection signal="constraints_updated" from="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="Container/Control/PanelRows" method="_on_constraints_updated"]
-[connection signal="gui_input" from="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="CellSelector" method="_on_grid_input"]
-[connection signal="puzzle_solved" from="Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="." method="_on_puzzle_solved"]
+[node name="FlexBoxContainer" type="BoxContainer" parent="." unique_id=537466016]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+vertical = true
+script = ExtResource("7_trmr0")
+metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FlexBoxContainer" unique_id=741868328]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FlexBoxContainer/HBoxContainer" unique_id=1274964592]
+layout_mode = 2
+alignment = 1
+
+[node name="Container" type="AspectRatioContainer" parent="FlexBoxContainer/HBoxContainer/VBoxContainer" unique_id=7609704]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Control" type="GridContainer" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container" unique_id=722832294]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 3
+
+[node name="Panel" type="Panel" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=230490943 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
+
+[node name="PanelColumns" type="GridContainer" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=489587041 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 4
+script = ExtResource("2_eh0pm")
+tile = ExtResource("4_riagl")
+
+[node name="SideTile" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelColumns" unique_id=1434826124 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="SideTile2" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelColumns" unique_id=544930407 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=737022446 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
+
+[node name="PanelPathStart" type="GridContainer" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=289789224 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("4_44yly")
+tile = ExtResource("4_riagl")
+
+[node name="SideTile" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelPathStart" unique_id=1105688238 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="SideTile2" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelPathStart" unique_id=1161826418 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=547869050]
+layout_mode = 2
+texture = ExtResource("6_0jaam")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ARContainer" type="PanelContainer" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect" unique_id=571644016]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0jaam")
+
+[node name="PuzzleGrid" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer" unique_id=953797570 node_paths=PackedStringArray("solution_checker", "states_component") instance=ExtResource("11_kowef")]
+layout_mode = 2
+mouse_filter = 0
+columns = 4
+solution_checker = NodePath("SolutionChecker")
+states_component = NodePath("../../../../../../../../States")
+
+[node name="SolutionChecker" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=1998198097 node_paths=PackedStringArray("puzzle_grid", "path_hint") instance=ExtResource("4_1osyp")]
+puzzle_grid = NodePath("..")
+path_hint = NodePath("../../../../../../../../../Hint Box/Path hint")
+
+[node name="GridCell5" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=490602059 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
+[node name="GridCell6" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=132391834 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
+[node name="GridCell7" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=2015674766 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
+[node name="GridCell8" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" unique_id=1353795300 instance=ExtResource("3_44yly")]
+layout_mode = 2
+
+[node name="PanelRows" type="GridContainer" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=837233305 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("3_1osyp")
+tile = ExtResource("4_riagl")
+
+[node name="SideTile3" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelRows" unique_id=2078695228 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="SideTile4" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelRows" unique_id=497614821 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="Panel3" type="Panel" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=917633447 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
+
+[node name="PanelPathEnd" type="GridContainer" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=2089724368 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 4
+script = ExtResource("5_1d0uc")
+tile = ExtResource("4_riagl")
+
+[node name="SideTile5" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelPathEnd" unique_id=810962021 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="SideTile6" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelPathEnd" unique_id=1066621711 instance=ExtResource("4_riagl")]
+layout_mode = 2
+
+[node name="Panel4" type="Panel" parent="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control" unique_id=981860843 groups=["OutsideGrid"]]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_h3twc")
+
+[node name="GameControls" parent="FlexBoxContainer" unique_id=693870577 node_paths=PackedStringArray("level_space", "states_component") instance=ExtResource("17_ocv2m")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+level_space = NodePath("../..")
+states_component = NodePath("../../States")
+mouse_drag_mode_bgr = SubResource("ButtonGroup_trmr0")
+track_selected_bgr = SubResource("ButtonGroup_by63t")
+
+[node name="States" parent="." unique_id=1047446968 instance=ExtResource("6_1d0uc")]
+
+[connection signal="constraints_updated" from="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelColumns" method="_on_constraints_updated"]
+[connection signal="constraints_updated" from="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/PanelRows" method="_on_constraints_updated"]
+[connection signal="gui_input" from="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="CellSelector" method="_on_grid_input"]
+[connection signal="puzzle_solved" from="FlexBoxContainer/HBoxContainer/VBoxContainer/Container/Control/NinePatchRect/ARContainer/PuzzleGrid" to="." method="_on_puzzle_solved"]

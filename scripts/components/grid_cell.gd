@@ -5,10 +5,11 @@ signal cell_toggled(cell: GridCell, is_on: bool)
 signal cell_changed(pos: Vector2i)
 
 @export var states_component: States
-@export var color_selection : ColorSelection 
+@export var color_selection : ColorSelection
+@export var label : Label 
 
-var TileState = states_component.TileState
-var TrackState = states_component.TrackState
+const TileState = states_component.TileState
+const TrackState = states_component.TrackState
 
 var grid_pos: Vector2i = Vector2i.ZERO
 
@@ -135,5 +136,9 @@ func is_in_selection_box(box:  Rect2):
 	
 func set_label(mouse_drag_mode, track_selected_mode):
 	var txt : String = str("MouseDragMode " , mouse_drag_mode , ",\nTrackState " ,  track_selected_mode)
+	$Label.set_text(txt)
+	
+func set_label_to_current_state():
+	var txt : String = str("State " , states_component.tile_state_name( current_state), ",\nTrack " ,  states_component.track_state_name(current_track))
 	$Label.set_text(txt)
 	

@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="ControlsState" format=3 uid="uid://b6prr3wfihl0j"]
-
-[ext_resource type="Script" uid="uid://cwjmbr50r2jey" path="res://scripts/resources/controls_state.gd" id="1_x8mxd"]
-
-[resource]
-script = ExtResource("1_x8mxd")
-current_track_selected_mode = -1
-metadata/_custom_type_script = "uid://cwjmbr50r2jey"

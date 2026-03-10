@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="3_hu44a"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="4_0cr88"]
 [ext_resource type="Script" uid="uid://f1tlpqf7xmfp" path="res://scripts/components/flex_box_container.gd" id="5_84do4"]
-[ext_resource type="Resource" uid="uid://b6prr3wfihl0j" path="res://resources/tutorial_controls_state.tres" id="6_m8qsh"]
 [ext_resource type="Resource" uid="uid://18a405w3aayr" path="res://resources/tutorial_level_list.tres" id="7_oe8iu"]
-[ext_resource type="PackedScene" uid="uid://y8totljqrm36" path="res://UI/game_controls.tscn" id="7_yfxfi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_84do4"]
 
 [sub_resource type="Theme" id="Theme_5mrt3"]
 
@@ -17,45 +17,25 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0cr88"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_x5oks"]
-resource_name = "mouse_drag_mode"
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_5vyj0"]
-resource_name = "track_selected_mode"
-allow_unpress = true
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_4wu57"]
-resource_name = "mouse_drag_mode"
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_ymi0t"]
-resource_name = "track_selected_mode"
-allow_unpress = true
-
-[node name="Tutorial" type="Control" unique_id=1736162416]
-layout_mode = 3
+[node name="Tutorial" type="PanelContainer" unique_id=526549948]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -32.0
+offset_right = 32.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_84do4")
 script = ExtResource("1_5mrt3")
 color_selection = ExtResource("2_sdy2q")
 
 [node name="Background" type="ColorRect" parent="." unique_id=372931175]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1009798176]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 theme = ExtResource("2_rwowx")
 theme_type_variation = &"MarginContainerBase"
 
@@ -76,15 +56,14 @@ vertical_alignment = 1
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1125470946]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 40
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
 
 [node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer/MarginContainer2" unique_id=810612216]
 layout_mode = 2
-current_tab = 1
+current_tab = 2
 tabs_visible = false
+switch_on_drag_hover = false
 
 [node name="Part 1" type="PanelContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer" unique_id=2025357694]
 visible = false
@@ -95,8 +74,7 @@ metadata/_tab_index = 0
 
 [node name="Vbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1" unique_id=2072725753]
 layout_mode = 2
-theme = ExtResource("2_rwowx")
-theme_override_constants/separation = 20
+alignment = 1
 
 [node name="HSeparator1" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox" unique_id=637781133]
 layout_mode = 2
@@ -124,27 +102,19 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 alignment = 1
+vertical = true
 script = ExtResource("5_84do4")
 metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="LevelSpace1" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox/CenterContainer" unique_id=1891160210 instance=ExtResource("3_hu44a")]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_constants/separation = 20
 _level_name = "tutorial_01"
 tile_size = 60
-controls_state = ExtResource("6_m8qsh")
 level_list = ExtResource("7_oe8iu")
-
-[node name="Text1" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox" unique_id=1701649156]
-visible = false
-custom_minimum_size = Vector2(60, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("2_rwowx")
-theme_type_variation = &"TutorialText"
-text = "Nice!"
-horizontal_alignment = 1
-vertical_alignment = 1
+title_visible = false
 
 [node name="ButtonContainer1" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/Vbox" unique_id=8694971]
 visible = false
@@ -166,6 +136,7 @@ theme_override_constants/separation = 20
 theme_override_styles/separator = SubResource("StyleBoxEmpty_0cr88")
 
 [node name="Part 2" type="PanelContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer" unique_id=2084515452]
+visible = false
 layout_mode = 2
 theme = SubResource("Theme_5mrt3")
 theme_override_styles/panel = ExtResource("3_0cr88")
@@ -173,8 +144,7 @@ metadata/_tab_index = 1
 
 [node name="Vbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2" unique_id=948332605]
 layout_mode = 2
-theme = ExtResource("2_rwowx")
-theme_override_constants/separation = 20
+alignment = 1
 
 [node name="HSeparator1" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=342008192]
 layout_mode = 2
@@ -189,48 +159,31 @@ theme_override_constants/margin_right = 30
 [node name="Text" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/MarginContainer" unique_id=470572351]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
+size_flags_vertical = 1
 theme = ExtResource("2_rwowx")
 theme_type_variation = &"TutorialText"
-text = "Numbers show number of tracks in grid or column.
-Use controls to paint with different track types.
-On Desktop - Right-click to mark or un-mark tiles without tracks."
+text = "Numbers show number of tracks in row or column.
+On Desktop - right-click to mark or un-mark tiles without tracks."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="CenterContainer" type="BoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=922126219]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-theme_override_constants/separation = 20
+size_flags_vertical = 3
 alignment = 1
+vertical = true
 script = ExtResource("5_84do4")
 metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="LevelSpace2" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/CenterContainer" unique_id=2084069143 instance=ExtResource("3_hu44a")]
 layout_mode = 2
-theme_override_constants/separation = 20
-_level_name = "tutorial_02"
-tile_size = 60
-controls_state = ExtResource("6_m8qsh")
-level_list = ExtResource("7_oe8iu")
-
-[node name="GameControls" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/CenterContainer/LevelSpace2" unique_id=693870577 instance=ExtResource("7_yfxfi")]
-layout_mode = 2
-controls_state = ExtResource("6_m8qsh")
-mouse_drag_mode_bgr = SubResource("ButtonGroup_x5oks")
-track_selected_bgr = SubResource("ButtonGroup_5vyj0")
-
-[node name="Text2" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=728595781]
-visible = false
-custom_minimum_size = Vector2(60, 0)
-layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("2_rwowx")
-theme_type_variation = &"TutorialText"
-text = "Nice!"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_vertical = 4
+_level_name = "tutorial_02"
+tile_size = 50
+level_list = ExtResource("7_oe8iu")
+title_visible = false
 
 [node name="ButtonContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox" unique_id=2075096133]
 layout_mode = 2
@@ -258,7 +211,6 @@ theme_override_constants/separation = 20
 theme_override_styles/separator = SubResource("StyleBoxEmpty_0cr88")
 
 [node name="Part 3" type="PanelContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer" unique_id=447438566]
-visible = false
 layout_mode = 2
 theme = SubResource("Theme_5mrt3")
 theme_override_styles/panel = ExtResource("3_0cr88")
@@ -266,8 +218,7 @@ metadata/_tab_index = 2
 
 [node name="Vbox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3" unique_id=1850778022]
 layout_mode = 2
-theme = ExtResource("2_rwowx")
-theme_override_constants/separation = 20
+alignment = 1
 
 [node name="HSeparator1" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=1617275008]
 layout_mode = 2
@@ -291,35 +242,20 @@ autowrap_mode = 2
 
 [node name="CenterContainer" type="BoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=115611998]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
+size_flags_vertical = 3
 alignment = 1
+vertical = true
 script = ExtResource("5_84do4")
 metadata/_custom_type_script = "uid://f1tlpqf7xmfp"
 
 [node name="LevelSpace3" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/CenterContainer" unique_id=1359439827 instance=ExtResource("3_hu44a")]
 layout_mode = 2
-theme_override_constants/separation = 20
-_level_name = "tutorial_03"
-controls_state = ExtResource("6_m8qsh")
-level_list = ExtResource("7_oe8iu")
-
-[node name="GameControls" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/CenterContainer/LevelSpace3" unique_id=129186739 instance=ExtResource("7_yfxfi")]
-layout_mode = 2
-controls_state = ExtResource("6_m8qsh")
-mouse_drag_mode_bgr = SubResource("ButtonGroup_4wu57")
-track_selected_bgr = SubResource("ButtonGroup_ymi0t")
-
-[node name="Text3" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=324691437]
-visible = false
-custom_minimum_size = Vector2(60, 0)
-layout_mode = 2
 size_flags_horizontal = 4
-theme = ExtResource("2_rwowx")
-theme_type_variation = &"TutorialText"
-text = "That's it!"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_vertical = 4
+_level_name = "tutorial_03"
+tile_size = 50
+level_list = ExtResource("7_oe8iu")
+title_visible = false
 
 [node name="ButtonContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=1724118816]
 layout_mode = 2
@@ -332,6 +268,11 @@ custom_minimum_size = Vector2(200, 30)
 layout_mode = 2
 size_flags_horizontal = 1
 text = "Previous"
+
+[node name="End" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/ButtonContainer3" unique_id=291636424]
+visible = false
+layout_mode = 2
+text = "End Tutorial"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox" unique_id=334150548]
 layout_mode = 2
@@ -352,4 +293,5 @@ text = "Back To Menu"
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/Vbox/ButtonContainer2/Next" to="." method="_on_next_p2_pressed"]
 [connection signal="puzzle_solved" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/CenterContainer/LevelSpace3" to="." method="_on_puzzle_3_solved"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/ButtonContainer3/Prev" to="." method="_on_prev_p3_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/Vbox/ButtonContainer3/End" to="." method="_on_back"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back"]
