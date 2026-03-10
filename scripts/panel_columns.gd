@@ -20,10 +20,10 @@ func generate_hud(ncolumns, col_clues) -> void:
 	
 	for i in range(ntiles):
 		var new_tile: SideTile = tile.instantiate()
-		new_tile.text = str(col_clues[i])
+		new_tile.start_text = str(col_clues[i])
 		self.add_child(new_tile)
 		tiles[i] = new_tile
 
-func _on_constraints_updated(_row_counts: Array[Color], _col_counts: Array[Color]) -> void:
+func _on_constraints_updated(_row_colors: Array[Color], _col_colors: Array[Color]) -> void:
 	for i in range(ntiles):
-		tiles[i]._change_color(_col_counts[i])
+		tiles[i]._change_color(_col_colors[i])

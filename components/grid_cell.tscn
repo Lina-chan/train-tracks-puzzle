@@ -6,14 +6,14 @@
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="3_uf8lg"]
 [ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="4_iusfv"]
 
-[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component") groups=["selectable_cell"]]
+[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component", "label") groups=["selectable_cell"]]
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
-anchor_right = 0.067
-anchor_bottom = 0.037
-offset_right = -0.24000168
-offset_bottom = 0.6399994
+anchor_right = 0.178
+anchor_bottom = 0.1
+offset_right = -80.16
+offset_bottom = -80.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
@@ -26,6 +26,7 @@ stretch_mode = 0
 script = ExtResource("2_yglvi")
 states_component = NodePath("States")
 color_selection = ExtResource("3_uf8lg")
+label = NodePath("Label")
 
 [node name="Label" type="Label" parent="." unique_id=918526244]
 visible = false
@@ -36,6 +37,7 @@ anchor_bottom = 1.0
 offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+rotation = -0.7853982
 theme_override_colors/font_color = Color(0.105882354, 1, 1, 1)
 theme_override_font_sizes/font_size = 10
 text = "Test"

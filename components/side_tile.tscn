@@ -4,16 +4,25 @@
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_wlghj"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="3_8yucl"]
 
-[node name="SideTile" type="Label" unique_id=1434826124]
-custom_minimum_size = Vector2(8, 8)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8yucl"]
+
+[node name="SideTile" type="PanelContainer" unique_id=1939816303]
+custom_minimum_size = Vector2(32, 32)
 anchors_preset = -1
-anchor_right = 0.128
-anchor_bottom = 0.128
-offset_right = -64.0
-offset_bottom = -64.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(2, 2)
+anchor_right = 0.178
+anchor_bottom = 0.1
+offset_right = -96.16
+offset_bottom = -96.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_8yucl")
+script = ExtResource("1_emsxx")
+color_selection = ExtResource("3_8yucl")
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1434826124]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("1_wlghj")
@@ -24,17 +33,8 @@ vertical_alignment = 1
 autowrap_mode = 2
 autowrap_trim_flags = 0
 visible_characters_behavior = 1
-script = ExtResource("1_emsxx")
-color_selection = ExtResource("3_8yucl")
-metadata/_edit_group_ = true
 
 [node name="Background" type="ColorRect" parent="." unique_id=608544692]
 z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1.5258789e-05
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 color = Color(0.19008815, 0.020777082, 0.12961978, 1)

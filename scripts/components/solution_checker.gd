@@ -5,7 +5,6 @@ extends Node
 @export var puzzle_grid: PuzzleGrid
 @export var current_level: PuzzleLevel
 @export var color_selection : ColorSelection
-@export var hint_box : Control
 @export var path_hint : Label
 
 var row_colors	:	Array[Color] = []
@@ -60,20 +59,31 @@ func get_row_constraints() -> Array[Color]:
 	row_colors.resize(current_level.rows)
 	var total: int = 0
 	for row in range(current_level.rows):
-		var tracks	: int = 0
+		var tracks		: int = 0
+		var not_empty	: int = 0
+		var nulls		: int = 0
 		for col in range(current_level.columns):
 			var pos: Vector2i = Vector2i(col, row)
 			match puzzle_grid.get_cell(pos).current_state:
 				states_component.TileState.TRACK:
 					tracks += 1
-		if  tracks > current_level.row_clues[row]:  #TODO - correct logic
-			row_colors[row] = color_selection.side_tile_color_bad
-		else:
-			if tracks == current_level.row_clues[row]:
+					not_empty +=1
+				states_component.TileState.INVALID:
+					nulls += 1
+				states_component.TileState.NOT_EMPTY:
+					not_empty +=1
+		if tracks == current_level.row_clues[row] and tracks == not_empty:
 				row_colors[row] = color_selection.side_tile_color_good
 				total += 1
+		else:
+			if not_empty == current_level.row_clues[row]:
+				row_colors[row] = color_selection.side_tile_color_almost_good
 			else:
-				row_colors[row] = color_selection.side_tile_color
+				if (not_empty > current_level.row_clues[row]) \
+				or (nulls > current_level.columns - current_level.row_clues[row]): #TODO - correct logic
+					row_colors[row] = color_selection.side_tile_color_bad
+				else:
+					row_colors[row] = color_selection.side_tile_color
 		all_rows = total == current_level.rows
 	return row_colors
 
@@ -83,20 +93,31 @@ func get_col_constraints() -> Array[Color]:
 	col_colors.resize(current_level.columns)
 	var total: int = 0
 	for col in range(current_level.columns):
-		var tracks	: int = 0
+		var tracks		: int = 0
+		var not_empty	: int = 0
+		var nulls		: int = 0
 		for row in range(current_level.rows):
 			var pos : Vector2i = Vector2i(col, row)
 			match puzzle_grid.get_cell(pos).current_state:
 				states_component.TileState.TRACK:
 					tracks += 1
-		if  tracks > current_level.col_clues[col]: #TODO - correct logic
-			col_colors[col] = color_selection.side_tile_color_bad
-		else:
-			if tracks == current_level.col_clues[col]:
+					not_empty +=1
+				states_component.TileState.INVALID:
+					nulls += 1
+				states_component.TileState.NOT_EMPTY:
+					not_empty +=1
+		if tracks == current_level.col_clues[col] and tracks == not_empty:
 				col_colors[col] = color_selection.side_tile_color_good
 				total += 1
+		else:
+			if not_empty == current_level.col_clues[col]:
+				col_colors[col] = color_selection.side_tile_color_almost_good
 			else:
-				col_colors[col] = color_selection.side_tile_color
+				if (not_empty > current_level.col_clues[col]) \
+				or (nulls > current_level.rows - current_level.col_clues[col]): #TODO - correct logic
+					col_colors[col] = color_selection.side_tile_color_bad
+				else:
+					col_colors[col] = color_selection.side_tile_color
 		all_columns = total == current_level.columns
 	return col_colors
 
@@ -116,7 +137,11 @@ func constraints_satisfied() -> bool:
 
 
 func check_solution() -> bool:
-	return constraints_satisfied() and path_exists()
+	if constraints_satisfied():
+		path_hint.text = "Searching for path from A to B ..."
+		if path_exists():
+			return true
+	return false
 
 func connection_dirs(tile: int) -> Array[int]:
 	var result: Array[int] = []
@@ -137,7 +162,6 @@ func exit_dir(tile: int, incoming_dir: Dir) -> int:
 
 func path_exists() -> bool:
 	path_hint.text = "Searching for path from A to B ..."
-	hint_box.show()
 	print("start: ", current_level.start,", goal: ", current_level.goal )
 	if not puzzle_grid.cell_is_track(current_level.start) or not puzzle_grid.cell_is_track(current_level.goal):
 		path_hint.text = "Level info error"
@@ -154,7 +178,7 @@ func path_exists() -> bool:
 		if current == current_level.goal:
 			path_hint.text = "Goal reached"
 			if len(visited) == sum(current_level.col_clues):
-				hint_box.hide()
+				path_hint.text = "You did it!"
 				return true
 			else:
 				path_hint.text = "Some tracks disconnected from path"

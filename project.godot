@@ -19,6 +19,8 @@ config/icon="uid://dqyfa3f1ci3o5"
 
 window/size/viewport_width=720
 window/size/viewport_height=1280
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
@@ -28,7 +30,7 @@ window/handheld/orientation=1
 folder_colors={
 "res://UI/": "green",
 "res://assets/": "pink",
-"res://components/": "gray",
+"res://components/": "yellow",
 "res://resources/": "purple",
 "res://resources/levels/": "yellow",
 "res://scripts/": "blue"

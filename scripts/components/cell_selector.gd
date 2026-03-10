@@ -1,12 +1,11 @@
 extends Control
 
-@onready var puzzle_grid: PuzzleGrid = $"../Container/Control/NinePatchRect/ARContainer/PuzzleGrid"
-
+@export var puzzle_grid: PuzzleGrid
+@export var level_space: VBoxContainer 
 @export var controls_state : ControlsState
 @export var color_selection : ColorSelection
 @export var states_component: States
-
-@onready var title: Label = $"../TitleBox/Title"
+@export var title: Label 
 
 var selecting : bool = false
 var drag_start : Vector2
@@ -19,7 +18,8 @@ var current_track_selected_mode : int
 
 
 func _ready():
-	pass
+	if get_parent() != null:
+		controls_state = level_space.controls_state
 
 func _on_grid_input(e: InputEvent) -> void:
 	var event_position : Vector2 = get_viewport().get_mouse_position()
@@ -144,6 +144,7 @@ func resize_rect(current_position: Vector2) -> void:
 			var y : float = current_position.y - quarter_tile_size
 			select_box = Rect2(x,y,half_tile_size,half_tile_size)
 
-func load_state():
+func load_state(state):
+	controls_state = state
 	controls_state.changed.connect(_on_controls_state_changed)
 	_on_controls_state_changed()

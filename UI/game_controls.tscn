@@ -145,6 +145,7 @@ icon = ExtResource("6_xr2id")
 metadata/MouseDragMode = 2
 
 [node name="BottomContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/Left Side" unique_id=780349534]
+visible = false
 layout_mode = 2
 theme_type_variation = &"PanelSubContainerGameControls"
 

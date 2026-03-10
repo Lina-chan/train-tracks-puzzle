@@ -4,7 +4,8 @@ signal undo_pressed()
 signal reset_pressed()
 signal not_empty_to_track_pressed()
 
-@export var controls_state : ControlsState
+@export var level_space: Control
+@export var controls_state : ControlsState 
 @export var states_component: States
 @export var mouse_drag_mode_bgr: ButtonGroup
 @export var track_selected_bgr: ButtonGroup
@@ -38,7 +39,15 @@ func _ready() -> void:
 		button.toggled.connect(_on_track_button_toggled)
 	controls_state.changed.connect(_on_controls_state_changed)
 	_on_controls_state_changed()
-	
+	if get_parent() != null:
+		controls_state= level_space.controls_state
+
+func load_new_state(state : ControlsState) -> void:
+	controls_state.changed.disconnect(_on_controls_state_changed)
+	controls_state = state 
+	controls_state.changed.connect(_on_controls_state_changed)
+	_on_controls_state_changed()
+
 func _on_undo_pressed() -> void:
 	undo_pressed.emit()
 
