@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bgxqixwk3n4qs" path="res://UI/level_menu.tscn" id="6_7mycd"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://UI/tutorial.tscn" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://u64pyrlj7mct" path="res://test_stuff/save_game.tscn" id="10_4c57u"]
 
 [node name="Main" type="Control" unique_id=363617549 node_paths=PackedStringArray("main_menu", "level_menu", "gameplay", "win_screen", "level_space", "tutorial", "settings", "ui_background", "background", "game_title_bg")]
 layout_mode = 3
@@ -127,9 +128,9 @@ anchor_top = 0.094000004
 anchor_right = 0.89400005
 anchor_bottom = 1.0990001
 offset_left = -0.08000183
-offset_top = -0.07400131
+offset_top = -2.0740013
 offset_right = -0.08001709
-offset_bottom = 0.07098389
+offset_bottom = -1.9290161
 mouse_filter = 2
 theme_override_constants/separation = 10
 
@@ -222,6 +223,8 @@ visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="SaveGame" parent="." unique_id=418313433 instance=ExtResource("10_4c57u")]
 
 [connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Back" to="." method="_on_back"]
 [connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Back" to="Gameplay/WinScreen" method="_on_back_pressed"]

@@ -6,7 +6,6 @@ signal not_empty_to_track_pressed()
 
 @export var level_space: Control
 @export var controls_state : ControlsState 
-@export var states_component: States
 @export var mouse_drag_mode_bgr: ButtonGroup
 @export var track_selected_bgr: ButtonGroup
 
@@ -36,7 +35,7 @@ func _ready() -> void:
 	mouse_drag_mode_bgr.pressed.connect(_on_drag_mode_changed) 
 	track_selected_bgr.pressed.connect(_on_track_selected_changed)
 	for button in track_selected_bgr.get_buttons():
-		button.toggled.connect(_on_track_button_toggled)
+		button.toggled.connect(_on_track_button_toggled) #TODO - consoder rewriting this with a custom ButtonGroup class
 	controls_state.changed.connect(_on_controls_state_changed)
 	_on_controls_state_changed()
 

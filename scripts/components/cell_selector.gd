@@ -4,7 +4,6 @@ extends Control
 @export var level_space: Container 
 @export var controls_state : ControlsState
 @export var color_selection : ColorSelection
-@export var states_component: States
 @export var title: Label 
 
 var selecting : bool = false
@@ -16,6 +15,7 @@ var current_track_selected_mode : int
 @onready var measure_mode_font = color_selection.measure_mode_font
 @onready var measure_mode_font_size = color_selection.measure_mode_font_size
 
+const TileState = States.TileState
 
 func _ready():
 	if get_parent() != null:
@@ -64,10 +64,10 @@ func _on_grid_input(e: InputEvent) -> void:
 func set_cells_state() -> void:
 	var state_to_set : Variant
 	var track_to_set : Variant
-	var empty = states_component.TileState.EMPTY
-	var invalid = states_component.TileState.INVALID
-	var not_empty = states_component.TileState.NOT_EMPTY
-	var track = states_component.TileState.TRACK
+	var empty = TileState.EMPTY
+	var invalid = TileState.INVALID
+	var not_empty = TileState.NOT_EMPTY
+	var track = TileState.TRACK
 	if current_track_selected_mode < 0:
 		match current_track_selected_mode:
 			-10:

@@ -4,21 +4,23 @@ extends TextureButton
 signal cell_toggled(cell: GridCell, is_on: bool)
 signal cell_changed(pos: Vector2i)
 
-@export var states_component: States
-@export var color_selection : ColorSelection
-@export var label : Label 
-
-const TileState = states_component.TileState
-const TrackState = states_component.TrackState
-
-var grid_pos: Vector2i = Vector2i.ZERO
 
 @export var is_locked: bool = false
 @export var is_track: bool = false
 @export var is_selected: bool = false
-
 @export var current_state = TileState.EMPTY
-@export var current_track = TrackState.LD
+@export var current_track = TrackState.NA
+
+@export_subgroup("Nodes")
+@export var color_selection : ColorSelection
+@export var label : Label 
+
+const TileState = States.TileState
+const TrackState = States.TrackState
+
+var grid_pos: Vector2i = Vector2i.ZERO
+
+
 
 @onready var locked_cell_filter: ColorRect = $LockedCellFilter
 
@@ -40,18 +42,17 @@ func _ready() -> void:
 	if is_locked:
 		locked_cell_filter.show()
 
-func setup(pos: Vector2i, locked: bool, track: int) -> void:
+func setup(pos: Vector2i, locked: bool, track: TrackState) -> void:
 	grid_pos  = pos
 	is_locked = locked
 	if is_locked:
-		is_track  		= locked
-		current_state 	= TileState.TRACK
+		is_track		= locked
+		current_state	= TileState.TRACK
 		@warning_ignore("int_as_enum_without_cast")
-		current_track 	= track
-		
+		current_track	= track
 	else:
-		current_state 	= TileState.EMPTY
-		current_track 	= TrackState.NA
+		current_state	= TileState.EMPTY
+		current_track	= TrackState.NA
 	refresh_visual()
 
 
@@ -60,20 +61,20 @@ func refresh_visual() -> void:
 		TileState.EMPTY:
 			is_track = 0
 			current_track = TrackState.NA
-			self.setTile("empty")
+			setTile("empty")
 		TileState.NOT_EMPTY:
 			is_track = 0
 			current_track = TrackState.NA
-			self.setTile("not_empty")
+			setTile("not_empty")
 		TileState.INVALID:
 			is_track = 0
 			current_track = TrackState.NA
-			self.setTile("invalid")
+			setTile("invalid")
 		TileState.TRACK:
 			is_track = 1
 			if current_track == TrackState.NA:
 				current_track = TrackState.LD
-			self.setTile(states_component.track_state_name(current_track))
+			setTile(States.track_state_name(current_track))
 	
 		
 func _on_Button_gui_input(_event):
@@ -96,7 +97,7 @@ func toggle_track() -> void:
 				@warning_ignore("int_as_enum_without_cast")
 				current_track = (current_track + 1) % (TrackState.size()-1)
 		refresh_visual()
-		cell_changed.emit(self.grid_pos)
+		cell_changed.emit(grid_pos)
 
 func toggle_cell_mode() -> void:
 	if not is_locked:
@@ -111,10 +112,10 @@ func toggle_cell_mode() -> void:
 			TileState.INVALID:
 				current_state = TileState.EMPTY
 		refresh_visual()
-		cell_changed.emit(self.grid_pos)
+		cell_changed.emit(grid_pos)
 
 func setTile(TileName):
-	self.texture_normal = image_dict[TileName]
+	texture_normal = image_dict[TileName]
 	
 func select():
 	if is_locked: return
@@ -136,9 +137,9 @@ func is_in_selection_box(box:  Rect2):
 	
 func set_label(mouse_drag_mode, track_selected_mode):
 	var txt : String = str("MouseDragMode " , mouse_drag_mode , ",\nTrackState " ,  track_selected_mode)
-	$Label.set_text(txt)
+	label.set_text(txt)
 	
 func set_label_to_current_state():
-	var txt : String = str("State " , states_component.tile_state_name( current_state), ",\nTrack " ,  states_component.track_state_name(current_track))
-	$Label.set_text(txt)
+	var txt : String = str("State " , States.tile_state_name( current_state), ",\nTrack " ,  States.track_state_name(current_track))
+	label.set_text(txt)
 	

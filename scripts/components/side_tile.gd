@@ -5,12 +5,12 @@ extends PanelContainer
 @onready var background = $Background
 @export var color_selection : ColorSelection 
 @export var start_text : String = "0"
+
 var text :String = "0":
 	set(value):
 		if text != value:
 			label.set_text(str(value))
 			text = value
-		
 
 func _ready() -> void:
 	label.set_text(str(start_text))

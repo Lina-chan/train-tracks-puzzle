@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://u64pyrlj7mct"]
+
+[ext_resource type="Script" uid="uid://c4hqdlq6vob4x" path="res://scripts/components/save_game.gd" id="1_3u8vr"]
+
+[node name="SaveGame" type="Node" unique_id=418313433]
+script = ExtResource("1_3u8vr")

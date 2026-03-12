@@ -23,6 +23,7 @@ func _ready() -> void:
 	ui_background.color = color_selection.gameplay_ui_background_color
 	background.color = color_selection.gameplay_background_color
 	game_title_bg.color = color_selection.game_title_bg_color
+	#$SaveGame.copy_to_save_location("res://resources/colors.tres")
 
 func _on_win() -> void:
 	win_screen.show()

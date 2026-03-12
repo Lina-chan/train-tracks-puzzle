@@ -28,10 +28,23 @@ signal puzzle_solved()
 @export var tutorial_text_label: Label 
 @export var tutorial_box: MarginContainer
 
-
 @onready var tile_size : int
 @onready var level : PuzzleLevel
 @onready var levels_dict : Dictionary = level_list.load()
+
+const PathHint = SolutionChecker.PathHint
+
+const PathHintText : Dictionary = {
+	PathHint.START					: "Connect A to B",
+	PathHint.SEARCH					: "Searching for path from A to B ...",
+	PathHint.ERROR_LEVEL			: "Level info error",
+	PathHint.BROKEN_PATH			: "Path broken",
+	PathHint.WIN					: "You did it!",
+	PathHint.DISCONNECTED			: "Some tracks disconnected from path",
+	PathHint.ERROR_CAME_FROM_EXIT	: "Broken af",
+	PathHint.ERROR_OUT_OF_BOUNDS	: "Error - out of bounds",
+	PathHint.ERROR_LOOP				: "Loop!"
+}
 
 func _ready() -> void:
 	game_controls.load_new_state(controls_state)
@@ -68,9 +81,9 @@ func load_level(level_name) -> void:
 	panel_path_end.generate_hud(level.columns, level.point_b)
 	panel_rows.generate_hud(level.rows, level.row_clues)
 	panel_columns.generate_hud(level.columns, level.col_clues)
-	puzzle_grid.load_level(level)
 	puzzle_grid.tile_size = tile_size
 	resize_grid()
+	puzzle_grid.load_level(level)
 	title.set_text(level_name.to_upper())
 
 func resize_grid() -> void:
@@ -95,4 +108,7 @@ func _on_puzzle_solved() -> void:
 	puzzle_solved.emit()
 
 func _on_not_empty_to_track_pressed() -> void:
-	pass # Replace with function body.
+	pass # Replace with function body
+
+func _on_new_path_hint(hint: SolutionChecker.PathHint) -> void:
+	path_hint.set_text(PathHintText[hint])

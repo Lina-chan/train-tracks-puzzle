@@ -1,7 +1,7 @@
 class_name PuzzleLevel
 extends Resource
 
-enum TrackState {LD, LU, MH, MV, RD, RU, NA = -1}
+const TrackState = States.TrackState
 
 @export var columns: 	int = len(col_clues)
 @export var rows: 		int = len(row_clues)

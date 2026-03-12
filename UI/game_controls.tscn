@@ -23,7 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://dm361sluk2vjo" path="res://assets/tiles without lines/middle_h.png" id="17_mnci7"]
 [ext_resource type="Texture2D" uid="uid://kqg3xodw5san" path="res://assets/tiles without lines/right_up.png" id="18_f105m"]
 [ext_resource type="Texture2D" uid="uid://b4xleef01my1g" path="res://assets/tiles without lines/left_up.png" id="19_nifil"]
-[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="22_e823y"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_37em8"]
 device = -1
@@ -191,7 +190,7 @@ unicode = 99
 [sub_resource type="Shortcut" id="Shortcut_t3iq5"]
 events = [SubResource("InputEventKey_cpkj0"), SubResource("InputEventKey_edq52")]
 
-[node name="GameControls" type="PanelContainer" unique_id=693870577 node_paths=PackedStringArray("states_component")]
+[node name="GameControls" type="PanelContainer" unique_id=693870577]
 anchors_preset = -1
 anchor_right = 0.22200002
 anchor_bottom = 0.629
@@ -202,7 +201,6 @@ grow_vertical = 2
 theme_type_variation = &"PanelContainerGameControls"
 script = ExtResource("1_klhro")
 controls_state = ExtResource("2_m26rq")
-states_component = NodePath("States")
 mouse_drag_mode_bgr = ExtResource("5_d7cde")
 track_selected_bgr = ExtResource("14_mnci7")
 
@@ -515,8 +513,6 @@ button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_t3iq5")
 icon = ExtResource("19_nifil")
 metadata/TrackState = 1
-
-[node name="States" parent="." unique_id=128884519 instance=ExtResource("22_e823y")]
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Undo" to="." method="_on_undo_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Reset" to="." method="_on_reset_pressed"]

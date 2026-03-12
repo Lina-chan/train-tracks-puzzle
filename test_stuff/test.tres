@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PuzzleLevel2" format=3 uid="uid://vlj85kd365c"]
+
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://test_stuff/puzzle_level2.gd" id="1_kp3q8"]
+[ext_resource type="Script" uid="uid://cs6k8qf27lecc" path="res://scripts/resources/level_dict.gd" id="1_s6x1x"]
+
+[resource]
+script = ExtResource("1_kp3q8")
+columns = 0
+rows = 0
+point_a = 0
+point_b = 0
+start = Vector2i(0, 0)
+goal = Vector2i(0, -1)
+fixed_cells_length = 8
+metadata/_custom_type_script = "uid://bwv2wamlg0uul"
