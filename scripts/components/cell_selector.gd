@@ -124,7 +124,7 @@ func _on_controls_state_changed() -> void:
 	current_track_selected_mode = controls_state.current_track_selected_mode
 	
 func resize_rect(current_position: Vector2) -> void:
-	var tile_size : int = puzzle_grid.tile_size
+	var tile_size : int = puzzle_grid.get_tile_size()
 	var x_min : int = min(drag_start.x, current_position.x)
 	var y_min : int = min(drag_start.y, current_position.y)
 	var width : int = max(drag_start.x, current_position.x) - x_min

@@ -7,7 +7,6 @@ signal puzzle_solved()
 
 @export var cell_scene : PackedScene
 @export var current_level: PuzzleLevel
-@export var tile_size : int = 20
 @export var color_selection : ColorSelection
 
 const TrackState = States.TrackState
@@ -123,8 +122,8 @@ static func in_array_bounds(pos: Vector2i, _cells :Array):
 	return pos.x >= 0 and pos.x < _ncols and pos.y >= 0 and pos.y < _nrows	
 	
 func get_cell_from_position(pos: Vector2):
-	return get_cell((pos - global_position) / tile_size)
-	
+	return get_cell((pos - global_position) / get_tile_size())
+
 func get_states_array() -> Array:
 	var states : Array = []
 	states.resize(ncols)
@@ -154,3 +153,7 @@ func update_constraints() -> void:
 				if child is GridCell:
 					child.is_locked = 1
 			puzzle_solved.emit()
+
+func get_tile_size():
+	var tile_size : float = size.x / columns
+	return tile_size

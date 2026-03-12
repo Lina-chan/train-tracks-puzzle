@@ -67,6 +67,7 @@ func _ready() -> void:
 	
 
 func load_level(level_name) -> void:
+	set_path_hint_text(PathHint.START)
 	var path = levels_dict[level_name]
 	level = load(path)
 	if _tile_size == 0:
@@ -81,7 +82,6 @@ func load_level(level_name) -> void:
 	panel_path_end.generate_hud(level.columns, level.point_b)
 	panel_rows.generate_hud(level.rows, level.row_clues)
 	panel_columns.generate_hud(level.columns, level.col_clues)
-	puzzle_grid.tile_size = tile_size
 	resize_grid()
 	puzzle_grid.load_level(level)
 	title.set_text(level_name.to_upper())
@@ -110,5 +110,9 @@ func _on_puzzle_solved() -> void:
 func _on_not_empty_to_track_pressed() -> void:
 	pass # Replace with function body
 
-func _on_new_path_hint(hint: SolutionChecker.PathHint) -> void:
+func _on_new_path_hint(hint: PathHint) -> void:
+	set_path_hint_text(hint)
+
+func set_path_hint_text(hint: PathHint) -> void:
 	path_hint.set_text(PathHintText[hint])
+	

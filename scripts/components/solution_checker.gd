@@ -1,7 +1,7 @@
 class_name SolutionChecker
 extends States
 
-enum PathHint {START, SEARCH, BROKEN_PATH,  WIN, DISCONNECTED,  ERROR_LEVEL, ERROR_CAME_FROM_EXIT, ERROR_OUT_OF_BOUNDS, ERROR_LOOP}
+enum PathHint {START, SEARCH, BROKEN_PATH, WIN, DISCONNECTED, ERROR_LEVEL, ERROR_CAME_FROM_EXIT, ERROR_OUT_OF_BOUNDS, ERROR_LOOP}
 
 enum ConstraintDir {COLUMNS, ROWS}
 
@@ -43,7 +43,7 @@ static func get_constraints(dir:ConstraintDir, main_direction_len:int, other_dir
 					not_empty +=1
 		constraints[row] = ConstraintColorName.NEUTRAL #Will get overwritten if any of the following cases are true
 		if (not_empty > clues[row]) \
-			or (nulls > main_direction_len - clues[row]): 
+			or (nulls > other_direction_len - clues[row]): 
 			constraints[row] = ConstraintColorName.BAD
 		if not_empty == clues[row]:
 			constraints[row] = ConstraintColorName.ALMOST_GOOD
