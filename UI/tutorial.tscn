@@ -10,7 +10,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_84do4"]
 
-[node name="Tutorial" type="PanelContainer" unique_id=526549948 node_paths=PackedStringArray("part_1", "part_2", "part_3", "end_button", "prev_button", "next_button")]
+[node name="Tutorial" type="PanelContainer" unique_id=526549948 node_paths=PackedStringArray("background", "part_1", "part_2", "part_3", "end_button", "prev_button", "next_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,6 +21,7 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_84do4")
 script = ExtResource("1_5mrt3")
 color_selection = ExtResource("2_sdy2q")
+background = NodePath("Background")
 part_1 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1")
 part_2 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2")
 part_3 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3")

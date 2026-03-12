@@ -6,7 +6,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8yucl"]
 
-[node name="SideTile" type="PanelContainer" unique_id=1939816303]
+[node name="SideTile" type="PanelContainer" unique_id=1939816303 node_paths=PackedStringArray("label", "background")]
 custom_minimum_size = Vector2(32, 32)
 anchors_preset = -1
 anchor_right = 0.025
@@ -17,6 +17,8 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8yucl")
 script = ExtResource("1_emsxx")
 color_selection = ExtResource("3_8yucl")
+label = NodePath("Label")
+background = NodePath("Background")
 metadata/_edit_group_ = true
 
 [node name="Label" type="Label" parent="." unique_id=1434826124]

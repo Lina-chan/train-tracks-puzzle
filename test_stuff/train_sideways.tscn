@@ -1,11 +1,8 @@
 [gd_scene format=3 uid="uid://hv53eocxkeap"]
 
 [ext_resource type="Texture2D" uid="uid://qfxv0s1ltkpb" path="res://assets/train.png" id="1_005f1"]
-[ext_resource type="PackedScene" uid="uid://cg8t0gmfjpeh8" path="res://components/move.tscn" id="2_r3577"]
 
 [node name="TrainSideways" type="Node2D" unique_id=343931778]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=841960924]
 texture = ExtResource("1_005f1")
-
-[node name="Move" parent="." unique_id=1532787238 instance=ExtResource("2_r3577")]

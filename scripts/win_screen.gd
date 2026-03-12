@@ -1,12 +1,12 @@
 extends Control
 
-@export var color_selection : ColorSelection 
-@export var background: ColorRect
-@export var color_rect_3: ColorRect 
+@export var color_selection	: ColorSelection
+@export var background		: ColorRect
+@export var color_rect		: ColorRect 
 
 func _ready() -> void:
 	background.color = color_selection.win_screen_bg_color
-	color_rect_3.color = color_selection.win_screen_color
+	color_rect.color = color_selection.win_screen_color
 
 func _on_start_again_pressed() -> void:
 	hide()

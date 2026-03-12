@@ -2,11 +2,9 @@
 
 [ext_resource type="Script" uid="uid://byw3ikngdhcna" path="res://scripts/components/grid_cell.gd" id="2_yglvi"]
 [ext_resource type="Texture2D" uid="uid://bup0mrhy67peo" path="res://assets/icon.svg" id="3_iusfv"]
-[ext_resource type="PackedScene" uid="uid://dfmy6k2j4l535" path="res://components/solution_checker.tscn" id="3_jveu0"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="3_uf8lg"]
-[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="4_iusfv"]
 
-[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("states_component", "label") groups=["selectable_cell"]]
+[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("label", "locked_cell_filter") groups=["selectable_cell"]]
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
@@ -23,10 +21,10 @@ texture_normal = ExtResource("3_iusfv")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_yglvi")
-states_component = NodePath("States")
 color_selection = ExtResource("3_uf8lg")
 label = NodePath("Label")
 random_tiles_on = true
+locked_cell_filter = NodePath("LockedCellFilter")
 
 [node name="Label" type="Label" parent="." unique_id=918526244]
 visible = false
@@ -54,9 +52,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.1)
-
-[node name="SolutionChecker" parent="." unique_id=1998198097 instance=ExtResource("3_jveu0")]
-
-[node name="States" parent="." unique_id=128884519 instance=ExtResource("4_iusfv")]
 
 [connection signal="gui_input" from="." to="." method="_on_Button_gui_input"]
