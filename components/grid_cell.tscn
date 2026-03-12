@@ -23,6 +23,7 @@ stretch_mode = 0
 script = ExtResource("2_yglvi")
 color_selection = ExtResource("3_uf8lg")
 label = NodePath("Label")
+random_tiles_on = true
 locked_cell_filter = NodePath("LockedCellFilter")
 
 [node name="Label" type="Label" parent="." unique_id=918526244]
