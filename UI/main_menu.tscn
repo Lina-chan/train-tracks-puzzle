@@ -7,7 +7,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f40uw"]
 
-[node name="MainMenu" type="Control" unique_id=1015741394]
+[node name="MainMenu" type="Control" unique_id=1015741394 node_paths=PackedStringArray("background")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,8 +19,9 @@ size_flags_vertical = 3
 theme = ExtResource("2_4cwpn")
 script = ExtResource("1_d8nwk")
 color_selection = ExtResource("3_4cwpn")
+background = NodePath("Background")
 
-[node name="BackGround" type="ColorRect" parent="." unique_id=1273214253]
+[node name="Background" type="ColorRect" parent="." unique_id=1273214253]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

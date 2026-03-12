@@ -6,11 +6,11 @@ signal select_level()
 signal settings()
 
 @export var color_selection : ColorSelection 
-@onready var back_ground: ColorRect = $BackGround
+@export var background: ColorRect
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	back_ground.color = color_selection.main_menu_color
+	background.color = color_selection.main_menu_color
 	self.show()
 
 

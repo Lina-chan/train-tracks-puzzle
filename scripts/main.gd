@@ -1,17 +1,20 @@
 extends Node
 
-@export var main_menu: Control 
-@export var level_menu: Control 
-@export var gameplay: Control 
-@export var win_screen: Control 
-@export var level_space: Container 
-@export var tutorial: Control 
-@export var settings: Control 
-@export var ui_background: ColorRect 
-@export var background: ColorRect 
-@export var game_title_bg: ColorRect 
 
-@export var color_selection : ColorSelection 
+@export var color_selection : ColorSelection
+ 
+@export_subgroup("Nodes")
+@export var main_menu		: Control 
+@export var level_menu		: Control 
+@export var gameplay		: Control 
+@export var win_screen		: Control 
+@export var level_space		: Container 
+@export var tutorial		: Control 
+@export var settings		: Control 
+@export var ui_background	: ColorRect 
+@export var background		: ColorRect 
+@export var game_title_bg	: ColorRect 
+
 
 func _ready() -> void:
 	main_menu.show()
@@ -23,6 +26,7 @@ func _ready() -> void:
 	ui_background.color = color_selection.gameplay_ui_background_color
 	background.color = color_selection.gameplay_background_color
 	game_title_bg.color = color_selection.game_title_bg_color
+	#$SaveGame.copy_to_save_location("res://resources/colors.tres")
 
 func _on_win() -> void:
 	win_screen.show()
