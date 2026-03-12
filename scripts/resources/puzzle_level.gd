@@ -1,7 +1,7 @@
 class_name PuzzleLevel
 extends Resource
 
-const TrackState = States.TrackState
+const TrackType = TileTypes.TrackType
 
 @export var columns: 	int = len(col_clues)
 @export var rows: 		int = len(row_clues)
@@ -16,4 +16,4 @@ const TrackState = States.TrackState
 @export var goal: 	Vector2i = Vector2i(point_b, rows-1) 
 
 @export var fixed_cells_pos: 	Array[Vector2i] = []
-@export var fixed_tracks: 		Array[TrackState] = []
+@export var fixed_tracks: 		Array[TrackType] = []

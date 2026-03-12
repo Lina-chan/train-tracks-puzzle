@@ -1,17 +1,20 @@
 extends Node
 
-@export var main_menu: Control 
-@export var level_menu: Control 
-@export var gameplay: Control 
-@export var win_screen: Control 
-@export var level_space: Container 
-@export var tutorial: Control 
-@export var settings: Control 
-@export var ui_background: ColorRect 
-@export var background: ColorRect 
-@export var game_title_bg: ColorRect 
 
-@export var color_selection : ColorSelection 
+@export var color_selection : ColorSelection
+ 
+@export_subgroup("Nodes")
+@export var main_menu		: Control 
+@export var level_menu		: Control 
+@export var gameplay		: Control 
+@export var win_screen		: Control 
+@export var level_space		: Container 
+@export var tutorial		: Control 
+@export var settings		: Control 
+@export var ui_background	: ColorRect 
+@export var background		: ColorRect 
+@export var game_title_bg	: ColorRect 
+
 
 func _ready() -> void:
 	main_menu.show()

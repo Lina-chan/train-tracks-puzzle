@@ -1,5 +1,5 @@
 class_name SolutionChecker
-extends States
+extends TileTypes
 
 enum PathHint {START, SEARCH, BROKEN_PATH, WIN, DISCONNECTED, ERROR_LEVEL, ERROR_CAME_FROM_EXIT, ERROR_OUT_OF_BOUNDS, ERROR_LOOP}
 
@@ -7,19 +7,19 @@ enum ConstraintDir {COLUMNS, ROWS}
 
 const ConstraintColorName = ColorSelection.ConstraintColorName
 
-static func get_row_constraints(ncolumns :int, nrows :int, row_clues : Array[int], cell_states:Array) -> Array:
-	return get_constraints(ConstraintDir.ROWS, nrows, ncolumns, row_clues, cell_states)
-	
-static func get_col_constraints(nrows:int, ncolumns:int, col_clues : Array[int], cell_states:Array) -> Array:
-	return get_constraints(ConstraintDir.COLUMNS, ncolumns, nrows, col_clues, cell_states)
+static func get_col_constraints(ncolumns: int, nrows: int, col_clues: Array[int], cell_types: Array) -> Array:
+	return get_constraints(ConstraintDir.COLUMNS, ncolumns, nrows, col_clues, cell_types)
 
-static func get_all_constraints(nrows:int, ncolumns:int, col_clues : Array[int], row_clues : Array[int], cell_states:Array) -> Array:
-	var cols : Array = get_constraints(ConstraintDir.COLUMNS, ncolumns, nrows, col_clues, cell_states)
-	var rows : Array = get_constraints(ConstraintDir.ROWS, nrows, ncolumns, row_clues, cell_states)
+static func get_row_constraints(ncolumns: int, nrows: int, row_clues: Array[int], cell_types: Array) -> Array:
+	return get_constraints(ConstraintDir.ROWS, nrows, ncolumns, row_clues, cell_types)
+
+static func get_all_constraints(nrows: int, ncolumns: int, col_clues: Array[int], row_clues: Array[int], cell_types: Array) -> Array:
+	var cols : Array = get_col_constraints(ncolumns, nrows, col_clues, cell_types)
+	var rows : Array = get_row_constraints(ncolumns, nrows, row_clues, cell_types)
 	var all_correct : bool = (cols[1] == true) and (rows[1] == true)
 	return [cols[0], rows[0], all_correct]
 
-static func get_constraints(dir:ConstraintDir, main_direction_len:int, other_direction_len:int, clues:Array[int], cell_states:Array) -> Array:
+static func get_constraints(dir: ConstraintDir, main_direction_len: int, other_direction_len: int, clues: Array[int], cell_types: Array) -> Array:
 	var constraints = []
 	constraints.resize(main_direction_len)
 	var total: int = 0
@@ -28,18 +28,18 @@ static func get_constraints(dir:ConstraintDir, main_direction_len:int, other_dir
 		var not_empty	: int = 0
 		var nulls		: int = 0
 		for col in range(other_direction_len):
-			var state = TrackState.NA
+			var type = TrackType.NULL
 			if dir == ConstraintDir.ROWS:
-				state = cell_states[col][row]
+				type = cell_types[col][row]
 			else:
-				state = cell_states[row][col]
-			match state:
-				TileState.TRACK:
+				type = cell_types[row][col]
+			match type:
+				TileType.TRACK:
 					tracks += 1
 					not_empty +=1
-				TileState.INVALID:
+				TileType.INVALID:
 					nulls += 1
-				TileState.NOT_EMPTY:
+				TileType.NOT_EMPTY:
 					not_empty +=1
 		constraints[row] = ConstraintColorName.NEUTRAL #Will get overwritten if any of the following cases are true
 		if (not_empty > clues[row]) \
@@ -54,19 +54,19 @@ static func get_constraints(dir:ConstraintDir, main_direction_len:int, other_dir
 
 static func can_connect(tile_a: GridCell, dir: Dir, tile_b: GridCell) -> bool: #TODO - maybe check only one tile
 	if tile_a != null and tile_b != null:
-		var socket_a: bool = SOCKETS[tile_a.current_track][dir]
-		var socket_b: bool = SOCKETS[tile_b.current_track][OPPOSITE[dir]]
+		var socket_a: bool = SOCKETS[tile_a.current_track_type][dir]
+		var socket_b: bool = SOCKETS[tile_b.current_track_type][OPPOSITE[dir]]
 		return socket_a and socket_b
 	else:
 		return false
 
 
-static func constraints_satisfied(row_constraints : Array[ConstraintColorName], col_constraints: Array[ConstraintColorName]) -> bool:
+static func constraints_satisfied(row_constraints: Array[ConstraintColorName], col_constraints: Array[ConstraintColorName]) -> bool:
 	var all_rows	:	bool	= row_constraints.all(constraint_satisfied)
 	var all_columns :	bool	= col_constraints.all(constraint_satisfied)
 	return all_columns and all_rows
 
-static func constraint_satisfied(constraint : ConstraintColorName):
+static func constraint_satisfied(constraint: ConstraintColorName):
 	return constraint == ConstraintColorName.GOOD
 
 
@@ -87,12 +87,12 @@ static func exit_dir(tile: int, incoming_dir: Dir) -> int:
 			return dir
 	return -1
 
-static func path_exists(hint : PathHint) ->bool:
+static func path_exists(hint: PathHint) ->bool:
 	return hint == PathHint.WIN
 
 static func search_for_path(start:Vector2i, goal:Vector2i, cells:Array, col_clues:Array) -> PathHint:
-	print("start: ", start,", goal: ", goal )
-	var start_is_track : bool = PuzzleGrid.get_cell_from_array(start, cells).is_track
+	print("Searching for path, start: ", start, ", goal: ", goal )
+	var start_is_track: bool = PuzzleGrid.get_cell_from_array(start, cells).is_track
 	var goal_is_track : bool = PuzzleGrid.get_cell_from_array(goal, cells).is_track
 	if not start_is_track or not goal_is_track:
 		return PathHint.ERROR_LEVEL
@@ -109,7 +109,7 @@ static func search_for_path(start:Vector2i, goal:Vector2i, cells:Array, col_clue
 			if len(visited) == sum(col_clues):
 				return PathHint.WIN
 			else: return PathHint.DISCONNECTED
-		var exit: int = exit_dir(tile.current_track, came_from)
+		var exit: int = exit_dir(tile.current_track_type, came_from)
 		if exit == came_from:
 			return PathHint.ERROR_CAME_FROM_EXIT
 		if exit == -1:
@@ -126,7 +126,7 @@ static func search_for_path(start:Vector2i, goal:Vector2i, cells:Array, col_clue
 		current = next_pos
 	return PathHint.ERROR_OUT_OF_BOUNDS 
 
-static func sum(arr:Array):
+static func sum(arr: Array) -> int:
 	var result = 0
 	for i in arr:
 		result+=i

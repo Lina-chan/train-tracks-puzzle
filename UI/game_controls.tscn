@@ -190,7 +190,7 @@ unicode = 99
 [sub_resource type="Shortcut" id="Shortcut_t3iq5"]
 events = [SubResource("InputEventKey_cpkj0"), SubResource("InputEventKey_edq52")]
 
-[node name="GameControls" type="PanelContainer" unique_id=693870577]
+[node name="GameControls" type="PanelContainer" unique_id=693870577 node_paths=PackedStringArray("measure_button", "draw_line_button", "draw_free_button", "draw_box_button", "empty_button", "invalid_button", "not_empty_button", "middle_v_button", "right_down_button", "left_down_button", "middle_h_button", "right_up_button", "left_up_button")]
 anchors_preset = -1
 anchor_right = 0.22200002
 anchor_bottom = 0.629
@@ -203,6 +203,19 @@ script = ExtResource("1_klhro")
 controls_state = ExtResource("2_m26rq")
 mouse_drag_mode_bgr = ExtResource("5_d7cde")
 track_selected_bgr = ExtResource("14_mnci7")
+measure_button = NodePath("MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Measure")
+draw_line_button = NodePath("MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox/DrawLine")
+draw_free_button = NodePath("MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox/DrawFree")
+draw_box_button = NodePath("MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox/DrawBox")
+empty_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox/Empty")
+invalid_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox/Invalid")
+not_empty_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox/NotEmpty")
+middle_v_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox/MiddleV")
+right_down_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox/RightDown")
+left_down_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox/LeftDown")
+middle_h_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox/MiddleH")
+right_up_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox/RightUp")
+left_up_button = NodePath("MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox/LeftUp")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1114982213]
 layout_mode = 2
@@ -402,7 +415,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_nifil")
 icon = ExtResource("11_tx12b")
-metadata/TrackState = -10
+metadata/TrackType = -10
 
 [node name="Invalid" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=1124949273]
 layout_mode = 2
@@ -412,7 +425,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_ui6iu")
 icon = ExtResource("12_klhro")
-metadata/TrackState = -20
+metadata/TrackType = -20
 
 [node name="NotEmpty" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=2059096230]
 layout_mode = 2
@@ -422,7 +435,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_37em8")
 icon = ExtResource("17_d7cde")
-metadata/TrackState = -30
+metadata/TrackType = -30
 
 [node name="MiddleContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=990164574]
 layout_mode = 2
@@ -447,7 +460,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_gug16")
 icon = ExtResource("14_e823y")
-metadata/TrackState = 3
+metadata/TrackType = 3
 
 [node name="RightDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=1302877001]
 layout_mode = 2
@@ -457,7 +470,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_jdotg")
 icon = ExtResource("15_xr2id")
-metadata/TrackState = 4
+metadata/TrackType = 4
 
 [node name="LeftDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=881077771]
 layout_mode = 2
@@ -468,7 +481,7 @@ button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_hr5ye")
 icon = ExtResource("16_d7cde")
 icon_alignment = 1
-metadata/TrackState = 0
+metadata/TrackType = 0
 
 [node name="BottomContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=1832810234]
 layout_mode = 2
@@ -492,7 +505,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_cunjx")
 icon = ExtResource("17_mnci7")
-metadata/TrackState = 2
+metadata/TrackType = 2
 
 [node name="RightUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=554782918]
 layout_mode = 2
@@ -502,7 +515,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_431bp")
 icon = ExtResource("18_f105m")
-metadata/TrackState = 5
+metadata/TrackType = 5
 
 [node name="LeftUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=933395323]
 layout_mode = 2
@@ -512,7 +525,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_t3iq5")
 icon = ExtResource("19_nifil")
-metadata/TrackState = 1
+metadata/TrackType = 1
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Undo" to="." method="_on_undo_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Reset" to="." method="_on_reset_pressed"]

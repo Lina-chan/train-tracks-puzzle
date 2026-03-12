@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bup0mrhy67peo" path="res://assets/icon.svg" id="3_iusfv"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="3_uf8lg"]
 
-[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("label") groups=["selectable_cell"]]
+[node name="GridCell" type="TextureButton" unique_id=490602059 node_paths=PackedStringArray("label", "locked_cell_filter") groups=["selectable_cell"]]
 custom_minimum_size = Vector2(4, 4)
 layout_direction = 2
 anchors_preset = -1
@@ -23,6 +23,7 @@ stretch_mode = 0
 script = ExtResource("2_yglvi")
 color_selection = ExtResource("3_uf8lg")
 label = NodePath("Label")
+locked_cell_filter = NodePath("LockedCellFilter")
 
 [node name="Label" type="Label" parent="." unique_id=918526244]
 visible = false

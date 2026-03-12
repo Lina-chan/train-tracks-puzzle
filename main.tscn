@@ -19,6 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h2yge")
+color_selection = ExtResource("2_4c57u")
 main_menu = NodePath("MainMenu")
 level_menu = NodePath("LevelMenu")
 gameplay = NodePath("Gameplay")
@@ -29,7 +30,6 @@ settings = NodePath("Settings")
 ui_background = NodePath("Gameplay/UIBackground")
 background = NodePath("Gameplay/Background")
 game_title_bg = NodePath("Gameplay/Title/GameTitleBG")
-color_selection = ExtResource("2_4c57u")
 
 [node name="Gameplay" type="Control" parent="." unique_id=52384166]
 layout_mode = 1
@@ -40,8 +40,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="WinScreen" type="Control" parent="Gameplay" unique_id=1441628910 node_paths=PackedStringArray("background", "color_rect_3")]
-visible = false
+[node name="WinScreen" type="Control" parent="Gameplay" unique_id=1441628910 node_paths=PackedStringArray("background", "color_rect")]
 z_index = 2
 layout_mode = 1
 anchor_right = 0.75000006
@@ -50,7 +49,7 @@ offset_right = -6.1035156e-05
 script = ExtResource("3_kek77")
 color_selection = ExtResource("2_4c57u")
 background = NodePath("Background")
-color_rect_3 = NodePath("Label/ColorRect3")
+color_rect = NodePath("WinLabel/WinLabelBackground")
 
 [node name="Background" type="ColorRect" parent="Gameplay/WinScreen" unique_id=1692338736]
 z_index = -1
@@ -62,7 +61,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 0.5372549, 0.3529412)
 
-[node name="Label" type="Label" parent="Gameplay/WinScreen" unique_id=1488268426]
+[node name="WinLabel" type="Label" parent="Gameplay/WinScreen" unique_id=1488268426]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -75,7 +74,7 @@ text = "Congratulations!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ColorRect3" type="ColorRect" parent="Gameplay/WinScreen/Label" unique_id=939523104]
+[node name="WinLabelBackground" type="ColorRect" parent="Gameplay/WinScreen/WinLabel" unique_id=939523104]
 z_index = -1
 layout_mode = 1
 anchors_preset = 15

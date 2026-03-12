@@ -15,6 +15,8 @@ extends Resource
 @export var side_tile_color_almost_good : Color
 @export var locked_grid_cell_color : Color
 @export var selected_cell_color : Color
+
+@export_subgroup("MeasureModeDetails")
 @export var measure_mode_font : FontFile
 @export var measure_mode_font_size : int
 

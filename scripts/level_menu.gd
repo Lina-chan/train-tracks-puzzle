@@ -3,16 +3,18 @@ extends Control
 signal back_to_menu()
 signal level_selected(level_name)
 
-@export var level_list_res: LevelList
-@export var button_scene : PackedScene
+@export var level_list_res	: LevelList
+@export var button_scene 	: PackedScene
 @export var color_selection : ColorSelection 
-
-@onready var back_ground: ColorRect = $BackGround
-@onready var buttons_container = $MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer
 @onready var levels: Dictionary = {}
 
+@export_subgroup("Nodes")
+@export var background: ColorRect
+@export var buttons_container : Container
+
+
 func _ready() -> void:
-	back_ground.color = color_selection.level_selection_color
+	background.color = color_selection.level_selection_color
 	for button in get_tree().get_nodes_in_group("LevelButtons"):
 		button.queue_free()
 	levels = level_list_res.load()

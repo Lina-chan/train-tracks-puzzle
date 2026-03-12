@@ -2,7 +2,7 @@
 class_name PuzzleLevel2
 extends Resource
 
-const TrackState = States.TrackState
+const TrackType = TileTypes.TrackType
 
 @export var columns: 	int = len(col_clues)
 @export var rows: 		int = len(row_clues)
@@ -19,7 +19,7 @@ const TrackState = States.TrackState
 @export var fixed_cells_length : int
 
 #@export var fixed_cells_pos: 	Array[Vector2i] = []
-#@export var fixed_tracks: 		Array[TrackState] = []
+#@export var fixed_tracks: 		Array[TrackType] = []
 
 @export_tool_button("Generate fixed cells", "Callable") var function = generate_fixed_cells
 

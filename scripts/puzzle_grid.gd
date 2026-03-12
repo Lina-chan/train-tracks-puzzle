@@ -5,13 +5,13 @@ signal constraints_updated(row_colors: Array[Color], col_colors: Array[Color])
 signal new_path_hint(hint:PathHint)
 signal puzzle_solved()
 
-@export var cell_scene : PackedScene
-@export var current_level: PuzzleLevel
+@export var cell_scene		: PackedScene
+@export var current_level	: PuzzleLevel
 @export var color_selection : ColorSelection
 
-const TrackState = States.TrackState
-const PathHint = SolutionChecker.PathHint
-const ConstraintColorName = ColorSelection.ConstraintColorName
+const TrackType 			= TileTypes.TrackType
+const PathHint 				= SolutionChecker.PathHint
+const ConstraintColorName 	= ColorSelection.ConstraintColorName
 
 var cells: Array[Array] = [] 
 var undo_stack: Array[Dictionary] = [] 
@@ -57,23 +57,23 @@ func build_grid() -> void:
 			var cell: GridCell = cell_scene.instantiate()
 			cell.cell_toggled.connect(on_cell_toggled)
 			cell.cell_changed.connect(on_cell_changed)
-			var pos := Vector2i(col, row)
+			var pos: Vector2i = Vector2i(col, row)
 			var locked: bool = fixed_set.has(pos)
 			if locked:
 				cell.setup(pos, locked, fixed_set.get_or_add(pos))
 			else:
-				cell.setup(pos, locked, TrackState.NA)
+				cell.setup(pos, locked, TrackType.NULL)
 			self.add_child(cell)
 			cells[col][row] = cell
 	
 	update_constraints()
 
-func on_cell_toggled(cell: GridCell):
+func on_cell_toggled(cell: GridCell) -> void:
 	# Record this toggle for undo
-	var last_move = { 
+	var last_move: Dictionary = { 
 		"pos"  : cell.grid_pos,
-		"current_state" : cell.current_state,
-		"current_track" : cell.current_track
+		"current_tile_type" : cell.current_tile_type,
+		"current_track_type" : cell.current_track_type
 	}
 	undo_stack.push_back(last_move)
 
@@ -98,13 +98,13 @@ func undo() -> void:
 	var last_move: Dictionary = undo_stack.pop_back()
 	#print("\n new undo")
 	#print("undo stack ", undo_stack)
-	#print("undo target ",last_move["pos"], ", state ", last_move["current_state"], ", track ", last_move["current_track"])
+	#print("undo target ",last_move["pos"], ", type ", last_move["current_tile_type"], ", track ", last_move["current_track_type"])
 	var cell: GridCell = get_cell(last_move["pos"])
-	#print("during undo ",cell.grid_pos, ", state ",  cell.current_state, ", track ", cell.current_state)
-	cell.current_state = last_move["current_state"]
-	cell.current_track = last_move["current_track"]
+	#print("during undo ",cell.grid_pos, ", type ",  cell.current_tile_type, ", track ", cell.current_tile_type)
+	cell.current_tile_type = last_move["current_tile_type"]
+	cell.current_track_type = last_move["current_track_type"]
 	cell.refresh_visual()
-	#print("after undo ",cell.grid_pos, ", state ",  cell.current_state, ", track ", cell.current_state)
+	#print("after undo ",cell.grid_pos, ", type ",  cell.current_tile_type, ", track ", cell.current_tile_type)
 	update_constraints() #TODO - verify what this line does
 	on_cell_changed(last_move["pos"])
 
@@ -116,28 +116,28 @@ func cell_is_track(pos: Vector2i) -> bool:
 func in_bounds(pos: Vector2i) -> bool:
 	return pos.x >= 0 and pos.x < current_level.columns and pos.y >= 0 and pos.y < current_level.rows
 	
-static func in_array_bounds(pos: Vector2i, _cells :Array):
+static func in_array_bounds(pos: Vector2i, _cells :Array) -> bool:
 	var _ncols = _cells.size()
 	var _nrows = _cells[0].size()
 	return pos.x >= 0 and pos.x < _ncols and pos.y >= 0 and pos.y < _nrows	
 	
-func get_cell_from_position(pos: Vector2):
+func get_cell_from_position(pos: Vector2) -> GridCell:
 	return get_cell((pos - global_position) / get_tile_size())
 
-func get_states_array() -> Array:
-	var states : Array = []
-	states.resize(ncols)
+func get_types_array() -> Array:
+	var types : Array = []
+	types.resize(ncols)
 	for col in range(ncols):
-		states[col] = []
-		states[col].resize(nrows)
+		types[col] = []
+		types[col].resize(nrows)
 	for row in range(nrows):
 		for col in range(ncols):
 			var cell: GridCell = get_cell(Vector2i(col, row))
-			states[col][row] = cell.current_state
-	return states
+			types[col][row] = cell.current_tile_type
+	return types
 		
 func update_constraints() -> void:
-	var all_constraints : Array = SolutionChecker.get_all_constraints(nrows, ncols, current_level.col_clues, current_level.row_clues, get_states_array())
+	var all_constraints : Array = SolutionChecker.get_all_constraints(nrows, ncols, current_level.col_clues, current_level.row_clues, get_types_array())
 	var col_constr : Array = all_constraints[0]
 	var row_constr : Array = all_constraints[1]
 	var all_const_satisfied : bool = all_constraints[2]
@@ -154,6 +154,6 @@ func update_constraints() -> void:
 					child.is_locked = 1
 			puzzle_solved.emit()
 
-func get_tile_size():
+func get_tile_size() -> float:
 	var tile_size : float = size.x / columns
 	return tile_size

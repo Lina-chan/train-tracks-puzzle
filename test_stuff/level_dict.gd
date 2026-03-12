@@ -1,6 +1,6 @@
 class_name LevelDictionary
 extends Resource
-const TrackState =  States.TrackState
+const TrackType =  TileTypes.TrackType
 
 @export var pos  : Vector2i
-@export var state : TrackState
+@export var type : TrackType

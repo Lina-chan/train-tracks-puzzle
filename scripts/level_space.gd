@@ -3,30 +3,30 @@ extends Control
 signal puzzle_solved()
 
 @export var _level_name : String
-@export var _tile_size : int
+@export var _tile_size 	: int
 
-@export var controls_state : ControlsState
-@export var level_list : LevelList
-@export var controls_visible : bool = true
-@export var title_visible : bool = true
-@export var tutorial_text : String
+@export var controls_state 		: ControlsState
+@export var level_list 			: LevelList
+@export var controls_visible 	: bool = true
+@export var title_visible 		: bool = true
+@export var tutorial_text 		: String
 
 @export_subgroup("Nodes")
-@export var puzzle_grid: PuzzleGrid
-@export var nine_patch_rect: Control
-@export var panel_path_start : Control
-@export var panel_path_end : Control
-@export var panel_rows : Control
-@export var panel_columns : Control
-@export var title_box : Control
-@export var title : Label
-@export var grid_plus_panels : Control
-@export var cell_selector : Control
-@export var hint_box : Control
-@export var path_hint : Label
-@export var game_controls: Control
-@export var tutorial_text_label: Label 
-@export var tutorial_box: MarginContainer
+@export var puzzle_grid			: PuzzleGrid
+@export var nine_patch_rect		: Control
+@export var panel_path_start 	: Control
+@export var panel_path_end 		: Control
+@export var panel_rows 			: Control
+@export var panel_columns 		: Control
+@export var title_box 			: Control
+@export var title 				: Label
+@export var grid_plus_panels 	: Control
+@export var cell_selector 		: Control
+@export var hint_box 			: Control
+@export var path_hint 			: Label
+@export var game_controls		: Control
+@export var tutorial_text_label	: Label 
+@export var tutorial_box		: MarginContainer
 
 @onready var tile_size : int
 @onready var level : PuzzleLevel
