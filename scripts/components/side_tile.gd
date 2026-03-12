@@ -1,16 +1,19 @@
 class_name SideTile
 extends PanelContainer
 
-@onready var label: Label = $Label
-@onready var background = $Background
 @export var color_selection : ColorSelection 
 @export var start_text : String = "0"
-var text :String = "0":
+
+@export_subgroup("Nodes")
+@export var label: Label
+@export var background : ColorRect
+
+
+var text : String = "0":
 	set(value):
 		if text != value:
 			label.set_text(str(value))
 			text = value
-		
 
 func _ready() -> void:
 	label.set_text(str(start_text))

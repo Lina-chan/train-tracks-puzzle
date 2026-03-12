@@ -9,7 +9,7 @@
 
 [sub_resource type="Theme" id="Theme_m0t5y"]
 
-[node name="LevelMenu" type="Control" unique_id=1015741394]
+[node name="LevelMenu" type="Control" unique_id=1015741394 node_paths=PackedStringArray("background", "buttons_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,8 +22,10 @@ script = ExtResource("1_u2a6m")
 level_list_res = ExtResource("2_m0t5y")
 button_scene = ExtResource("3_e3cpa")
 color_selection = ExtResource("4_m0t5y")
+background = NodePath("Background")
+buttons_container = NodePath("MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer")
 
-[node name="BackGround" type="ColorRect" parent="." unique_id=1273214253]
+[node name="Background" type="ColorRect" parent="." unique_id=1273214253]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

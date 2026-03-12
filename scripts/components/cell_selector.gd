@@ -1,10 +1,11 @@
 extends Control
 
-@export var puzzle_grid: PuzzleGrid
-@export var level_space: Container 
 @export var controls_state : ControlsState
 @export var color_selection : ColorSelection
-@export var states_component: States
+@export var puzzle_grid: PuzzleGrid
+
+@export_category("Nodes")
+@export var level_space: Container 
 @export var title: Label 
 
 var selecting : bool = false
@@ -12,10 +13,11 @@ var drag_start : Vector2
 var select_box: Rect2
 var MouseDragMode = ControlsState.MouseDragMode
 var current_mouse_drag_mode = MouseDragMode.FREE
-var current_track_selected_mode : int 
+var current_track_type_selected_mode : int 
 @onready var measure_mode_font = color_selection.measure_mode_font
 @onready var measure_mode_font_size = color_selection.measure_mode_font_size
 
+const TileType = TileTypes.TileType
 
 func _ready():
 	if get_parent() != null:
@@ -64,12 +66,12 @@ func _on_grid_input(e: InputEvent) -> void:
 func set_cells_state() -> void:
 	var state_to_set : Variant
 	var track_to_set : Variant
-	var empty = states_component.TileState.EMPTY
-	var invalid = states_component.TileState.INVALID
-	var not_empty = states_component.TileState.NOT_EMPTY
-	var track = states_component.TileState.TRACK
-	if current_track_selected_mode < 0:
-		match current_track_selected_mode:
+	var empty 		= TileType.EMPTY
+	var invalid 	= TileType.INVALID
+	var not_empty 	= TileType.NOT_EMPTY
+	var track 		= TileType.TRACK
+	if current_track_type_selected_mode < 0:
+		match current_track_type_selected_mode:
 			-10:
 				state_to_set = empty
 			-20:
@@ -79,16 +81,16 @@ func set_cells_state() -> void:
 		track_to_set = -1
 	else:
 		state_to_set = track
-		track_to_set = current_track_selected_mode
+		track_to_set = current_track_type_selected_mode
 	for cell in get_tree().get_nodes_in_group('selected_cells'):
-		if cell.current_state == invalid \
+		if cell.current_tile_type == invalid \
 		and (state_to_set == track or state_to_set == not_empty): continue
-		if current_track_selected_mode == -1:
+		if current_track_type_selected_mode == -1:
 			cell.toggle_track()
 		else:
 			cell.cell_toggled.emit(cell)
-			cell.current_state = state_to_set
-			cell.current_track = track_to_set
+			cell.current_tile_type = state_to_set
+			cell.current_track_type = track_to_set
 			cell.refresh_visual()
 			cell.cell_changed.emit(cell)
 
@@ -121,10 +123,10 @@ func deselect_all():
 
 func _on_controls_state_changed() -> void:
 	current_mouse_drag_mode =  controls_state.current_mouse_drag_mode
-	current_track_selected_mode = controls_state.current_track_selected_mode
+	current_track_type_selected_mode = controls_state.current_track_type_selected_mode
 	
 func resize_rect(current_position: Vector2) -> void:
-	var tile_size : int = puzzle_grid.tile_size
+	var tile_size : int = puzzle_grid.get_tile_size()
 	var x_min : int = min(drag_start.x, current_position.x)
 	var y_min : int = min(drag_start.y, current_position.y)
 	var width : int = max(drag_start.x, current_position.x) - x_min

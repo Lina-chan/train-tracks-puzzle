@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_xb2gu")
 current_mouse_drag_mode = 1
-current_track_selected_mode = -1
+current_track_type_selected_mode = -1
 metadata/_custom_type_script = "uid://cwjmbr50r2jey"

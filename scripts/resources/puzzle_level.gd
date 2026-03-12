@@ -1,7 +1,7 @@
 class_name PuzzleLevel
 extends Resource
 
-enum TrackState {LD, LU, MH, MV, RD, RU, NA = -1}
+const TrackType = TileTypes.TrackType
 
 @export var columns: 	int = len(col_clues)
 @export var rows: 		int = len(row_clues)
@@ -16,4 +16,4 @@ enum TrackState {LD, LU, MH, MV, RD, RU, NA = -1}
 @export var goal: 	Vector2i = Vector2i(point_b, rows-1) 
 
 @export var fixed_cells_pos: 	Array[Vector2i] = []
-@export var fixed_tracks: 		Array[TrackState] = []
+@export var fixed_tracks: 		Array[TrackType] = []

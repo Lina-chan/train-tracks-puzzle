@@ -2,8 +2,9 @@ extends Control
 signal back_to_menu()
 
 @export var color_selection : ColorSelection 
-@onready var background: ColorRect = $Background
 
+@export_subgroup("Nodes")
+@export var background: ColorRect
 @export var part_1: Container 
 @export var part_2: Container 
 @export var part_3: Container 
