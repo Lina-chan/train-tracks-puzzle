@@ -9,10 +9,9 @@
 [node name="SideTile" type="PanelContainer" unique_id=1939816303]
 custom_minimum_size = Vector2(32, 32)
 anchors_preset = -1
-anchor_right = 0.178
-anchor_bottom = 0.1
-offset_right = -96.16
-offset_bottom = -96.0
+anchor_right = 0.025
+anchor_bottom = 0.044000003
+offset_bottom = 0.3199978
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8yucl")

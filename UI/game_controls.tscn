@@ -8,13 +8,12 @@
 [ext_resource type="ButtonGroup" uid="uid://brc1a43gyapxv" path="res://resources/mouse_drag_mode_button_group.tres" id="5_d7cde"]
 [ext_resource type="Texture2D" uid="uid://q67lcmina36b" path="res://assets/icons/draw_free.svg" id="5_e823y"]
 [ext_resource type="Texture2D" uid="uid://c6nuowhtrcyky" path="res://assets/icons/draw_box.svg" id="6_xr2id"]
-[ext_resource type="Texture2D" uid="uid://c6dvydyassfs8" path="res://assets/icons/not_empty.svg" id="7_d7cde"]
 [ext_resource type="Texture2D" uid="uid://coheaw6sfngse" path="res://assets/icons/draw_line.svg" id="8_d7cde"]
 [ext_resource type="Texture2D" uid="uid://cx2syjh7ckeng" path="res://assets/icons/arrow_right.png" id="8_mnci7"]
-[ext_resource type="Texture2D" uid="uid://c48fu2dv7wjp5" path="res://assets/icons/track.png" id="9_f105m"]
-[ext_resource type="Texture2D" uid="uid://dlswn3rdvx47" path="res://assets/empty.png" id="10_nifil"]
+[ext_resource type="Texture2D" uid="uid://dlswn3rdvx47" path="res://assets/tiles/empty.png" id="10_nifil"]
 [ext_resource type="Texture2D" uid="uid://b0rv0xma0d0fy" path="res://assets/tiles without lines/empty.png" id="11_tx12b"]
 [ext_resource type="Texture2D" uid="uid://bgvbklte4jqd" path="res://assets/tiles without lines/invalid.png" id="12_klhro"]
+[ext_resource type="Texture2D" uid="uid://dk8x0h4grxs8v" path="res://assets/tiles without lines/track.png" id="13_xr2id"]
 [ext_resource type="Texture2D" uid="uid://b7ohov577p23f" path="res://assets/tiles without lines/middle_v.png" id="14_e823y"]
 [ext_resource type="ButtonGroup" uid="uid://b0g6jiv7bphmm" path="res://resources/track_selected_mode_button_group.tres" id="14_mnci7"]
 [ext_resource type="Texture2D" uid="uid://c1tr8ogyabum7" path="res://assets/tiles without lines/right_down.png" id="15_xr2id"]
@@ -34,13 +33,14 @@ unicode = 122
 [sub_resource type="Shortcut" id="Shortcut_hjbja"]
 events = [SubResource("InputEventKey_37em8")]
 
-[sub_resource type="InputEventKey" id="InputEventKey_gug16"]
+[sub_resource type="InputEventKey" id="InputEventKey_xr2id"]
 device = -1
+ctrl_pressed = true
 keycode = 82
 unicode = 114
 
 [sub_resource type="Shortcut" id="Shortcut_okxhw"]
-events = [SubResource("InputEventKey_gug16")]
+events = [SubResource("InputEventKey_xr2id")]
 
 [sub_resource type="InputEventKey" id="InputEventKey_jdotg"]
 device = -1
@@ -74,18 +74,18 @@ unicode = 51
 [sub_resource type="Shortcut" id="Shortcut_cpkj0"]
 events = [SubResource("InputEventKey_431bp")]
 
-[sub_resource type="InputEventKey" id="InputEventKey_mnci7"]
-device = -1
-keycode = 4194445
-unicode = 55
-
 [sub_resource type="InputEventKey" id="InputEventKey_f105m"]
 device = -1
 keycode = 81
 unicode = 113
 
+[sub_resource type="InputEventKey" id="InputEventKey_mnci7"]
+device = -1
+keycode = 4194445
+unicode = 55
+
 [sub_resource type="Shortcut" id="Shortcut_nifil"]
-events = [SubResource("InputEventKey_mnci7"), SubResource("InputEventKey_f105m")]
+events = [SubResource("InputEventKey_f105m"), SubResource("InputEventKey_mnci7")]
 
 [sub_resource type="InputEventKey" id="InputEventKey_nifil"]
 device = -1
@@ -126,18 +126,18 @@ unicode = 52
 [sub_resource type="Shortcut" id="Shortcut_gug16"]
 events = [SubResource("InputEventKey_hjbja"), SubResource("InputEventKey_cplby")]
 
-[sub_resource type="InputEventKey" id="InputEventKey_okxhw"]
-device = -1
-keycode = 4194443
-unicode = 53
-
 [sub_resource type="InputEventKey" id="InputEventKey_g7nm2"]
 device = -1
 keycode = 83
 unicode = 115
 
+[sub_resource type="InputEventKey" id="InputEventKey_okxhw"]
+device = -1
+keycode = 4194443
+unicode = 53
+
 [sub_resource type="Shortcut" id="Shortcut_jdotg"]
-events = [SubResource("InputEventKey_okxhw"), SubResource("InputEventKey_g7nm2")]
+events = [SubResource("InputEventKey_g7nm2"), SubResource("InputEventKey_okxhw")]
 
 [sub_resource type="InputEventKey" id="InputEventKey_dkwky"]
 device = -1
@@ -178,18 +178,18 @@ unicode = 50
 [sub_resource type="Shortcut" id="Shortcut_431bp"]
 events = [SubResource("InputEventKey_16qad"), SubResource("InputEventKey_gqqlj")]
 
-[sub_resource type="InputEventKey" id="InputEventKey_cpkj0"]
-device = -1
-keycode = 4194441
-unicode = 51
-
 [sub_resource type="InputEventKey" id="InputEventKey_edq52"]
 device = -1
 keycode = 67
 unicode = 99
 
+[sub_resource type="InputEventKey" id="InputEventKey_cpkj0"]
+device = -1
+keycode = 4194441
+unicode = 51
+
 [sub_resource type="Shortcut" id="Shortcut_t3iq5"]
-events = [SubResource("InputEventKey_cpkj0"), SubResource("InputEventKey_edq52")]
+events = [SubResource("InputEventKey_edq52"), SubResource("InputEventKey_cpkj0")]
 
 [node name="GameControls" type="PanelContainer" unique_id=693870577 node_paths=PackedStringArray("states_component")]
 anchors_preset = -1
@@ -351,7 +351,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"ButtonControls"
 disabled = true
-texture_normal = ExtResource("7_d7cde")
+texture_normal = ExtResource("17_d7cde")
 
 [node name="To" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1284163265]
 custom_minimum_size = Vector2(48, 48)
@@ -366,7 +366,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"ButtonControls"
 disabled = true
-texture_normal = ExtResource("9_f105m")
+texture_normal = ExtResource("13_xr2id")
 
 [node name="RightSide" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=678534504]
 layout_mode = 2

@@ -7,11 +7,13 @@ signal cell_changed(pos: Vector2i)
 @export var states_component: States
 @export var color_selection : ColorSelection
 @export var label : Label 
+@export var random_tiles_on : bool
 
 const TileState = states_component.TileState
 const TrackState = states_component.TrackState
 
 var grid_pos: Vector2i = Vector2i.ZERO
+var rng = RandomNumberGenerator.new()
 
 @export var is_locked: bool = false
 @export var is_track: bool = false
@@ -24,15 +26,29 @@ var grid_pos: Vector2i = Vector2i.ZERO
 
 
 var image_dict =  {
-	"left_down"		:	preload("res://assets/left_down.png"),
-	"left_up"		:	preload("res://assets/left_up.png"),
-	"middle_h"		:	preload("res://assets/middle_h.png"), 
-	"middle_v"		:	preload("res://assets/middle_v.png"),
-	"right_down"	:	preload("res://assets/right_down.png"),
-	"right_up"		:	preload("res://assets/right_up.png"),
-	"empty"			:	preload("res://assets/empty.png"),
-	"not_empty"		:	preload("res://assets/not_empty.png"),
-	"invalid"		:	preload("res://assets/invalid.png"),
+	"left_down"		:	preload("res://assets/tiles/left_down.png"),
+	"left_up"		:	preload("res://assets/tiles/left_up.png"),
+	"middle_h"		:	preload("res://assets/tiles/middle_h.png"), 
+	"middle_v"		:	preload("res://assets/tiles/middle_v.png"),
+	"right_down"	:	preload("res://assets/tiles/right_down.png"),
+	"right_up"		:	preload("res://assets/tiles/right_up.png"),
+	"empty"			:	preload("res://assets/tiles/empty.png"),
+	"not_empty"		:	preload("res://assets/tiles/not_empty.png"),
+	"invalid"		:	preload("res://assets/tiles/invalid.png"),
+	"grassland.invalid1"		:	preload("res://assets/tiles/grassland/invalid1.png"),
+	"grassland.invalid2"		:	preload("res://assets/tiles/grassland/invalid2.png"),
+	"grassland.invalid3"		:	preload("res://assets/tiles/grassland/invalid3.png"),
+	"grassland.invalid4"		:	preload("res://assets/tiles/grassland/invalid4.png"),
+	
+}
+
+var random_tiles : Dictionary = {
+	"grassland" = [
+		"grassland.invalid1",
+		"grassland.invalid2",
+		"grassland.invalid3",
+		"grassland.invalid4"
+	]
 }
 
 func _ready() -> void:
@@ -68,7 +84,12 @@ func refresh_visual() -> void:
 		TileState.INVALID:
 			is_track = 0
 			current_track = TrackState.NA
-			self.setTile("invalid")
+			if random_tiles_on:
+				var subset : Array = get_random_tiles("grassland")
+				var rand_int : int = rng.randi_range(0, subset.size()-1)
+				self.setTile(subset[rand_int])
+			else:
+				self.setTile("invalid")
 		TileState.TRACK:
 			is_track = 1
 			if current_track == TrackState.NA:
@@ -142,3 +163,5 @@ func set_label_to_current_state():
 	var txt : String = str("State " , states_component.tile_state_name( current_state), ",\nTrack " ,  states_component.track_state_name(current_track))
 	$Label.set_text(txt)
 	
+func get_random_tiles(tileset_name : String) -> Array:
+	return random_tiles[tileset_name]

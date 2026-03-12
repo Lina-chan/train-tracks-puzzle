@@ -26,6 +26,7 @@ script = ExtResource("2_yglvi")
 states_component = NodePath("States")
 color_selection = ExtResource("3_uf8lg")
 label = NodePath("Label")
+random_tiles_on = true
 
 [node name="Label" type="Label" parent="." unique_id=918526244]
 visible = false
