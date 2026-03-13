@@ -13,7 +13,7 @@ config_version=5
 config/name="Train Track Puzzle"
 run/main_scene="uid://c2h6mgwrlc6rp"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="uid://dqyfa3f1ci3o5"
+config/icon="uid://dk8x0h4grxs8v"
 
 [display]
 

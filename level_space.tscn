@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cdyq3mkie6hxq" path="res://components/side_tile.tscn" id="4_riagl"]
 [ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://scripts/panel_path_end.gd" id="5_1d0uc"]
 [ext_resource type="Texture2D" uid="uid://bjj25rvsm4ffj" path="res://assets/tiles/grassland/grass.png" id="6_0jaam"]
-[ext_resource type="PackedScene" uid="uid://b46heqe2xqm83" path="res://components/states.tscn" id="6_1d0uc"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="11_h3twc"]
 [ext_resource type="PackedScene" uid="uid://cdrsy12roowvn" path="res://puzzle_grid.tscn" id="11_kowef"]
 [ext_resource type="Script" uid="uid://cspkxtbgo221r" path="res://scripts/components/cell_selector.gd" id="14_kowef"]
@@ -88,8 +87,8 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
 
 [node name="Title" type="Label" parent="FlexBoxContainer/HBoxContainer2/TitleBox" unique_id=431684347]
 custom_minimum_size = Vector2(250, 20)
@@ -104,8 +103,8 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
 
 [node name="Path hint" type="Label" parent="FlexBoxContainer/HBoxContainer2/Hint Box" unique_id=471536776]
 custom_minimum_size = Vector2(250, 20)
@@ -187,7 +186,6 @@ offset_right = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
-color_selection = ExtResource("4_7wnau")
 
 [node name="GridCell5" parent="FlexBoxContainer/VBoxContainer/GridWithPanels/NinePatchRect/PuzzleGrid" unique_id=490602059 instance=ExtResource("3_44yly")]
 layout_mode = 2
@@ -254,10 +252,10 @@ z_index = 20
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("14_kowef")
-puzzle_grid = NodePath("../FlexBoxContainer/VBoxContainer/GridWithPanels/NinePatchRect/PuzzleGrid")
-level_space = NodePath("..")
 controls_state = ExtResource("3_rri4r")
 color_selection = ExtResource("4_7wnau")
+puzzle_grid = NodePath("../FlexBoxContainer/VBoxContainer/GridWithPanels/NinePatchRect/PuzzleGrid")
+level_space = NodePath("..")
 title = NodePath("../FlexBoxContainer/HBoxContainer2/TitleBox/Title")
 
 [connection signal="constraints_updated" from="FlexBoxContainer/VBoxContainer/GridWithPanels/NinePatchRect/PuzzleGrid" to="FlexBoxContainer/VBoxContainer/GridWithPanels/PanelColumns" method="_on_constraints_updated"]

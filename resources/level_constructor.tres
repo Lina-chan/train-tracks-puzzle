@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelConstructor" format=3 uid="uid://yshuyt30dh3o"]
+
+[ext_resource type="Script" uid="uid://b3t1jpwuhur1u" path="res://scripts/resources/level_constructor.gd" id="1_ulhpn"]
+
+[resource]
+script = ExtResource("1_ulhpn")
+_level_name = "level 15"
+_level_id = 15
+_columns = 6
+_rows = 6
+_point_a = 3
+_point_b = 4
+_fixed_cells_length = 3
+name_from = "tutorial_03"
+folder_from = "resources/levels/tutorial/"
+name_to = "tutorial_03"
+filename_to = "tutorial_03"
+metadata/_custom_type_script = "uid://b3t1jpwuhur1u"

@@ -1,0 +1,151 @@
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://dwf810cvrl8mv"]
+
+[ext_resource type="Script" uid="uid://cs6k8qf27lecc" path="res://scripts/resources/cell_data.gd" id="1_1bve2"]
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_8l1i1"]
+
+[sub_resource type="Resource" id="Resource_5iqog"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(13, 0)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_tnax8"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(8, 1)
+current_track_type = 5
+
+[sub_resource type="Resource" id="Resource_ekt1m"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(6, 2)
+current_track_type = 3
+
+[sub_resource type="Resource" id="Resource_oev4e"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(8, 2)
+
+[sub_resource type="Resource" id="Resource_6p15b"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(10, 2)
+current_track_type = 3
+
+[sub_resource type="Resource" id="Resource_kd5en"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(13, 2)
+current_track_type = 1
+
+[sub_resource type="Resource" id="Resource_6altn"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(4, 3)
+current_track_type = 1
+
+[sub_resource type="Resource" id="Resource_jk5op"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(8, 3)
+current_track_type = 1
+
+[sub_resource type="Resource" id="Resource_wqrig"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(10, 3)
+current_track_type = 5
+
+[sub_resource type="Resource" id="Resource_6yo2s"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(11, 3)
+
+[sub_resource type="Resource" id="Resource_et74v"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(3, 5)
+current_track_type = 3
+
+[sub_resource type="Resource" id="Resource_ar4tp"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(6, 5)
+current_track_type = 3
+
+[sub_resource type="Resource" id="Resource_gi1eu"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(8, 5)
+current_track_type = 4
+
+[sub_resource type="Resource" id="Resource_vdu0h"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(4, 6)
+current_track_type = 5
+
+[sub_resource type="Resource" id="Resource_n3spi"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(11, 6)
+current_track_type = 4
+
+[sub_resource type="Resource" id="Resource_w07cl"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(13, 7)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_pmbka"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(9, 8)
+current_track_type = 5
+
+[sub_resource type="Resource" id="Resource_phrv7"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(2, 9)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_y2rri"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(13, 9)
+current_track_type = 3
+
+[sub_resource type="Resource" id="Resource_g2c6p"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(2, 10)
+current_track_type = 4
+
+[sub_resource type="Resource" id="Resource_ie0nj"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(3, 10)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_2wrr8"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(7, 11)
+
+[sub_resource type="Resource" id="Resource_xeh2k"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(0, 12)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_bbw6m"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(1, 12)
+
+[sub_resource type="Resource" id="Resource_7chok"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(4, 12)
+current_track_type = 3
+
+[sub_resource type="Resource" id="Resource_acvrq"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(13, 12)
+current_track_type = 5
+
+[sub_resource type="Resource" id="Resource_kvyqo"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(14, 12)
+
+[sub_resource type="Resource" id="Resource_w7nnt"]
+script = ExtResource("1_1bve2")
+grid_pos = Vector2i(4, 14)
+
+[resource]
+script = ExtResource("2_8l1i1")
+name = "level 24"
+columns = 15
+rows = 15
+point_a = 12
+point_b = 4
+col_clues = Array[int]([9, 9, 7, 10, 10, 7, 8, 6, 9, 9, 6, 7, 10, 12, 10])
+row_clues = Array[int]([7, 7, 8, 10, 10, 8, 12, 7, 7, 6, 7, 9, 15, 11, 5])
+start = Vector2i(0, 12)
+goal = Vector2i(4, 14)
+fixed_cells = Array[ExtResource("1_1bve2")]([SubResource("Resource_5iqog"), SubResource("Resource_tnax8"), SubResource("Resource_ekt1m"), SubResource("Resource_oev4e"), SubResource("Resource_6p15b"), SubResource("Resource_kd5en"), SubResource("Resource_6altn"), SubResource("Resource_jk5op"), SubResource("Resource_wqrig"), SubResource("Resource_6yo2s"), SubResource("Resource_et74v"), SubResource("Resource_ar4tp"), SubResource("Resource_gi1eu"), SubResource("Resource_vdu0h"), SubResource("Resource_n3spi"), SubResource("Resource_w07cl"), SubResource("Resource_pmbka"), SubResource("Resource_phrv7"), SubResource("Resource_y2rri"), SubResource("Resource_g2c6p"), SubResource("Resource_ie0nj"), SubResource("Resource_2wrr8"), SubResource("Resource_xeh2k"), SubResource("Resource_bbw6m"), SubResource("Resource_7chok"), SubResource("Resource_acvrq"), SubResource("Resource_kvyqo"), SubResource("Resource_w7nnt")])

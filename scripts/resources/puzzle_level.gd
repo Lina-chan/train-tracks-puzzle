@@ -3,17 +3,14 @@ extends Resource
 
 const TrackType = TileTypes.TrackType
 
-@export var columns: 	int = len(col_clues)
-@export var rows: 		int = len(row_clues)
+@export var name		: 	String = "level 01"
+@export var columns		: 	int = 4
+@export var rows		: 	int = 4
+@export var point_a		: 	int = 1 #vertical position
+@export var point_b		: 	int = 3 #horisontal position
 
-@export var col_clues: 	Array[int] = []
-@export var row_clues: 	Array[int] = []
-
-@export var point_a: 	int = randi_range(0, rows) #vertical position
-@export var point_b: 	int = randi_range(0, columns) #horisontal position
-
-@export var start: 	Vector2i = Vector2i(0, point_a) 
-@export var goal: 	Vector2i = Vector2i(point_b, rows-1) 
-
-@export var fixed_cells_pos: 	Array[Vector2i] = []
-@export var fixed_tracks: 		Array[TrackType] = []
+@export var col_clues: Array[int] = []
+@export var row_clues: Array[int] = []
+@export var start: Vector2i
+@export var goal:  Vector2i
+@export var fixed_cells: Array[CellData]

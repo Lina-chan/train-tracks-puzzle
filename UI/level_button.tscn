@@ -4,12 +4,11 @@
 [ext_resource type="Script" uid="uid://bwb38gskvrd1b" path="res://scripts/level_button.gd" id="2_rdmfi"]
 
 [node name="LevelButton" type="Button" unique_id=1783671801]
-custom_minimum_size = Vector2(250, 6)
+custom_minimum_size = Vector2(350, 20)
 anchors_preset = -1
-anchor_right = 0.347
-anchor_bottom = 0.068
-offset_right = -33.83998
-offset_bottom = -0.22399902
+anchor_right = 0.275
+anchor_bottom = 0.067
+offset_bottom = 0.4960022
 size_flags_horizontal = 4
 theme = ExtResource("1_l40sk")
 text = "Level"

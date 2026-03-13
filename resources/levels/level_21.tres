@@ -1,17 +1,32 @@
-[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://byxhh2esdbddp"]
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://dxtj3q7kmqkbm"]
 
-[ext_resource type="Script" uid="uid://bj2vdu2v6220f" path="res://scripts/resources/puzzle_level.gd" id="1_1swga"]
+[ext_resource type="Script" uid="uid://cs6k8qf27lecc" path="res://scripts/resources/cell_data.gd" id="1_xjmqr"]
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_hr71v"]
+
+[sub_resource type="Resource" id="Resource_x1sob"]
+script = ExtResource("1_xjmqr")
+
+[sub_resource type="Resource" id="Resource_5xdxy"]
+script = ExtResource("1_xjmqr")
+grid_pos = Vector2i(4, 5)
+current_track_type = 4
+
+[sub_resource type="Resource" id="Resource_0ni8v"]
+script = ExtResource("1_xjmqr")
+grid_pos = Vector2i(5, 5)
+
+[sub_resource type="Resource" id="Resource_vs0u6"]
+script = ExtResource("1_xjmqr")
+grid_pos = Vector2i(1, 7)
 
 [resource]
-script = ExtResource("1_1swga")
+script = ExtResource("2_hr71v")
+name = "level 21"
 columns = 8
 rows = 8
+point_a = 0
+point_b = 1
 col_clues = Array[int]([5, 7, 3, 3, 3, 4, 5, 3])
 row_clues = Array[int]([1, 2, 1, 3, 7, 6, 7, 6])
-point_a = null
-point_b = 1
-start = null
 goal = Vector2i(1, 7)
-fixed_cells_pos = Array[Vector2i]([Vector2i(0, 0), Vector2i(4, 5), Vector2i(5, 5), Vector2i(1, 7)])
-fixed_tracks = Array[int]([0, 4, 0, 0])
-metadata/_custom_type_script = "uid://bj2vdu2v6220f"
+fixed_cells = Array[ExtResource("1_xjmqr")]([SubResource("Resource_x1sob"), SubResource("Resource_5xdxy"), SubResource("Resource_0ni8v"), SubResource("Resource_vs0u6")])

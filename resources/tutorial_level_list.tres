@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("1_utd0m")
 folder = "res://resources/levels/tutorial"
+for_tutorial = true

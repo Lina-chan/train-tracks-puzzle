@@ -87,6 +87,21 @@ shadow_offset = Vector2(1, 1)
 anti_aliasing = false
 anti_aliasing_size = 2.062
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugxw7"]
+bg_color = Color(1, 0.5137255, 0.03529412, 1)
+corner_detail = 1
+anti_aliasing = false
+anti_aliasing_size = 0.01
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_76sb2"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.84705883, 0, 1)
+corner_detail = 1
+anti_aliasing = false
+
 [resource]
 default_base_scale = 1.5
 default_font = ExtResource("3_u2udw")
@@ -163,6 +178,8 @@ PanelContainerGameControls/base_type = &"PanelSubContainerGameControls"
 PanelContainerGameControls/styles/panel = SubResource("StyleBoxEmpty_76sb2")
 PanelSubContainerGameControls/base_type = &"PanelContainer"
 PanelSubContainerGameControls/styles/panel = SubResource("StyleBoxFlat_u2udw")
+ScrollContainer/constants/scrollbar_h_separation = 0
+ScrollContainer/constants/scrollbar_v_separation = 4
 SideTile/base_type = &"Label"
 SideTile/colors/font_color = Color(1, 1, 1, 1)
 SideTile/font_sizes/font_size = 24
@@ -170,3 +187,7 @@ TutorialText/base_type = &"Label"
 TutorialText/colors/font_color = Color(1, 1, 1, 1)
 TutorialText/constants/paragraph_spacing = 15
 TutorialText/font_sizes/font_size = 34
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_ugxw7")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_ugxw7")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_ugxw7")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_76sb2")

@@ -3,6 +3,7 @@ extends Resource
 
 @export var folder : String = "res://resources/levels"
 @export var levels : Dictionary = {}
+@export var for_tutorial : bool = false
 
 func load() -> Dictionary:
 	levels.clear()
@@ -10,10 +11,16 @@ func load() -> Dictionary:
 	if dir == null:
 		printerr("Could not open folder") 
 		return({})
-	for file: String in dir.get_files():
-		var level_name = file.trim_suffix(".remap").trim_suffix(".tres")
-		var path = dir.get_current_dir() + "/" + file
-		levels.get_or_add(level_name, _remap(path))
+	var files : Array = dir.get_files()
+	for file: String in files:
+		var path: String = dir.get_current_dir() + "/" + file
+		var level: PuzzleLevel = ResourceLoader.load(_remap(path))
+		var level_display_name: String
+		if for_tutorial:
+			level_display_name = level.name
+		else:
+			level_display_name = level.name +" "+ str(level.rows) +"x" + str(level.columns)
+		levels.get_or_add(level_display_name, level)
 	return(levels)
 
 func _remap(path) -> String:

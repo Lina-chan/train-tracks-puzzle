@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://cf1ql5ggipbji"]
+
+[ext_resource type="Script" uid="uid://cs6k8qf27lecc" path="res://scripts/resources/cell_data.gd" id="1_wkmn7"]
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_opa0d"]
+
+[sub_resource type="Resource" id="Resource_2cc3d"]
+script = ExtResource("1_wkmn7")
+grid_pos = Vector2i(0, 3)
+current_track_type = 1
+
+[sub_resource type="Resource" id="Resource_vre3p"]
+script = ExtResource("1_wkmn7")
+grid_pos = Vector2i(3, 3)
+current_track_type = 3
+
+[resource]
+script = ExtResource("2_opa0d")
+name = "level 02"
+point_a = 3
+col_clues = Array[int]([3, 2, 3, 4])
+row_clues = Array[int]([2, 4, 4, 2])
+start = Vector2i(0, 3)
+goal = Vector2i(3, 3)
+fixed_cells = Array[ExtResource("1_wkmn7")]([SubResource("Resource_2cc3d"), SubResource("Resource_vre3p")])

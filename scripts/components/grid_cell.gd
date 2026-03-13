@@ -55,19 +55,16 @@ func _ready() -> void:
 	if is_locked:
 		locked_cell_filter.show()
 
-func setup(pos: Vector2i, locked: bool, track: TrackType) -> void:
-	grid_pos  = pos
-	is_locked = locked
-	if is_locked:
-		is_track			= locked
-		current_tile_type	= TileType.TRACK
-		@warning_ignore("int_as_enum_without_cast")
-		current_track_type	= track
-	else:
-		current_tile_type	= TileType.EMPTY
-		current_track_type	= TrackType.NULL
-	refresh_visual()
+func setup(new_data = CellData) -> void:
+	load_new_data(new_data)
 
+func load_new_data(cell_data = CellData) -> void:
+	grid_pos = cell_data.grid_pos
+	is_locked = cell_data.is_locked
+	is_track = cell_data.is_track
+	current_tile_type = cell_data.current_tile_type
+	current_track_type = cell_data.current_track_type
+	refresh_visual()
 
 func refresh_visual() -> void:
 	match current_tile_type:

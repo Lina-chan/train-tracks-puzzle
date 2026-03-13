@@ -1,17 +1,26 @@
-[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://weisj6v1m0vv"]
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://0bddun8bxa1p"]
 
-[ext_resource type="Script" uid="uid://bj2vdu2v6220f" path="res://scripts/resources/puzzle_level.gd" id="1_0mkpn"]
+[ext_resource type="Script" uid="uid://cs6k8qf27lecc" path="res://scripts/resources/cell_data.gd" id="1_pbmwq"]
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_ea5ii"]
+
+[sub_resource type="Resource" id="Resource_qb8tr"]
+script = ExtResource("1_pbmwq")
+grid_pos = Vector2i(0, 3)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_ecb5k"]
+script = ExtResource("1_pbmwq")
+grid_pos = Vector2i(2, 3)
+current_track_type = 3
 
 [resource]
-script = ExtResource("1_0mkpn")
+script = ExtResource("2_ea5ii")
+name = "tutorial_03"
 columns = 3
-rows = 4
-col_clues = Array[int]([3, 4, 4])
-row_clues = Array[int]([3, 3, 2, 3])
 point_a = 3
 point_b = 2
+col_clues = Array[int]([3, 4, 4])
+row_clues = Array[int]([3, 3, 2, 3])
 start = Vector2i(0, 3)
 goal = Vector2i(2, 3)
-fixed_cells_pos = Array[Vector2i]([Vector2i(0, 3), Vector2i(2, 3)])
-fixed_tracks = Array[int]([2, 3])
-metadata/_custom_type_script = "uid://bj2vdu2v6220f"
+fixed_cells = Array[ExtResource("1_pbmwq")]([SubResource("Resource_qb8tr"), SubResource("Resource_ecb5k")])

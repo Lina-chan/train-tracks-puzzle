@@ -68,13 +68,22 @@ func _ready() -> void:
 
 func load_level(level_name) -> void:
 	set_path_hint_text(PathHint.START)
-	var path = levels_dict[level_name]
-	level = load(path)
+	level = levels_dict[level_name]
+	var max_dim : int = max(level.columns, level.rows)
 	if _tile_size == 0:
-		if max(level.columns, level.rows) <= 10:
-			tile_size = 40
-		else:
-			tile_size = 20
+		match max_dim:
+			4:
+				tile_size = 85
+			5:
+				tile_size = 70
+			6:
+				tile_size = 60
+			8:
+				tile_size = 50
+			10:
+				tile_size = 40
+			15:
+				tile_size = 18
 	else:
 		tile_size = _tile_size
 	
