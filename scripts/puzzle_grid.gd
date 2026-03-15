@@ -64,6 +64,7 @@ func build_grid() -> void:
 			else:
 				var new_data = CellData.new(true)
 				cell.setup(new_data)
+			cell.grid_pos = pos
 			self.add_child(cell)
 			cells[col][row] = cell
 	

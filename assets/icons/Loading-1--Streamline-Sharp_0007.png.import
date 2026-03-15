@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://q67lcmina36b"
-path="res://.godot/imported/draw_free.svg-e6ed9d6437695455c3d2f0d3e37e2056.ctex"
+uid="uid://htkhmyejg3r6"
+path="res://.godot/imported/Loading-1--Streamline-Sharp_0007.png-d50276de0568aa324a605f6e17e93366.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/draw_free.svg"
-dest_files=["res://.godot/imported/draw_free.svg-e6ed9d6437695455c3d2f0d3e37e2056.ctex"]
+source_file="res://assets/icons/Loading-1--Streamline-Sharp_0007.png"
+dest_files=["res://.godot/imported/Loading-1--Streamline-Sharp_0007.png-d50276de0568aa324a605f6e17e93366.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

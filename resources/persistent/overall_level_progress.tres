@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="LevelProgress" format=3 uid="uid://cpyk43f23nbvo"]
+
+[ext_resource type="Script" uid="uid://rhbny5p8e45t" path="res://scripts/resources/level_progress.gd" id="1_2mfkp"]
+
+[resource]
+script = ExtResource("1_2mfkp")
+metadata/_custom_type_script = "uid://rhbny5p8e45t"

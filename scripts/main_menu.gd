@@ -4,6 +4,8 @@ signal play()
 signal tutorial()
 signal select_level()
 signal settings()
+signal save_game()
+signal load_game()
 
 @export var color_selection : ColorSelection 
 @export var background: ColorRect
@@ -32,3 +34,11 @@ func _on_settings_pressed() -> void:
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_save_game_pressed() -> void:
+	save_game.emit()
+
+
+func _on_load_game_pressed() -> void:
+	load_game.emit()

@@ -1,7 +1,9 @@
 extends Node
 
+signal next_level_pressed()
 
 @export var color_selection : ColorSelection
+@export var level_progress : LevelProgress
  
 @export_subgroup("Nodes")
 @export var main_menu		: Control 
@@ -14,31 +16,39 @@ extends Node
 @export var ui_background	: ColorRect 
 @export var background		: ColorRect 
 @export var game_title_bg	: ColorRect 
-
+@export var next_level		: Button 
+@onready var save_game: SaveGame = %SaveGame
 
 func _ready() -> void:
+	_show_main_menu()
+	ui_background.color = color_selection.gameplay_ui_background_color
+	background.color = color_selection.gameplay_background_color
+	game_title_bg.color = color_selection.game_title_bg_color
+	level_progress.changed.connect(_on_level_progress_changed)
+	save_game.load_game()
+	level_menu.on_level_progress_changed()
+	
+func _show_main_menu() -> void:
 	main_menu.show()
 	gameplay.hide()
 	level_menu.hide()
 	win_screen.hide()
 	tutorial.hide()
 	settings.hide()
-	ui_background.color = color_selection.gameplay_ui_background_color
-	background.color = color_selection.gameplay_background_color
-	game_title_bg.color = color_selection.game_title_bg_color
-	#$SaveGame.copy_to_save_location("res://resources/colors.tres")
 
 func _on_win() -> void:
+	next_level.show()
 	win_screen.show()
 
 func _on_puzzle_solved() -> void:
+	next_level.show()
 	win_screen.show()
 
 func _on_win_screen_restart() -> void:
 	level_space._on_reset_pressed()
 
 func _on_play() -> void:
-	level_space.load_level("level_01")
+	level_space.play_button_pressed()
 	gameplay.show()
 	main_menu.hide()
 
@@ -54,15 +64,30 @@ func _on_tutorial() -> void:
 	tutorial.show()
 	main_menu.hide()
 
-func _on_level_selected(level_name: Variant) -> void:
-	level_space.load_level(level_name)
+func _on_level_selected(level_UID: String) -> void:
+	level_space.load_level(level_UID)
 	main_menu.hide()
 	level_menu.hide()
 	gameplay.show()
 
 func _on_back() -> void:
-	_ready()
-
+	_show_main_menu()
 
 func _on_next_level_pressed() -> void:
-	pass # Replace with function body.
+	next_level_pressed.emit()
+
+func _on_level_started() -> void:
+	next_level.hide()
+	win_screen.hide()
+
+func _on_level_progress_changed() -> void:
+	save_game.save_game()
+
+
+func _on_save_game() -> void:
+	save_game.save_game()
+
+
+func _on_load_game() -> void:
+	save_game.load_game()
+	level_menu.on_level_progress_changed()

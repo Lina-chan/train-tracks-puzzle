@@ -1,8 +1,11 @@
-[gd_resource type="Resource" script_class="LevelList" format=3 uid="uid://18a405w3aayr"]
+[gd_resource type="Resource" script_class="LevelList" format=3 uid="uid://ogp0mfysyjwh"]
 
+[ext_resource type="Resource" uid="uid://cpyk43f23nbvo" path="res://resources/persistent/overall_level_progress.tres" id="1_me1xp"]
 [ext_resource type="Script" uid="uid://yf08l7nfjjyv" path="res://scripts/resources/level_list.gd" id="1_utd0m"]
 
 [resource]
 script = ExtResource("1_utd0m")
 folder = "res://resources/levels/tutorial"
 for_tutorial = true
+_test = "After4"
+level_progress = ExtResource("1_me1xp")

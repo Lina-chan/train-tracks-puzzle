@@ -9,7 +9,7 @@ script = ExtResource("1_ytyjm")
 [sub_resource type="Resource" id="Resource_jtxi2"]
 script = ExtResource("1_ytyjm")
 grid_pos = Vector2i(0, 3)
-current_track_type = 5
+current_track_type = 4
 
 [resource]
 script = ExtResource("2_4ycl1")

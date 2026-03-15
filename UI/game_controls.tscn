@@ -6,10 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://q858bj52lfk2" path="res://assets/icons/restart.svg" id="2_tx12b"]
 [ext_resource type="Texture2D" uid="uid://d3tgwy0bdajt0" path="res://assets/icons/draw_measure.svg" id="3_klhro"]
 [ext_resource type="ButtonGroup" uid="uid://brc1a43gyapxv" path="res://resources/mouse_drag_mode_button_group.tres" id="5_d7cde"]
-[ext_resource type="Texture2D" uid="uid://q67lcmina36b" path="res://assets/icons/draw_free.svg" id="5_e823y"]
-[ext_resource type="Texture2D" uid="uid://c6nuowhtrcyky" path="res://assets/icons/draw_box.svg" id="6_xr2id"]
-[ext_resource type="Texture2D" uid="uid://coheaw6sfngse" path="res://assets/icons/draw_line.svg" id="8_d7cde"]
+[ext_resource type="Texture2D" uid="uid://gh1yisc75wv4" path="res://assets/icons/draw_line.png" id="8_e823y"]
 [ext_resource type="Texture2D" uid="uid://cx2syjh7ckeng" path="res://assets/icons/arrow_right.png" id="8_mnci7"]
+[ext_resource type="Texture2D" uid="uid://24mv7nfoi6i" path="res://assets/icons/draw_free.png" id="9_xr2id"]
+[ext_resource type="Texture2D" uid="uid://b4ogn50qg6qyf" path="res://assets/icons/draw_box.png" id="10_d7cde"]
 [ext_resource type="Texture2D" uid="uid://dlswn3rdvx47" path="res://assets/tiles/empty.png" id="10_nifil"]
 [ext_resource type="Texture2D" uid="uid://b0rv0xma0d0fy" path="res://assets/tiles without lines/empty.png" id="11_tx12b"]
 [ext_resource type="Texture2D" uid="uid://bgvbklte4jqd" path="res://assets/tiles without lines/invalid.png" id="12_klhro"]
@@ -193,9 +193,10 @@ events = [SubResource("InputEventKey_edq52"), SubResource("InputEventKey_cpkj0")
 [node name="GameControls" type="PanelContainer" unique_id=693870577 node_paths=PackedStringArray("measure_button", "draw_line_button", "draw_free_button", "draw_box_button", "empty_button", "invalid_button", "not_empty_button", "middle_v_button", "right_down_button", "left_down_button", "middle_h_button", "right_up_button", "left_up_button")]
 anchors_preset = -1
 anchor_right = 0.22200002
-anchor_bottom = 0.629
+anchor_bottom = 0.67700005
+offset_top = 1.0
 offset_right = -0.16003418
-offset_bottom = 0.11999512
+offset_bottom = -0.16003418
 grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"PanelContainerGameControls"
@@ -255,20 +256,25 @@ theme_type_variation = &"HBoxContainerGameControls"
 alignment = 1
 
 [node name="Undo" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox" unique_id=2675570]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 action_mode = 0
 shortcut = SubResource("Shortcut_hjbja")
 icon = ExtResource("1_jk2tn")
+expand_icon = true
 
 [node name="Reset" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox" unique_id=449203388]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 action_mode = 0
 shortcut = SubResource("Shortcut_okxhw")
 icon = ExtResource("2_tx12b")
+expand_icon = true
 
 [node name="Measure" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox" unique_id=1385116491]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -276,6 +282,7 @@ action_mode = 0
 button_group = ExtResource("5_d7cde")
 shortcut = SubResource("Shortcut_dkwky")
 icon = ExtResource("3_klhro")
+expand_icon = true
 metadata/MouseDragMode = 3
 
 [node name="MiddleContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/LeftSide" unique_id=960484177]
@@ -296,6 +303,7 @@ theme_type_variation = &"HBoxContainerGameControls"
 alignment = 1
 
 [node name="DrawLine" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox" unique_id=718794640]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -303,27 +311,32 @@ button_pressed = true
 action_mode = 0
 button_group = ExtResource("5_d7cde")
 shortcut = SubResource("Shortcut_ii1cc")
-icon = ExtResource("8_d7cde")
+icon = ExtResource("8_e823y")
+expand_icon = true
 metadata/MouseDragMode = 1
 
 [node name="DrawFree" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox" unique_id=1477448926]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("5_d7cde")
 shortcut = SubResource("Shortcut_16qad")
-icon = ExtResource("5_e823y")
+icon = ExtResource("9_xr2id")
+expand_icon = true
 metadata/MouseDragMode = 0
 
 [node name="DrawBox" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/MiddleContainer/Margin/HBox" unique_id=967780488]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
 action_mode = 0
 button_group = ExtResource("5_d7cde")
 shortcut = SubResource("Shortcut_cpkj0")
-icon = ExtResource("6_xr2id")
+icon = ExtResource("10_d7cde")
+expand_icon = true
 metadata/MouseDragMode = 2
 
 [node name="BottomContainer" type="PanelContainer" parent="MarginContainer/HBoxContainer/LeftSide" unique_id=780349534]
@@ -339,9 +352,8 @@ theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 5
 
 [node name="NotEmptyToTrack" type="Button" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin" unique_id=895138973]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-size_flags_vertical = 3
 theme_type_variation = &"HBoxContainerGameControls"
 action_mode = 0
 
@@ -357,27 +369,30 @@ theme_override_constants/separation = 27
 alignment = 1
 
 [node name="Hammer" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=265129394]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"ButtonControls"
 disabled = true
 texture_normal = ExtResource("17_d7cde")
+stretch_mode = 5
 
 [node name="To" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1284163265]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 mouse_filter = 2
 disabled = true
 texture_normal = ExtResource("8_mnci7")
-stretch_mode = 3
+stretch_mode = 5
 
 [node name="Track" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1032566247]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"ButtonControls"
 disabled = true
 texture_normal = ExtResource("13_xr2id")
+stretch_mode = 5
 
 [node name="RightSide" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=678534504]
 layout_mode = 2
@@ -407,6 +422,7 @@ theme_type_variation = &"HBoxContainerGameControls"
 alignment = 1
 
 [node name="Empty" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=34288263]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 theme_override_icons/icon = ExtResource("10_nifil")
@@ -415,9 +431,11 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_nifil")
 icon = ExtResource("11_tx12b")
+expand_icon = true
 metadata/TrackType = -10
 
 [node name="Invalid" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=1124949273]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -425,9 +443,11 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_ui6iu")
 icon = ExtResource("12_klhro")
+expand_icon = true
 metadata/TrackType = -20
 
 [node name="NotEmpty" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/TopContainer/HBox" unique_id=2059096230]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -435,6 +455,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_37em8")
 icon = ExtResource("17_d7cde")
+expand_icon = true
 metadata/TrackType = -30
 
 [node name="MiddleContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=990164574]
@@ -453,6 +474,7 @@ theme_type_variation = &"HBoxContainerGameControls"
 alignment = 1
 
 [node name="MiddleV" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=2056765076]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -460,9 +482,11 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_gug16")
 icon = ExtResource("14_e823y")
+expand_icon = true
 metadata/TrackType = 3
 
 [node name="RightDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=1302877001]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -470,9 +494,11 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_jdotg")
 icon = ExtResource("15_xr2id")
+expand_icon = true
 metadata/TrackType = 4
 
 [node name="LeftDown" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/MiddleContainer/HBox" unique_id=881077771]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -481,6 +507,7 @@ button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_hr5ye")
 icon = ExtResource("16_d7cde")
 icon_alignment = 1
+expand_icon = true
 metadata/TrackType = 0
 
 [node name="BottomContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/RightSide/VBox" unique_id=1832810234]
@@ -498,6 +525,7 @@ theme_type_variation = &"HBoxContainerGameControls"
 alignment = 1
 
 [node name="MiddleH" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=1553138561]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -505,9 +533,11 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_cunjx")
 icon = ExtResource("17_mnci7")
+expand_icon = true
 metadata/TrackType = 2
 
 [node name="RightUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=554782918]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -515,9 +545,11 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_431bp")
 icon = ExtResource("18_f105m")
+expand_icon = true
 metadata/TrackType = 5
 
 [node name="LeftUp" type="Button" parent="MarginContainer/HBoxContainer/RightSide/VBox/BottomContainer/HBox" unique_id=933395323]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 theme_type_variation = &"ButtonControls"
 toggle_mode = true
@@ -525,6 +557,7 @@ action_mode = 0
 button_group = ExtResource("14_mnci7")
 shortcut = SubResource("Shortcut_t3iq5")
 icon = ExtResource("19_nifil")
+expand_icon = true
 metadata/TrackType = 1
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/LeftSide/TopContainer/Margin/HBox/Undo" to="." method="_on_undo_pressed"]

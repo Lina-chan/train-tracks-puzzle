@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://be6s1sesdvnim"]
+
+[ext_resource type="Script" uid="uid://b0gpwsq3742l6" path="res://scripts/load_pop_up.gd" id="1_qvm7o"]
+[ext_resource type="Texture2D" uid="uid://ciiqsiqadgyg" path="res://assets/icons/Check_black.png" id="2_orbsy"]
+[ext_resource type="Texture2D" uid="uid://bngxm604533lw" path="res://resources/loading.tres" id="3_tjgt0"]
+
+[node name="LoadPopUp" type="Control" unique_id=1001399808]
+layout_mode = 3
+anchor_right = 0.23300001
+anchor_bottom = 0.11100001
+offset_right = -0.36001587
+offset_bottom = 0.11998749
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qvm7o")
+metadata/_edit_group_ = true
+
+[node name="Panel" type="Panel" parent="." unique_id=624207039]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"SaveStatusPanel"
+
+[node name="Label" type="Label" parent="." unique_id=739572378]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 55
+text = "Save loaded!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadIndicatorButton" type="TextureButton" parent="." unique_id=2081350608]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.85700005
+anchor_right = 1.0
+anchor_bottom = 0.53300005
+offset_left = -0.07901001
+offset_bottom = 0.039993286
+tooltip_text = "Close Notification"
+texture_normal = ExtResource("2_orbsy")
+texture_disabled = ExtResource("3_tjgt0")
+stretch_mode = 5
+
+[node name="Timer" type="Timer" parent="." unique_id=650006160]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
+[connection signal="pressed" from="LoadIndicatorButton" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

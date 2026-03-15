@@ -87,6 +87,14 @@ shadow_offset = Vector2(1, 1)
 anti_aliasing = false
 anti_aliasing_size = 2.062
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2sxl8"]
+texture = ExtResource("2_u2udw")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(192, 18, 48, 14)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ugxw7"]
 bg_color = Color(1, 0.5137255, 0.03529412, 1)
 corner_detail = 1
@@ -149,11 +157,11 @@ GameTitle/colors/font_shadow_color = Color(1, 1, 1, 1)
 GameTitle/constants/shadow_offset_x = 4
 GameTitle/constants/shadow_offset_y = 3
 GameTitle/constants/shadow_outline_size = 4
-GameTitle/font_sizes/font_size = 180
+GameTitle/font_sizes/font_size = 250
 GameTitle/fonts/font = ExtResource("2_ugxw7")
 GameplayGameTitle/base_type = &"Label"
 GameplayGameTitle/colors/font_color = Color(1, 1, 1, 1)
-GameplayGameTitle/font_sizes/font_size = 110
+GameplayGameTitle/font_sizes/font_size = 160
 GameplayGameTitle/fonts/font = SubResource("FontVariation_ugxw7")
 GameplayGameTitle/styles/focus = SubResource("StyleBoxEmpty_ugxw7")
 GameplayGameTitle/styles/normal = SubResource("StyleBoxEmpty_u2udw")
@@ -178,11 +186,13 @@ PanelContainerGameControls/base_type = &"PanelSubContainerGameControls"
 PanelContainerGameControls/styles/panel = SubResource("StyleBoxEmpty_76sb2")
 PanelSubContainerGameControls/base_type = &"PanelContainer"
 PanelSubContainerGameControls/styles/panel = SubResource("StyleBoxFlat_u2udw")
+SaveStatusPanel/base_type = &"Panel"
+SaveStatusPanel/styles/panel = SubResource("StyleBoxTexture_2sxl8")
 ScrollContainer/constants/scrollbar_h_separation = 0
 ScrollContainer/constants/scrollbar_v_separation = 4
 SideTile/base_type = &"Label"
 SideTile/colors/font_color = Color(1, 1, 1, 1)
-SideTile/font_sizes/font_size = 24
+SideTile/font_sizes/font_size = 32
 TutorialText/base_type = &"Label"
 TutorialText/colors/font_color = Color(1, 1, 1, 1)
 TutorialText/constants/paragraph_spacing = 15

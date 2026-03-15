@@ -10,4 +10,5 @@ func _ready() -> void:
 	self.set_text(level_name.to_upper())
 
 func _on_pressed() -> void:
-	level_selected.emit(level_name)
+	var level_UID : String =get_meta("level_UID")
+	level_selected.emit(level_UID)

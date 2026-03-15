@@ -8,7 +8,6 @@ extends Resource
 @export var gameplay_background_color : Color
 @export var game_title_bg_color : Color
 @export var win_screen_color : Color
-@export var win_screen_bg_color : Color
 @export var side_tile_color : Color
 @export var side_tile_color_bad : Color
 @export var side_tile_color_good : Color

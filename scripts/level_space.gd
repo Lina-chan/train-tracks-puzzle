@@ -1,36 +1,40 @@
 extends Control
 
 signal puzzle_solved()
+signal level_started()
 
 @export var _level_name : String
 @export var _tile_size 	: int
 
 @export var controls_state 		: ControlsState
 @export var level_list 			: LevelList
+@export var level_progress 		: LevelProgress
 @export var controls_visible 	: bool = true
 @export var title_visible 		: bool = true
 @export var tutorial_text 		: String
 
-@export_subgroup("Nodes")
-@export var puzzle_grid			: PuzzleGrid
-@export var nine_patch_rect		: Control
-@export var panel_path_start 	: Control
-@export var panel_path_end 		: Control
-@export var panel_rows 			: Control
-@export var panel_columns 		: Control
-@export var title_box 			: Control
-@export var title 				: Label
-@export var grid_plus_panels 	: Control
-@export var cell_selector 		: Control
-@export var hint_box 			: Control
-@export var path_hint 			: Label
-@export var game_controls		: Control
-@export var tutorial_text_label	: Label 
-@export var tutorial_box		: MarginContainer
+
+@onready var puzzle_grid		: PuzzleGrid 		= %PuzzleGrid
+@onready var nine_patch_rect	: NinePatchRect 	= %NinePatchRect
+@onready var panel_path_start	: Container 		= %PanelPathStart
+@onready var panel_columns		: Container 		= %PanelColumns
+@onready var panel_rows			: Container 		= %PanelRows
+@onready var panel_path_end		: Container 		= %PanelPathEnd
+@onready var title_box			: Container 		= %TitleBox
+@onready var title				: Label 			= %Title
+@onready var hint_box			: Container 		= %"Hint Box"
+@onready var path_hint			: Label 			= %"Path hint"
+@onready var grid_plus_panels	: Container 		= %GridPlusPanels
+@onready var game_controls		: Container 		= %GameControls
+@onready var cell_selector		: Control 			= %CellSelector
+@onready var tutorial_box		: Container 		= %TutorialBox
+@onready var tutorial_text_label: Label 			= %TutorialTextLabel
+
 
 @onready var tile_size : int
 @onready var level : PuzzleLevel
-@onready var levels_dict : Dictionary = level_list.load()
+@onready var levels_dict : Dictionary = level_list.levels
+var current_level_UID : String 
 
 const PathHint = SolutionChecker.PathHint
 
@@ -63,27 +67,35 @@ func _ready() -> void:
 		title_box.hide()
 		
 	if _level_name != "":
-		load_level(_level_name)
+		var level_dict = level_list.levels
+		if level_dict.is_empty():
+			level_list.load_levels_from_folder()
+			level_dict = level_list.levels
+		var level_UID : String = level_dict.find_key(_level_name)
+		load_level(level_UID)
 	
 
-func load_level(level_name) -> void:
+func load_level(level_UID : String) -> void:
+	current_level_UID = level_UID
 	set_path_hint_text(PathHint.START)
-	level = levels_dict[level_name]
+	var level_path : String = ResourceUID.uid_to_path(level_UID)
+	level = load(level_path)
+	var level_name : String = level_list.levels[level_UID]
 	var max_dim : int = max(level.columns, level.rows)
 	if _tile_size == 0:
 		match max_dim:
 			4:
-				tile_size = 85
+				tile_size = 120
 			5:
-				tile_size = 70
+				tile_size = 110
 			6:
-				tile_size = 60
+				tile_size = 100
 			8:
-				tile_size = 50
+				tile_size = 80
 			10:
-				tile_size = 40
+				tile_size = 60
 			15:
-				tile_size = 18
+				tile_size = 45
 	else:
 		tile_size = _tile_size
 	
@@ -94,6 +106,7 @@ func load_level(level_name) -> void:
 	resize_grid()
 	puzzle_grid.load_level(level)
 	title.set_text(level_name.to_upper())
+	level_started.emit()
 
 func resize_grid() -> void:
 	grid_plus_panels.set_custom_minimum_size(Vector2((level.columns+2)*tile_size, (level.rows+2)*tile_size))
@@ -114,6 +127,7 @@ func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
 func _on_puzzle_solved() -> void:
+	level_progress.add_level(current_level_UID)
 	puzzle_solved.emit()
 
 func _on_not_empty_to_track_pressed() -> void:
@@ -124,4 +138,14 @@ func _on_new_path_hint(hint: PathHint) -> void:
 
 func set_path_hint_text(hint: PathHint) -> void:
 	path_hint.set_text(PathHintText[hint])
-	
+
+func _on_main_next_level_pressed() -> void:
+	var new_level_UID = level_list.get_next_level_UID(current_level_UID)
+	load_level(new_level_UID)
+	pass # Replace with function body.
+
+func play_button_pressed() -> void:
+	if current_level_UID == "":
+		load_level(level_list.get_first_level_UID())
+	else:
+		_on_main_next_level_pressed()

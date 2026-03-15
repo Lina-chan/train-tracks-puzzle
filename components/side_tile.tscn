@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cdyq3mkie6hxq"]
 
 [ext_resource type="Script" uid="uid://c18yugksgk86o" path="res://scripts/components/side_tile.gd" id="1_emsxx"]
-[ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_wlghj"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="3_8yucl"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8yucl"]
@@ -9,9 +8,12 @@
 [node name="SideTile" type="PanelContainer" unique_id=1939816303 node_paths=PackedStringArray("label", "background")]
 custom_minimum_size = Vector2(32, 32)
 anchors_preset = -1
-anchor_right = 0.025
-anchor_bottom = 0.044000003
-offset_bottom = 0.3199978
+anchor_right = 0.026
+anchor_bottom = 0.046000004
+offset_right = 0.07999802
+offset_bottom = 0.31999588
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_8yucl")
@@ -26,12 +28,10 @@ custom_minimum_size = Vector2(8, 8)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme = ExtResource("1_wlghj")
 theme_type_variation = &"SideTile"
-text = "0"
+text = "10"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
 autowrap_trim_flags = 0
 visible_characters_behavior = 1
 
@@ -39,3 +39,5 @@ visible_characters_behavior = 1
 z_index = -1
 layout_mode = 2
 color = Color(0.19008815, 0.020777082, 0.12961978, 1)
+
+[connection signal="item_rect_changed" from="." to="." method="_on_item_rect_changed"]

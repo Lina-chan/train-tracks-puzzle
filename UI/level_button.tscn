@@ -13,6 +13,9 @@ size_flags_horizontal = 4
 theme = ExtResource("1_l40sk")
 text = "Level"
 text_overrun_behavior = 1
+icon_alignment = 2
+expand_icon = true
 script = ExtResource("2_rdmfi")
+metadata/level_UID = ""
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
