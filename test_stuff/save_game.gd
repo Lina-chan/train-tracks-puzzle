@@ -22,7 +22,7 @@ static func get_persistent_resources() -> Array[Resource]:
 		var resource : Resource = ResourceLoader.load(_remap(path))
 		resources.append(resource)
 	return(resources)
-	
+
 func save_game():
 	game_save_started.emit()
 	var save_file = FileAccess.open(save_path, FileAccess.WRITE)
@@ -42,7 +42,7 @@ func save_game():
 		# Store the save dictionary as a new line in the save file.
 		save_file.store_line(json_string)
 	game_save_completed.emit()
-		
+
 static func _remap(path) -> String:
 	if not path.ends_with(".remap"):
 		return path
@@ -52,7 +52,7 @@ static func _remap(path) -> String:
 	var __remapped_file_path = __config_file.get_value("remap", "path")
 	__config_file = null
 	return __remapped_file_path
-	
+
 func load_game():
 	game_load_started.emit()
 	if not FileAccess.file_exists(save_path):
@@ -81,7 +81,7 @@ func load_game():
 			new_res.set(i, res_data[i])
 		#_save_res(new_res, res_data["resource_path"])
 	game_load_completed.emit()
-	
+
 
 static func _load_res(path : String) -> Resource:
 	print("Started loading %s" % path)

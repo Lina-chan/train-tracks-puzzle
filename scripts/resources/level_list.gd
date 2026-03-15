@@ -6,7 +6,6 @@ extends Resource
 @export var for_tutorial : bool = false
 @export var _test : String
 @export var levels_ordered_list : Array
-@export var level_progress : LevelProgress
 var regex = RegEx.new()
 
 func load_levels_from_folder() -> void:
@@ -67,7 +66,7 @@ func _find_numbers(string : String) -> int:
 	return 0
 	
 func get_next_level_UID(_old_level_UID : String) -> String:
-	var completed_levels : Dictionary = level_progress.completed_levels
+	var completed_levels : Dictionary = LevelProgress.load_or_create()
 	var current_level_name  = levels.get(_old_level_UID)
 	var new_level_name : String
 	var found_it :  bool = false
@@ -88,7 +87,7 @@ func get_next_level_UID(_old_level_UID : String) -> String:
 	return "Not Found"
 
 func get_first_level_UID() -> String:
-	var completed_levels : Dictionary = level_progress.completed_levels
+	var completed_levels : Dictionary = LevelProgress.load_or_create()
 	print("Searching for level 0")
 	var new_level_name : String = levels_ordered_list[0]
 	print(new_level_name)

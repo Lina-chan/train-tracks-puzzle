@@ -2,13 +2,13 @@ extends Control
 
 signal puzzle_solved()
 signal level_started()
+signal level_progress_changed()
 
 @export var _level_name : String
 @export var _tile_size 	: int
 
 @export var controls_state 		: ControlsState
 @export var level_list 			: LevelList
-@export var level_progress 		: LevelProgress
 @export var controls_visible 	: bool = true
 @export var title_visible 		: bool = true
 @export var tutorial_text 		: String
@@ -127,7 +127,8 @@ func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
 func _on_puzzle_solved() -> void:
-	level_progress.add_level(current_level_UID)
+	LevelProgress.add_level(current_level_UID)
+	level_progress_changed.emit()
 	puzzle_solved.emit()
 
 func _on_not_empty_to_track_pressed() -> void:

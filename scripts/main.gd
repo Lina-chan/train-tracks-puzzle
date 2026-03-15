@@ -1,9 +1,9 @@
 extends Node
 
 signal next_level_pressed()
+signal level_progress_changed()
 
 @export var color_selection : ColorSelection
-@export var level_progress : LevelProgress
  
 @export_subgroup("Nodes")
 @export var main_menu		: Control 
@@ -24,7 +24,7 @@ func _ready() -> void:
 	ui_background.color = color_selection.gameplay_ui_background_color
 	background.color = color_selection.gameplay_background_color
 	game_title_bg.color = color_selection.game_title_bg_color
-	level_progress.changed.connect(_on_level_progress_changed)
+	level_space.level_progress_changed.connect(_on_level_progress_changed)
 	save_game.load_game()
 	level_menu.on_level_progress_changed()
 	
@@ -81,13 +81,16 @@ func _on_level_started() -> void:
 	win_screen.hide()
 
 func _on_level_progress_changed() -> void:
-	save_game.save_game()
+	level_progress_changed.emit()
+	#save_game.save_game()
 
 
 func _on_save_game() -> void:
-	save_game.save_game()
+	#save_game.save_game()
+	pass
 
 
 func _on_load_game() -> void:
 	save_game.load_game()
 	level_menu.on_level_progress_changed()
+	

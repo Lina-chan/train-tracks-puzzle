@@ -4,10 +4,10 @@ signal back_to_menu()
 signal level_selected(level_UID : String)
 
 @export var level_list_res	: LevelList
-@export var level_progress 	: LevelProgress
 @export var button_scene 	: PackedScene
 @export var color_selection : ColorSelection 
 @export var icon 			: CompressedTexture2D
+@export var main 			: Control
 @onready var levels: Dictionary = {}
 
 @export_subgroup("Nodes")
@@ -16,7 +16,7 @@ signal level_selected(level_UID : String)
 var levels_ordered_list : Array
 
 func _ready() -> void:
-	level_progress.changed.connect(on_level_progress_changed)
+	main.level_progress_changed.connect(on_level_progress_changed)
 	print("res connected")
 	level_list_res.load_levels_from_folder()
 	levels = level_list_res.levels
@@ -40,7 +40,7 @@ func _on_back() -> void:
 
 func on_level_progress_changed():
 	print("got change signal")
-	var completed_levels : Dictionary = level_progress.completed_levels
+	var completed_levels : Dictionary = LevelProgress.load_or_create()
 	for button in get_tree().get_nodes_in_group("LevelButtons"):
 		var level_UID : String = button.get_meta("level_UID")
 		var completed = completed_levels.has(level_UID)

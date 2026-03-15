@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bxbjl5g4437hm" path="res://scripts/main.gd" id="1_h2yge"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="2_4c57u"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="2_h2yge"]
-[ext_resource type="Resource" uid="uid://cpyk43f23nbvo" path="res://resources/persistent/overall_level_progress.tres" id="3_dg77c"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://c7lyssp27hvsw" path="res://scripts/win_screen.gd" id="3_kek77"]
 [ext_resource type="PackedScene" uid="uid://dce6dirbr1ku" path="res://UI/main_menu.tscn" id="5_lquwl"]
@@ -23,7 +22,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h2yge")
 color_selection = ExtResource("2_4c57u")
-level_progress = ExtResource("3_dg77c")
 main_menu = NodePath("MainMenu")
 level_menu = NodePath("LevelMenu")
 gameplay = NodePath("Gameplay")
@@ -211,10 +209,11 @@ visible = false
 layout_mode = 1
 mouse_filter = 2
 
-[node name="LevelMenu" parent="." unique_id=147539200 instance=ExtResource("6_7mycd")]
+[node name="LevelMenu" parent="." unique_id=147539200 node_paths=PackedStringArray("main") instance=ExtResource("6_7mycd")]
 visible = false
 layout_mode = 1
 mouse_filter = 2
+main = NodePath("..")
 
 [node name="Tutorial" parent="." unique_id=1736162416 instance=ExtResource("9_kek77")]
 visible = false
