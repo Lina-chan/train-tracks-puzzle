@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://be6s1sesdvnim"]
 
-[ext_resource type="Script" uid="uid://b0gpwsq3742l6" path="res://scripts/load_pop_up.gd" id="1_qvm7o"]
+[ext_resource type="Script" path="res://scripts/load_pop_up.gd" id="1_qvm7o"]
 [ext_resource type="Texture2D" uid="uid://ciiqsiqadgyg" path="res://assets/icons/Check_black.png" id="2_orbsy"]
 [ext_resource type="Texture2D" uid="uid://bngxm604533lw" path="res://resources/loading.tres" id="3_tjgt0"]
 

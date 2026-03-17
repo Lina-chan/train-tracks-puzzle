@@ -1,9 +1,6 @@
 [gd_resource type="Resource" script_class="LevelList" format=3 uid="uid://d106vukphm6bn"]
 
 [ext_resource type="Script" uid="uid://yf08l7nfjjyv" path="res://scripts/resources/level_list.gd" id="1_qset6"]
-[ext_resource type="Resource" uid="uid://cpyk43f23nbvo" path="res://resources/persistent/overall_level_progress.tres" id="1_xo028"]
 
 [resource]
 script = ExtResource("1_qset6")
-_test = "After3"
-level_progress = ExtResource("1_xo028")

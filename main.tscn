@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bgxqixwk3n4qs" path="res://UI/level_menu.tscn" id="6_7mycd"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://UI/tutorial.tscn" id="9_kek77"]
-[ext_resource type="Script" uid="uid://c4hqdlq6vob4x" path="res://test_stuff/save_game.gd" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://c4hqdlq6vob4x" path="res://scripts/components/save_game.gd" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dgbjwlc7bdan4" path="res://UI/save_pop_up.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://be6s1sesdvnim" path="res://UI/load_pop_up.tscn" id="13_ycdy4"]
 

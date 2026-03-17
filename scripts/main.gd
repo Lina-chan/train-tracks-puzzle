@@ -15,7 +15,7 @@ signal level_progress_changed()
 @export var settings		: Control 
 @export var ui_background	: ColorRect 
 @export var background		: ColorRect 
-@export var game_title_bg	: ColorRect 
+@export var game_title_bg	: ColorRect
 @export var next_level		: Button 
 @onready var save_game: SaveGame = %SaveGame
 
@@ -27,6 +27,14 @@ func _ready() -> void:
 	level_space.level_progress_changed.connect(_on_level_progress_changed)
 	save_game.load_game()
 	level_menu.on_level_progress_changed()
+	var str1 : String = "res://resources/levels/main/level_1.tres"
+	var str2 : String = "res://resources/levels/main/level_1.tres.remap"
+	print("\n\n"+str1)
+	print(str1.remove_chars("res://resources/levels" + "/"))
+	print(str1.get_basename())
+	print("\n"+str2)
+	print(str2.remove_chars("res://resources/levels" + "/"))
+	print(str2.get_basename())
 	
 func _show_main_menu() -> void:
 	main_menu.show()

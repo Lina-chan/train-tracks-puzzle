@@ -8,7 +8,6 @@
 [ext_resource type="Resource" uid="uid://f2upgu1pse7o" path="res://resources/current_controls_state.tres" id="3_rri4r"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="4_7wnau"]
 [ext_resource type="Script" uid="uid://doj7q4cbiuy0v" path="res://scripts/panel_path_start.gd" id="4_44yly"]
-[ext_resource type="Resource" uid="uid://cpyk43f23nbvo" path="res://resources/persistent/overall_level_progress.tres" id="4_ocv2m"]
 [ext_resource type="PackedScene" uid="uid://cdyq3mkie6hxq" path="res://components/side_tile.tscn" id="4_riagl"]
 [ext_resource type="Script" uid="uid://c1gfvmenfd1up" path="res://scripts/panel_path_end.gd" id="5_1d0uc"]
 [ext_resource type="Texture2D" uid="uid://bjj25rvsm4ffj" path="res://assets/tiles/grassland/grass.png" id="6_0jaam"]
@@ -19,10 +18,10 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h3twc"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_7wnau"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_rri4r"]
 resource_name = "mouse_drag_mode"
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_ocv2m"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_7wnau"]
 resource_name = "track_selected_mode"
 allow_unpress = true
 
@@ -40,7 +39,6 @@ alignment = 1
 script = ExtResource("1_eyqmn")
 controls_state = ExtResource("3_rri4r")
 level_list = ExtResource("3_ocv2m")
-level_progress = ExtResource("4_ocv2m")
 
 [node name="TutorialBox" type="MarginContainer" parent="." unique_id=2024255759]
 unique_name_in_owner = true
@@ -244,8 +242,8 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 level_space = NodePath("..")
-mouse_drag_mode_bgr = SubResource("ButtonGroup_7wnau")
-track_selected_bgr = SubResource("ButtonGroup_ocv2m")
+mouse_drag_mode_bgr = SubResource("ButtonGroup_rri4r")
+track_selected_bgr = SubResource("ButtonGroup_7wnau")
 
 [node name="CellSelector" type="Control" parent="." unique_id=1751123503 node_paths=PackedStringArray("puzzle_grid", "level_space", "title")]
 unique_name_in_owner = true

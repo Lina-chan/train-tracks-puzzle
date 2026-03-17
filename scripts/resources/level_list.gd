@@ -1,7 +1,9 @@
 class_name LevelList
 extends Resource
 
-@export var folder : String = "res://resources/levels"
+const levels_folder : String = "res://resources/levels"
+
+@export var folder : String = "main"
 @export var levels : Dictionary 
 @export var for_tutorial : bool = false
 @export var _test : String
@@ -10,14 +12,19 @@ var regex = RegEx.new()
 
 func load_levels_from_folder() -> void:
 	var _levels : Dictionary
-	var dir := DirAccess.open(folder)
+	var dir := DirAccess.open(levels_folder+"/"+folder)
 	if dir == null:
 		printerr("Could not open folder") 
 	var files : Array = dir.get_files()
 	for file: String in files:
-		var path: String = dir.get_current_dir() + "/" + file
-		var level_UID :String = ResourceUID.path_to_uid(_remap(path))
-		var level: PuzzleLevel = ResourceLoader.load(_remap(path))
+		var path: String = dir.get_current_dir()+  "/" + file
+		print("\nOld path "+path)
+		var remapped_path : String = ResourceManager.remap_path(path)
+		print("New path "+remapped_path)
+		var level_UID :String = ResourceManager.path_to_uid(remapped_path)
+		print("Old path UID " + ResourceManager.path_to_uid(path))
+		print("UID " + level_UID)
+		var level: PuzzleLevel = ResourceManager.load(remapped_path)
 		var level_display_name: String
 		if for_tutorial:
 			level_display_name = level.name
@@ -32,15 +39,7 @@ func _update_level_names() -> void:
 	_levels_ordered_list.sort_custom(_sort_levels)
 	levels_ordered_list = _levels_ordered_list
 
-func _remap(path) -> String:
-	if not path.ends_with(".remap"):
-		return path
-	var __config_file = ConfigFile.new()
-	__config_file.load(path)
-	# Load the remapped file
-	var __remapped_file_path = __config_file.get_value("remap", "path")
-	__config_file = null
-	return __remapped_file_path
+
 
 func save():
 	var save_dict = {
@@ -73,13 +72,10 @@ func get_next_level_UID(_old_level_UID : String) -> String:
 	for i in range(levels_ordered_list.size()):
 		if current_level_name == levels_ordered_list[i]:
 			found_it = true
-			print(current_level_name)
 			continue
 		if found_it:
 			new_level_name = levels_ordered_list[i]
-			print(new_level_name)
 			var level_UID : String = levels.find_key(new_level_name)
-			print(level_UID)
 			if completed_levels.has(level_UID):
 				continue
 			else:
@@ -88,11 +84,8 @@ func get_next_level_UID(_old_level_UID : String) -> String:
 
 func get_first_level_UID() -> String:
 	var completed_levels : Dictionary = LevelProgress.load_or_create()
-	print("Searching for level 0")
 	var new_level_name : String = levels_ordered_list[0]
-	print(new_level_name)
 	var _level_UID : String = levels.find_key(new_level_name)
-	print(_level_UID)
 	if not completed_levels.has(_level_UID):
 		return _level_UID
 	for i in range(levels_ordered_list.size()):

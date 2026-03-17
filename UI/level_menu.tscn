@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://c0ce5jk322pbc" path="res://scripts/level_menu.gd" id="1_u2a6m"]
 [ext_resource type="Resource" uid="uid://d106vukphm6bn" path="res://resources/level_list.tres" id="2_m0t5y"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_7gka2"]
-[ext_resource type="Resource" uid="uid://cpyk43f23nbvo" path="res://resources/persistent/overall_level_progress.tres" id="3_bmy1t"]
 [ext_resource type="PackedScene" uid="uid://bg0rguxybeyyc" path="res://UI/level_button.tscn" id="3_e3cpa"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="4_m0t5y"]
 [ext_resource type="Texture2D" uid="uid://dec0mvbmub28t" path="res://assets/icons/Check.png" id="6_luve7"]
@@ -20,7 +19,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_u2a6m")
 level_list_res = ExtResource("2_m0t5y")
-level_progress = ExtResource("3_bmy1t")
 button_scene = ExtResource("3_e3cpa")
 color_selection = ExtResource("4_m0t5y")
 icon = ExtResource("6_luve7")

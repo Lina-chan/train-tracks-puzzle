@@ -19,7 +19,7 @@ static func get_persistent_resources() -> Array[Resource]:
 	var files : Array = dir.get_files()
 	for file: String in files:
 		var path: String = dir.get_current_dir() + "/" + file
-		var resource : Resource = ResourceLoader.load(_remap(path))
+		var resource : Resource = ResourceManager.load(path)
 		resources.append(resource)
 	return(resources)
 
@@ -43,16 +43,6 @@ func save_game():
 		save_file.store_line(json_string)
 	game_save_completed.emit()
 
-static func _remap(path) -> String:
-	if not path.ends_with(".remap"):
-		return path
-	var __config_file = ConfigFile.new()
-	__config_file.load(path)
-	# Load the remapped file
-	var __remapped_file_path = __config_file.get_value("remap", "path")
-	__config_file = null
-	return __remapped_file_path
-
 func load_game():
 	game_load_started.emit()
 	if not FileAccess.file_exists(save_path):
@@ -73,7 +63,7 @@ func load_game():
 			continue
 		# Get the data from
 		var res_data = json.data
-		var new_res = _load_res(res_data["resource_path"])
+		var new_res = ResourceManager.load(res_data["resource_path"])
 		# Now we set the remaining variables.
 		for i in res_data.keys():
 			if i == "resource_path":
@@ -81,19 +71,3 @@ func load_game():
 			new_res.set(i, res_data[i])
 		#_save_res(new_res, res_data["resource_path"])
 	game_load_completed.emit()
-
-
-static func _load_res(path : String) -> Resource:
-	print("Started loading %s" % path)
-	var _res : Resource = ResourceLoader.load(path, "Resource", ResourceLoader.CACHE_MODE_IGNORE)
-	print("Loaded %s" % path)
-	return(_res)
-
-static func _save_res(res : Resource, path : String) -> void:
-	print ("Saving "+ path)
-	var saving = ResourceSaver.save(res, path)
-	if saving != OK:
-		print('Error')
-		print(saving)
-	else:
-		print("Saved %s" % path)

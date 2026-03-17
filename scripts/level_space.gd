@@ -78,7 +78,7 @@ func _ready() -> void:
 func load_level(level_UID : String) -> void:
 	current_level_UID = level_UID
 	set_path_hint_text(PathHint.START)
-	var level_path : String = ResourceUID.uid_to_path(level_UID)
+	var level_path : String = ResourceManager.uid_to_path(level_UID)
 	level = load(level_path)
 	var level_name : String = level_list.levels[level_UID]
 	var max_dim : int = max(level.columns, level.rows)

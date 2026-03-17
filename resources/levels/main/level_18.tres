@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://bix7fboh17t3r"]
 
-[ext_resource type="Script" uid="uid://cs6k8qf27lecc" path="res://scripts/resources/cell_data.gd" id="1_knus2"]
+[ext_resource type="Script" path="res://scripts/resources/cell_data.gd" id="1_knus2"]
 [ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_nlpwh"]
 
 [sub_resource type="Resource" id="Resource_wj73e"]
