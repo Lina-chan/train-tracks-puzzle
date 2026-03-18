@@ -1,10 +1,9 @@
 extends Control
 
-signal puzzle_solved()
 signal level_started()
-signal level_progress_changed()
+signal level_finished()
 
-@export var _level_name : String
+@export var _level_display_name : String
 @export var _tile_size 	: int
 
 @export var controls_state 		: ControlsState
@@ -33,8 +32,7 @@ signal level_progress_changed()
 
 @onready var tile_size : int
 @onready var level : PuzzleLevel
-@onready var levels_dict : Dictionary = level_list.levels
-var current_level_UID : String 
+var current_level_name : String 
 
 const PathHint = SolutionChecker.PathHint
 
@@ -53,9 +51,7 @@ const PathHintText : Dictionary = {
 func _ready() -> void:
 	game_controls.load_new_state(controls_state)
 	cell_selector.load_state(controls_state)
-	if tutorial_text != '':
-		tutorial_text_label.set_text(tutorial_text)
-		tutorial_box.show()
+		
 	
 	if controls_visible:
 		game_controls.show()
@@ -65,22 +61,25 @@ func _ready() -> void:
 		title_box.show()
 	else:
 		title_box.hide()
-		
-	if _level_name != "":
-		var level_dict = level_list.levels
-		if level_dict.is_empty():
+	
+	if level_list.for_tutorial:
+		tutorial_text_label.set_text(tutorial_text)
+		tutorial_box.show()
+		var levels_df : DataFrame = level_list.levels
+		if levels_df == null:
 			level_list.load_levels_from_folder()
-			level_dict = level_list.levels
-		var level_UID : String = level_dict.find_key(_level_name)
-		load_level(level_UID)
+		load_level("tutorial/"+_level_display_name)
+	if _level_display_name != "":
+		load_level(_level_display_name)
 	
 
-func load_level(level_UID : String) -> void:
-	current_level_UID = level_UID
+func load_level(level_name : String) -> void:
+	print(level_name)
+	current_level_name = level_name
 	set_path_hint_text(PathHint.START)
-	var level_path : String = ResourceManager.uid_to_path(level_UID)
+	var level_path : String = level_list.name_to_path(level_name)
 	level = load(level_path)
-	var level_name : String = level_list.levels[level_UID]
+	var level_display_name : String = level_list.name_to_display_name(level_name)
 	var max_dim : int = max(level.columns, level.rows)
 	if _tile_size == 0:
 		match max_dim:
@@ -105,7 +104,7 @@ func load_level(level_UID : String) -> void:
 	panel_columns.generate_hud(level.columns, level.col_clues)
 	resize_grid()
 	puzzle_grid.load_level(level)
-	title.set_text(level_name.to_upper())
+	title.set_text(level_display_name.to_upper())
 	level_started.emit()
 
 func resize_grid() -> void:
@@ -126,11 +125,6 @@ func _on_undo_pressed() -> void:
 func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
-func _on_puzzle_solved() -> void:
-	LevelProgress.add_level(current_level_UID)
-	level_progress_changed.emit()
-	puzzle_solved.emit()
-
 func _on_not_empty_to_track_pressed() -> void:
 	pass # Replace with function body
 
@@ -141,12 +135,18 @@ func set_path_hint_text(hint: PathHint) -> void:
 	path_hint.set_text(PathHintText[hint])
 
 func _on_main_next_level_pressed() -> void:
-	var new_level_UID = level_list.get_next_level_UID(current_level_UID)
-	load_level(new_level_UID)
+	var new_level_name = level_list.get_next_level_name(current_level_name)
+	load_level(new_level_name)
 	pass # Replace with function body.
 
 func play_button_pressed() -> void:
-	if current_level_UID == "":
-		load_level(level_list.get_first_level_UID())
+	if current_level_name == "":
+		load_level(level_list.get_first_level_name())
 	else:
 		_on_main_next_level_pressed()
+
+
+func _on_this_grid_solved() -> void:
+	LevelProgress.add_level(current_level_name)
+	SignalBus.puzzle_solved.emit(current_level_name)
+	level_finished.emit()

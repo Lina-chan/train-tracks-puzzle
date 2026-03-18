@@ -1,7 +1,6 @@
 extends Node
 
 signal next_level_pressed()
-signal level_progress_changed()
 
 @export var color_selection : ColorSelection
  
@@ -24,17 +23,10 @@ func _ready() -> void:
 	ui_background.color = color_selection.gameplay_ui_background_color
 	background.color = color_selection.gameplay_background_color
 	game_title_bg.color = color_selection.game_title_bg_color
-	level_space.level_progress_changed.connect(_on_level_progress_changed)
-	save_game.load_game()
-	level_menu.on_level_progress_changed()
-	var str1 : String = "res://resources/levels/main/level_1.tres"
-	var str2 : String = "res://resources/levels/main/level_1.tres.remap"
-	print("\n\n"+str1)
-	print(str1.remove_chars("res://resources/levels" + "/"))
-	print(str1.get_basename())
-	print("\n"+str2)
-	print(str2.remove_chars("res://resources/levels" + "/"))
-	print(str2.get_basename())
+	#save_game.load_game()
+	SignalBus.level_selected.connect(_on_level_selected)
+	SignalBus.back_to_menu.connect(_on_back)
+	SignalBus.puzzle_solved.connect(_on_puzzle_solved)
 	
 func _show_main_menu() -> void:
 	main_menu.show()
@@ -48,7 +40,7 @@ func _on_win() -> void:
 	next_level.show()
 	win_screen.show()
 
-func _on_puzzle_solved() -> void:
+func _on_puzzle_solved(_level_name) -> void:
 	next_level.show()
 	win_screen.show()
 
@@ -72,8 +64,8 @@ func _on_tutorial() -> void:
 	tutorial.show()
 	main_menu.hide()
 
-func _on_level_selected(level_UID: String) -> void:
-	level_space.load_level(level_UID)
+func _on_level_selected(level_name: String) -> void:
+	level_space.load_level(level_name)
 	main_menu.hide()
 	level_menu.hide()
 	gameplay.show()
@@ -88,10 +80,6 @@ func _on_level_started() -> void:
 	next_level.hide()
 	win_screen.hide()
 
-func _on_level_progress_changed() -> void:
-	level_progress_changed.emit()
-	#save_game.save_game()
-
 
 func _on_save_game() -> void:
 	#save_game.save_game()
@@ -99,6 +87,7 @@ func _on_save_game() -> void:
 
 
 func _on_load_game() -> void:
-	save_game.load_game()
-	level_menu.on_level_progress_changed()
+	pass
+	#save_game.load_game()
+	#level_menu.on_level_progress_changed()
 	

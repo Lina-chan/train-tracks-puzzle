@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bgxqixwk3n4qs" path="res://UI/level_menu.tscn" id="6_7mycd"]
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dg2w4c7egdxh" path="res://UI/tutorial.tscn" id="9_kek77"]
-[ext_resource type="Script" uid="uid://c4hqdlq6vob4x" path="res://scripts/components/save_game.gd" id="10_4c57u"]
+[ext_resource type="Script" path="res://scripts/components/save_game.gd" id="10_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dgbjwlc7bdan4" path="res://UI/save_pop_up.tscn" id="11_efxa6"]
 [ext_resource type="PackedScene" uid="uid://be6s1sesdvnim" path="res://UI/load_pop_up.tscn" id="13_ycdy4"]
 
@@ -228,9 +228,9 @@ offset_bottom = 40.0
 [node name="SaveGame" type="Node" parent="." unique_id=1983820881]
 unique_name_in_owner = true
 script = ExtResource("10_4c57u")
-metadata/_custom_type_script = "uid://c4hqdlq6vob4x"
 
 [node name="SavePopUp" parent="." unique_id=1001399808 instance=ExtResource("11_efxa6")]
+visible = false
 layout_mode = 1
 anchor_left = 0.767
 anchor_top = 0.88900006
@@ -242,6 +242,7 @@ offset_right = 15.359863
 offset_bottom = 0.0
 
 [node name="LoadPopUp" parent="." unique_id=1072648197 instance=ExtResource("13_ycdy4")]
+visible = false
 layout_mode = 1
 anchor_left = -0.004
 anchor_top = 0.88900006
@@ -258,16 +259,12 @@ offset_bottom = 0.0
 [connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Next Level" to="." method="_on_next_level_pressed"]
 [connection signal="pressed" from="Gameplay/Buttons/VBoxContainer/Next Level" to="Gameplay/WinScreen" method="_on_next_level_pressed"]
 [connection signal="level_started" from="Gameplay/LevelSpace" to="." method="_on_level_started"]
-[connection signal="puzzle_solved" from="Gameplay/LevelSpace" to="." method="_on_puzzle_solved"]
 [connection signal="load_game" from="MainMenu" to="." method="_on_load_game"]
 [connection signal="play" from="MainMenu" to="." method="_on_play"]
 [connection signal="save_game" from="MainMenu" to="." method="_on_save_game"]
 [connection signal="select_level" from="MainMenu" to="." method="_on_select_level"]
 [connection signal="settings" from="MainMenu" to="." method="_on_settings"]
 [connection signal="tutorial" from="MainMenu" to="." method="_on_tutorial"]
-[connection signal="back_to_menu" from="LevelMenu" to="." method="_on_back"]
-[connection signal="level_selected" from="LevelMenu" to="." method="_on_level_selected"]
-[connection signal="back_to_menu" from="Tutorial" to="." method="_on_back"]
 [connection signal="could_not_load_game" from="SaveGame" to="LoadPopUp" method="_on_could_not_load_game"]
 [connection signal="game_load_completed" from="SaveGame" to="LoadPopUp" method="_on_load_game_completed"]
 [connection signal="game_load_started" from="SaveGame" to="LoadPopUp" method="_on_load_game_started"]

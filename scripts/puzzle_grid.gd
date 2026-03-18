@@ -3,7 +3,7 @@ extends GridContainer
 
 signal constraints_updated(row_colors: Array[Color], col_colors: Array[Color])
 signal new_path_hint(hint:PathHint)
-signal puzzle_solved()
+signal this_grid_solved()
 
 @export var cell_scene		: PackedScene
 @export var current_level	: PuzzleLevel
@@ -154,7 +154,7 @@ func update_constraints() -> void:
 			for child in self.get_children():
 				if child is GridCell:
 					child.is_locked = 1
-			puzzle_solved.emit()
+			this_grid_solved.emit()
 
 func get_tile_size() -> float:
 	var tile_size : float = size.x / columns

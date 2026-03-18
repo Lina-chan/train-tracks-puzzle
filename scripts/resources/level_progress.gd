@@ -2,7 +2,7 @@ class_name LevelProgress
 
 const save_path : String = "user://level_progress.save"
 
-static func add_level(level_UID) -> bool:
+static func add_level(level_name) -> bool:
 	# Returns if the level was added or not
 	var completed_dict : Dictionary = {}
 	var json = JSON.new()
@@ -16,14 +16,14 @@ static func add_level(level_UID) -> bool:
 			print("JSON Parse Error: ", json.get_error_message(), " in ", json_string, " at line ", json.get_error_line())
 			continue
 		completed_dict.merge(json.data, true)
-	if not completed_dict.has(level_UID):
-		var json_string = JSON.stringify({level_UID: true})
+	if not completed_dict.has(level_name):
+		var json_string = JSON.stringify({level_name: true})
 		saved_progress.store_line(json_string)
 		return true
 	return false
 
 
-static func load_or_create()  -> Dictionary:
+static func load_or_create() -> Dictionary:
 	# Returns the level list if loaded correctly, otherwise empty Dictionary
 	var completed_dict : Dictionary = {}
 	var json = JSON.new()

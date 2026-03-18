@@ -15,6 +15,10 @@ run/main_scene="uid://c2h6mgwrlc6rp"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="uid://dk8x0h4grxs8v"
 
+[autoload]
+
+SignalBus="*uid://7sv6ch0hfi5l"
+
 [display]
 
 window/size/viewport_width=1920

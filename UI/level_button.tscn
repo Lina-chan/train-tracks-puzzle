@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_l40sk"]
 [ext_resource type="Script" uid="uid://bwb38gskvrd1b" path="res://scripts/level_button.gd" id="2_rdmfi"]
+[ext_resource type="Texture2D" uid="uid://dec0mvbmub28t" path="res://assets/icons/Check.png" id="3_m0f06"]
 
 [node name="LevelButton" type="Button" unique_id=1783671801]
 custom_minimum_size = Vector2(350, 20)
@@ -16,6 +17,7 @@ text_overrun_behavior = 1
 icon_alignment = 2
 expand_icon = true
 script = ExtResource("2_rdmfi")
-metadata/level_UID = ""
+completed_icon = ExtResource("3_m0f06")
+metadata/level_name = "level"
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

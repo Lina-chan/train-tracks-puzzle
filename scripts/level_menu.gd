@@ -1,14 +1,10 @@
 extends Control
 
-signal back_to_menu()
-signal level_selected(level_UID : String)
-
 @export var level_list_res	: LevelList
 @export var button_scene 	: PackedScene
 @export var color_selection : ColorSelection 
-@export var icon 			: CompressedTexture2D
 @export var main 			: Control
-@onready var levels: Dictionary = {}
+@onready var levels			: DataFrame
 
 @export_subgroup("Nodes")
 @export var background: ColorRect
@@ -16,34 +12,33 @@ signal level_selected(level_UID : String)
 var levels_ordered_list : Array
 
 func _ready() -> void:
-	main.level_progress_changed.connect(on_level_progress_changed)
-	print("res connected")
+	SignalBus.puzzle_solved.connect(_on_puzzle_solved)
+	SignalBus.level_progress_changed.connect(_on_level_progress_changed)
 	level_list_res.load_levels_from_folder()
 	levels = level_list_res.levels
-	levels_ordered_list = level_list_res.levels_ordered_list
 	background.color = color_selection.level_selection_color
 	for button in get_tree().get_nodes_in_group("LevelButtons"):
 		button.queue_free()
-	for level_name in levels_ordered_list:
+	for i in range(levels.size()):
 		var button: LevelButton = button_scene.instantiate()
-		button.level_name = level_name
-		button.set_meta("level_UID",levels.find_key(level_name))
+		button.level_display_name = levels.get_loc(i, "display_name")
+		button.level_name = levels.get_loc(i, "name")
+		if levels.get_loc(i, "progress"):
+			button.set_complete()
 		buttons_container.add_child(button)
-		button.level_selected.connect(_on_level_selected)
-	
-
-func _on_level_selected(level_UID: String):
-	level_selected.emit(level_UID)
 
 func _on_back() -> void:
-	back_to_menu.emit()
+	SignalBus.back_to_menu.emit()
 
-func on_level_progress_changed():
-	print("got change signal")
+func _on_puzzle_solved(_level_name: String):
+	level_list_res.set_level_completed(_level_name)
+
+func _on_level_progress_changed():
+	var buttons : Array = get_tree().get_nodes_in_group("LevelButtons")
 	var completed_levels : Dictionary = LevelProgress.load_or_create()
-	for button in get_tree().get_nodes_in_group("LevelButtons"):
-		var level_UID : String = button.get_meta("level_UID")
-		var completed = completed_levels.has(level_UID)
+	for button in buttons:
+		var level_name : String = button.level_name
+		var completed = completed_levels.has(level_name)
 		if not completed:
 			continue
-		button.set_button_icon(icon)
+		button.set_complete()

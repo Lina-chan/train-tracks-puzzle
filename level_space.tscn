@@ -262,7 +262,7 @@ title = NodePath("../FlexBoxContainer/HBoxContainer2/TitleBox/Title")
 [connection signal="constraints_updated" from="FlexBoxContainer/VBoxContainer/GridPlusPanels/NinePatchRect/PuzzleGrid" to="FlexBoxContainer/VBoxContainer/GridPlusPanels/PanelRows" method="_on_constraints_updated"]
 [connection signal="gui_input" from="FlexBoxContainer/VBoxContainer/GridPlusPanels/NinePatchRect/PuzzleGrid" to="CellSelector" method="_on_grid_input"]
 [connection signal="new_path_hint" from="FlexBoxContainer/VBoxContainer/GridPlusPanels/NinePatchRect/PuzzleGrid" to="." method="_on_new_path_hint"]
-[connection signal="puzzle_solved" from="FlexBoxContainer/VBoxContainer/GridPlusPanels/NinePatchRect/PuzzleGrid" to="." method="_on_puzzle_solved"]
+[connection signal="this_grid_solved" from="FlexBoxContainer/VBoxContainer/GridPlusPanels/NinePatchRect/PuzzleGrid" to="." method="_on_this_grid_solved"]
 [connection signal="not_empty_to_track_pressed" from="GameControls" to="." method="_on_not_empty_to_track_pressed"]
 [connection signal="reset_pressed" from="GameControls" to="." method="_on_reset_pressed"]
 [connection signal="undo_pressed" from="GameControls" to="." method="_on_undo_pressed"]
