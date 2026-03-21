@@ -87,12 +87,14 @@ size_flags_horizontal = 5
 text = "TUTORIAL"
 
 [node name="Save Game" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=869734680 instance=ExtResource("1_p8ccj")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 5
 text = "SAVE GAME
 "
 
 [node name="Load Game" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=1066705638 instance=ExtResource("1_p8ccj")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 5
 text = "LOAD GAME

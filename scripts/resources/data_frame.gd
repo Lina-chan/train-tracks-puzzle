@@ -1,24 +1,41 @@
 class_name DataFrame
 extends Resource
+## Two-dimensional, size-mutable tabular data
+##
+## Based on Python's DataFrame classfrom pandas library:
+##     [url]https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html[/url]
+## Data structure also contains labels for columns which can be used to refernce the corresponding data.
+## @experimental: This is a work-in-progress.
 
-@export var data: Array
-@export var columns: PackedStringArray
+@export var data: Array #Array with row data.
+@export var columns: PackedStringArray #Array with column labels
 
+## Creates a new [DataFrame] with given column names and data. 
+## [param _columns] should match the size of the arrays inside the main [param _data] array.
 static func new_df(_columns : PackedStringArray = [], _data: Array = []) -> DataFrame:
-	var _data_frame =  DataFrame.new()
+	var _data_frame = DataFrame.new()
 	_data_frame.data = _data
 	_data_frame.columns = _columns
 	return _data_frame
 
+## Returns data from the [DataFrame] limited to the provided [param _column] packed into an [Array].
 func get_column(_column : String) -> Array:
 	assert(_column in columns)
-	var _column_index : int =  columns.find(_column)
+	var _column_index : int = columns.find(_column)
 	var _result : Array = []
-	for row in  data:
+	for row in data:
 		_result.append(row[_column_index])
 	return _result
 
-func get_loc(_row_index : int,  _col):
+## Returns data from the [DataFrame] limited to the provided row packed into an [Array].
+## Row is referenced  by it's index.
+func get_row(_row_index: int) -> Array:
+	assert(_row_index < len(data))
+	return data[_row_index]
+
+## Returns data from the [DataFrame] with matching [param _row_index] and [param _col] index.
+## Column can be referenced by it's name ([String]) or index ([int]).
+func get_loc(_row_index : int, _col):
 	assert(_row_index < len(data))
 	assert(_col is String or _col is int)
 	var _column_index : int
@@ -30,11 +47,9 @@ func get_loc(_row_index : int,  _col):
 		_column_index = _col
 	return data[_row_index][_column_index]
 
-func get_row(_i: int) -> Array:
-	assert(_i < len(data))
-	return data[_i]
-	
-func set_loc (value, _row_index : int,  _col):
+## Allows to change data in the [DataFrame] by referencing [param _row_index] and [param _col] index and replacing hthetarget with [param value].
+## Column can be referenced by it's name ([String]) or index ([int]).
+func set_loc (value, _row_index : int, _col):
 	assert(_row_index < len(data))
 	assert(_col is String or _col is int)
 	var _column_index : int
@@ -52,7 +67,7 @@ func add_row(_data: Array) -> void:
 
 func add_column(_data: Array, _col_name: String) -> void:
 	assert(len(_data) == len(data))
-	for  i  in range(len(_data)):
+	for i in range(len(_data)):
 		data[i].append(_data[i])
 	columns.append(_col_name)
 
@@ -75,7 +90,6 @@ func _search_in_column(_value,_value_to_search, _column_index) -> bool:
 	return _result
 
 
-
 static func evaluate_columns(col1 : Array, operand: String, col2 : Array) -> Array:
 	assert(len(col1) == len(col2))
 	var expression = Expression.new()
@@ -89,7 +103,7 @@ static func evaluate_columns(col1 : Array, operand: String, col2 : Array) -> Arr
 	return result
 	
 func sort_by(col_name : String, _desc : bool = false):
-	assert(col_name in  columns)
+	assert(col_name in columns)
 	var _col_index = columns.find(col_name)
 	data.sort_custom(_compare_rows.bind(_col_index, _desc))
 
@@ -104,9 +118,9 @@ func _compare_rows(_row1 : Array, _row2 : Array, _i : int, _desc : bool) -> bool
 	return _result
 	
 func _to_string():
-	if  len(data) == 0:
+	if len(data) == 0:
 		return "<empty DataFrame>"
-	var _result : String  = " | ".join(columns) + "\n-----------------\n"
+	var _result : String = " | ".join(columns) + "\n-----------------\n"
 	for row in data:
 		_result +=" | ".join(row) + "\n"
 	return _result

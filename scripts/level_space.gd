@@ -12,7 +12,6 @@ signal level_finished()
 @export var title_visible 		: bool = true
 @export var tutorial_text 		: String
 
-
 @onready var puzzle_grid		: PuzzleGrid 		= %PuzzleGrid
 @onready var nine_patch_rect	: NinePatchRect 	= %NinePatchRect
 @onready var panel_path_start	: Container 		= %PanelPathStart
@@ -51,7 +50,6 @@ const PathHintText : Dictionary = {
 func _ready() -> void:
 	game_controls.load_new_state(controls_state)
 	cell_selector.load_state(controls_state)
-		
 	
 	if controls_visible:
 		game_controls.show()
@@ -69,12 +67,12 @@ func _ready() -> void:
 		if levels_df == null:
 			level_list.load_levels_from_folder()
 		load_level("tutorial/"+_level_display_name)
-	if _level_display_name != "":
-		load_level(_level_display_name)
+	else: 
+		if _level_display_name != "":
+			load_level(_level_display_name)
 	
 
 func load_level(level_name : String) -> void:
-	print(level_name)
 	current_level_name = level_name
 	set_path_hint_text(PathHint.START)
 	var level_path : String = level_list.name_to_path(level_name)
