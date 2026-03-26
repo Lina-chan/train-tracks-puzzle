@@ -20,7 +20,8 @@ func load_levels_from_folder() -> void:
 		var file: String = files[i]
 		var path: String = dir.get_current_dir()+  "/" + file
 		var remapped_path : String = ResourceManager.remap_path(path)
-		var level_name : String = path_to_name(remapped_path)
+		var level_name : String = folder + "/" + file.get_slice(".",0)
+		print(level_name)
 		var level: PuzzleLevel = ResourceManager.load(remapped_path)
 		var level_display_name: String
 		if for_tutorial:
@@ -79,8 +80,9 @@ func name_to_display_name(_name : String) -> String:
 	var _index : int = levels.find(_name, "name")
 	return levels.get_loc(_index, "display_name")
 
-static func path_to_name(_path : String) -> String:
-	var _name : String  =  _path.replace(levels_folder + "/", "").replace(".remap", "").get_basename()
+func path_to_name(_path : String) -> String:
+	var _index : int = levels.find(_path, "path")
+	var _name : String = levels.get_loc(_index, "name")
 	return _name
 
 func _find_numbers(string : String) -> int:
