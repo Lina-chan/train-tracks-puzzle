@@ -376,7 +376,6 @@ theme_type_variation = &"ButtonControls"
 disabled = true
 texture_normal = ExtResource("17_d7cde")
 stretch_mode = 5
-
 [node name="To" type="TextureButton" parent="MarginContainer/HBoxContainer/LeftSide/BottomContainer/Margin/NotEmptyToTrack/HBoxContainer" unique_id=1284163265]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2

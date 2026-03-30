@@ -16,7 +16,6 @@ signal cell_changed(pos: Vector2i)
 @export var random_tiles_on : bool
 @export var locked_cell_filter: ColorRect 
 
-
 const TileType = TileTypes.TileType
 const TrackType = TileTypes.TrackType
 
