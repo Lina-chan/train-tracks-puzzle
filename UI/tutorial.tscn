@@ -6,7 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://d1ibuep4anl6t" path="res://assets/tutorial_panel_texture.tres" id="3_0cr88"]
 [ext_resource type="PackedScene" uid="uid://ch3sb7b1ynumr" path="res://level_space.tscn" id="3_hu44a"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="4_0cr88"]
-[ext_resource type="Resource" uid="uid://18a405w3aayr" path="res://resources/tutorial_level_list.tres" id="7_oe8iu"]
+[ext_resource type="Resource" uid="uid://ogp0mfysyjwh" path="res://resources/tutorial_level_list.tres" id="7_oe8iu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_84do4"]
 
@@ -71,8 +71,8 @@ metadata/_tab_index = 0
 
 [node name="LevelSpace1" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1" unique_id=1891160210 instance=ExtResource("3_hu44a")]
 layout_mode = 2
-_level_name = "tutorial_01"
-_tile_size = 50
+_level_display_name = "tutorial_01"
+_tile_size = 100
 level_list = ExtResource("7_oe8iu")
 title_visible = false
 tutorial_text = "Left-click to cycle through tracks."
@@ -84,8 +84,8 @@ metadata/_tab_index = 1
 
 [node name="LevelSpace2" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2" unique_id=2084069143 instance=ExtResource("3_hu44a")]
 layout_mode = 2
-_level_name = "tutorial_02"
-_tile_size = 50
+_level_display_name = "tutorial_02"
+_tile_size = 100
 level_list = ExtResource("7_oe8iu")
 title_visible = false
 tutorial_text = "Numbers show number of tracks in row or column."
@@ -98,8 +98,8 @@ metadata/_tab_index = 2
 
 [node name="LevelSpace3" parent="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3" unique_id=1359439827 instance=ExtResource("3_hu44a")]
 layout_mode = 2
-_level_name = "tutorial_03"
-_tile_size = 50
+_level_display_name = "tutorial_03"
+_tile_size = 100
 level_list = ExtResource("7_oe8iu")
 title_visible = false
 tutorial_text = "All tracks must be connected into a single path."
@@ -135,9 +135,9 @@ custom_minimum_size = Vector2(270, 30)
 layout_mode = 2
 text = "End Tutorial"
 
-[connection signal="puzzle_solved" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/LevelSpace1" to="." method="_on_puzzle_1_solved"]
-[connection signal="puzzle_solved" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/LevelSpace2" to="." method="_on_puzzle_2_solved"]
-[connection signal="puzzle_solved" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/LevelSpace3" to="." method="_on_puzzle_3_solved"]
+[connection signal="level_finished" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 1/LevelSpace1" to="." method="_on_puzzle_1_solved"]
+[connection signal="level_finished" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 2/LevelSpace2" to="." method="_on_puzzle_2_solved"]
+[connection signal="level_finished" from="MarginContainer/VBoxContainer/MarginContainer2/TabContainer/Part 3/LevelSpace3" to="." method="_on_puzzle_3_solved"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Prev" to="." method="_on_prev_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Next" to="." method="_on_next_pressed"]

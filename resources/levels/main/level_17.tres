@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://dartljjd8lrgp"]
+
+[ext_resource type="Script" path="res://scripts/resources/cell_data.gd" id="1_3mhlk"]
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_qli3l"]
+
+[sub_resource type="Resource" id="Resource_yfrjd"]
+script = ExtResource("1_3mhlk")
+grid_pos = Vector2i(0, 7)
+current_track_type = 1
+
+[sub_resource type="Resource" id="Resource_obf05"]
+script = ExtResource("1_3mhlk")
+grid_pos = Vector2i(3, 7)
+current_track_type = 4
+
+[sub_resource type="Resource" id="Resource_qhjky"]
+script = ExtResource("1_3mhlk")
+grid_pos = Vector2i(4, 7)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_qg738"]
+script = ExtResource("1_3mhlk")
+grid_pos = Vector2i(5, 3)
+current_track_type = 4
+
+[resource]
+script = ExtResource("2_qli3l")
+name = "level 17"
+columns = 8
+rows = 8
+point_a = 7
+col_clues = Array[int]([8, 3, 2, 4, 8, 5, 4, 4])
+row_clues = Array[int]([7, 7, 6, 6, 3, 2, 3, 4])
+start = Vector2i(0, 7)
+goal = Vector2i(3, 7)
+fixed_cells = Array[ExtResource("1_3mhlk")]([SubResource("Resource_yfrjd"), SubResource("Resource_obf05"), SubResource("Resource_qhjky"), SubResource("Resource_qg738")])

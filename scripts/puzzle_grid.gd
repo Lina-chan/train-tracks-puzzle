@@ -3,7 +3,7 @@ extends GridContainer
 
 signal constraints_updated(row_colors: Array[Color], col_colors: Array[Color])
 signal new_path_hint(hint:PathHint)
-signal puzzle_solved()
+signal this_grid_solved()
 
 @export var cell_scene		: PackedScene
 @export var current_level	: PuzzleLevel
@@ -47,10 +47,10 @@ func build_grid() -> void:
 		cells[col] = []
 		cells[col].resize(nrows)
 
-	var fixed_set: Dictionary = {}
+	var cells_to_load: Dictionary = {}
 	
-	for i in range(len(current_level.fixed_cells_pos)):
-		fixed_set.get_or_add(current_level.fixed_cells_pos[i], current_level.fixed_tracks[i])
+	for i in range(len(current_level.fixed_cells)):
+		cells_to_load.get_or_add(current_level.fixed_cells[i].grid_pos, current_level.fixed_cells[i])
 		
 	for row in range(nrows):
 		for col in range(ncols):
@@ -58,11 +58,13 @@ func build_grid() -> void:
 			cell.cell_toggled.connect(on_cell_toggled)
 			cell.cell_changed.connect(on_cell_changed)
 			var pos: Vector2i = Vector2i(col, row)
-			var locked: bool = fixed_set.has(pos)
-			if locked:
-				cell.setup(pos, locked, fixed_set.get_or_add(pos))
+			var try_to_load: bool = cells_to_load.has(pos)
+			if try_to_load:
+				cell.setup(cells_to_load[pos])
 			else:
-				cell.setup(pos, locked, TrackType.NULL)
+				var new_data = CellData.new(true)
+				cell.setup(new_data)
+			cell.grid_pos = pos
 			self.add_child(cell)
 			cells[col][row] = cell
 	
@@ -152,7 +154,7 @@ func update_constraints() -> void:
 			for child in self.get_children():
 				if child is GridCell:
 					child.is_locked = 1
-			puzzle_solved.emit()
+			this_grid_solved.emit()
 
 func get_tile_size() -> float:
 	var tile_size : float = size.x / columns

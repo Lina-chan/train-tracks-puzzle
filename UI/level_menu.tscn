@@ -2,12 +2,11 @@
 
 [ext_resource type="Theme" uid="uid://c51qtjvjwlrp4" path="res://UI/base_theme.tres" id="1_pssaq"]
 [ext_resource type="Script" uid="uid://c0ce5jk322pbc" path="res://scripts/level_menu.gd" id="1_u2a6m"]
-[ext_resource type="Resource" uid="uid://wfr15jocits7" path="res://resources/level_list.tres" id="2_m0t5y"]
+[ext_resource type="Resource" uid="uid://d106vukphm6bn" path="res://resources/level_list.tres" id="2_m0t5y"]
 [ext_resource type="PackedScene" uid="uid://b3shh1y4gdy11" path="res://UI/ui_button.tscn" id="3_7gka2"]
 [ext_resource type="PackedScene" uid="uid://bg0rguxybeyyc" path="res://UI/level_button.tscn" id="3_e3cpa"]
 [ext_resource type="Resource" uid="uid://d2a2hjugncw3j" path="res://resources/colors.tres" id="4_m0t5y"]
-
-[sub_resource type="Theme" id="Theme_m0t5y"]
+[ext_resource type="Texture2D" uid="uid://dec0mvbmub28t" path="res://assets/icons/Check.png" id="6_luve7"]
 
 [node name="LevelMenu" type="Control" unique_id=1015741394 node_paths=PackedStringArray("background", "buttons_container")]
 layout_mode = 3
@@ -22,6 +21,7 @@ script = ExtResource("1_u2a6m")
 level_list_res = ExtResource("2_m0t5y")
 button_scene = ExtResource("3_e3cpa")
 color_selection = ExtResource("4_m0t5y")
+icon = ExtResource("6_luve7")
 background = NodePath("Background")
 buttons_container = NodePath("MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer")
 
@@ -66,10 +66,8 @@ theme_override_constants/margin_bottom = 40
 
 [node name="MenuButtons" type="ScrollContainer" parent="MarginContainer/VBoxContainer/MarginContainer2" unique_id=1494302642]
 layout_mode = 2
-theme = SubResource("Theme_m0t5y")
-theme_override_constants/scrollbar_v_separation = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=451622199]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=1455294455]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -92,6 +90,26 @@ layout_mode = 2
 text = "Level 1"
 
 [node name="LevelButton5" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1030386470 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton6" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1895139291 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton7" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1482934459 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton8" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=1796349838 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton9" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=749662460 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
+layout_mode = 2
+text = "Level 1"
+
+[node name="LevelButton10" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/VBoxContainer" unique_id=886798912 groups=["LevelButtons"] instance=ExtResource("3_e3cpa")]
 layout_mode = 2
 text = "Level 1"
 

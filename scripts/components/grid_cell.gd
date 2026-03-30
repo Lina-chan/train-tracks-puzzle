@@ -16,7 +16,6 @@ signal cell_changed(pos: Vector2i)
 @export var random_tiles_on : bool
 @export var locked_cell_filter: ColorRect 
 
-
 const TileType = TileTypes.TileType
 const TrackType = TileTypes.TrackType
 
@@ -24,20 +23,20 @@ var grid_pos: Vector2i = Vector2i.ZERO
 var rng = RandomNumberGenerator.new()
 
 const image_dict :Dictionary = {
-	"left_down"		          :	preload("res://assets/tiles/left_down.png"),
+	"left_down"		          	:	preload("res://assets/tiles/left_down.png"),
 	"left_up"		            :	preload("res://assets/tiles/left_up.png"),
-	"middle_h"		          :	preload("res://assets/tiles/middle_h.png"), 
-	"middle_v"		          :	preload("res://assets/tiles/middle_v.png"),
-	"right_down"	          :	preload("res://assets/tiles/right_down.png"),
-	"right_up"		          :	preload("res://assets/tiles/right_up.png"),
+	"middle_h"		          	:	preload("res://assets/tiles/middle_h.png"), 
+	"middle_v"		          	:	preload("res://assets/tiles/middle_v.png"),
+	"right_down"	          	:	preload("res://assets/tiles/right_down.png"),
+	"right_up"		          	:	preload("res://assets/tiles/right_up.png"),
 	"empty"			            :	preload("res://assets/tiles/empty.png"),
-	"not_empty"		          :	preload("res://assets/tiles/not_empty.png"),
+	"not_empty"		          	:	preload("res://assets/tiles/not_empty.png"),
 	"invalid"		            :	preload("res://assets/tiles/invalid.png"),
 	"grassland.invalid1"		:	preload("res://assets/tiles/grassland/invalid1.png"),
 	"grassland.invalid2"		:	preload("res://assets/tiles/grassland/invalid2.png"),
 	"grassland.invalid3"		:	preload("res://assets/tiles/grassland/invalid3.png"),
 	"grassland.invalid4"		:	preload("res://assets/tiles/grassland/invalid4.png"),
-	
+	"grassland.invalid5"		:	preload("res://assets/tiles/grassland/invalid5.png"),
 }
 
 const random_tiles : Dictionary = {
@@ -45,9 +44,9 @@ const random_tiles : Dictionary = {
 		"grassland.invalid1",
 		"grassland.invalid2",
 		"grassland.invalid3",
-		"grassland.invalid4"
+		"grassland.invalid4",
+		"grassland.invalid5"
 	]
-
 }
 
 func _ready() -> void:
@@ -55,19 +54,16 @@ func _ready() -> void:
 	if is_locked:
 		locked_cell_filter.show()
 
-func setup(pos: Vector2i, locked: bool, track: TrackType) -> void:
-	grid_pos  = pos
-	is_locked = locked
-	if is_locked:
-		is_track			= locked
-		current_tile_type	= TileType.TRACK
-		@warning_ignore("int_as_enum_without_cast")
-		current_track_type	= track
-	else:
-		current_tile_type	= TileType.EMPTY
-		current_track_type	= TrackType.NULL
-	refresh_visual()
+func setup(new_data = CellData) -> void:
+	load_new_data(new_data)
 
+func load_new_data(cell_data = CellData) -> void:
+	grid_pos = cell_data.grid_pos
+	is_locked = cell_data.is_locked
+	is_track = cell_data.is_track
+	current_tile_type = cell_data.current_tile_type
+	current_track_type = cell_data.current_track_type
+	refresh_visual()
 
 func refresh_visual() -> void:
 	match current_tile_type:

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://cv37b4063a4uy"]
+
+[ext_resource type="Script" path="res://scripts/resources/cell_data.gd" id="1_vi2kg"]
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_43sly"]
+
+[sub_resource type="Resource" id="Resource_ueodc"]
+script = ExtResource("1_vi2kg")
+grid_pos = Vector2i(0, 2)
+
+[sub_resource type="Resource" id="Resource_g6tjc"]
+script = ExtResource("1_vi2kg")
+grid_pos = Vector2i(4, 2)
+current_track_type = 5
+
+[sub_resource type="Resource" id="Resource_j023h"]
+script = ExtResource("1_vi2kg")
+grid_pos = Vector2i(3, 4)
+current_track_type = 3
+
+[sub_resource type="Resource" id="Resource_vi2kg"]
+script = ExtResource("1_vi2kg")
+grid_pos = Vector2i(5, 5)
+current_track_type = 3
+metadata/_custom_type_script = "uid://cs6k8qf27lecc"
+
+[resource]
+script = ExtResource("2_43sly")
+name = "level 13"
+columns = 6
+rows = 6
+point_a = 2
+point_b = 5
+col_clues = Array[int]([4, 3, 5, 6, 5, 6])
+row_clues = Array[int]([6, 6, 4, 6, 4, 3])
+start = Vector2i(0, 2)
+goal = Vector2i(5, 5)
+fixed_cells = Array[ExtResource("1_vi2kg")]([SubResource("Resource_ueodc"), SubResource("Resource_g6tjc"), SubResource("Resource_j023h"), SubResource("Resource_vi2kg")])

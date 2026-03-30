@@ -1,8 +1,9 @@
 extends Control
 
-signal puzzle_solved()
+signal level_started()
+signal level_finished()
 
-@export var _level_name : String
+@export var _level_display_name : String
 @export var _tile_size 	: int
 
 @export var controls_state 		: ControlsState
@@ -11,26 +12,26 @@ signal puzzle_solved()
 @export var title_visible 		: bool = true
 @export var tutorial_text 		: String
 
-@export_subgroup("Nodes")
-@export var puzzle_grid			: PuzzleGrid
-@export var nine_patch_rect		: Control
-@export var panel_path_start 	: Control
-@export var panel_path_end 		: Control
-@export var panel_rows 			: Control
-@export var panel_columns 		: Control
-@export var title_box 			: Control
-@export var title 				: Label
-@export var grid_plus_panels 	: Control
-@export var cell_selector 		: Control
-@export var hint_box 			: Control
-@export var path_hint 			: Label
-@export var game_controls		: Control
-@export var tutorial_text_label	: Label 
-@export var tutorial_box		: MarginContainer
+@onready var puzzle_grid		: PuzzleGrid 		= %PuzzleGrid
+@onready var nine_patch_rect	: NinePatchRect 	= %NinePatchRect
+@onready var panel_path_start	: Container 		= %PanelPathStart
+@onready var panel_columns		: Container 		= %PanelColumns
+@onready var panel_rows			: Container 		= %PanelRows
+@onready var panel_path_end		: Container 		= %PanelPathEnd
+@onready var title_box			: Container 		= %TitleBox
+@onready var title				: Label 			= %Title
+@onready var hint_box			: Container 		= %"Hint Box"
+@onready var path_hint			: Label 			= %"Path hint"
+@onready var grid_plus_panels	: Container 		= %GridPlusPanels
+@onready var game_controls		: Container 		= %GameControls
+@onready var cell_selector		: Control 			= %CellSelector
+@onready var tutorial_box		: Container 		= %TutorialBox
+@onready var tutorial_text_label: Label 			= %TutorialTextLabel
+
 
 @onready var tile_size : int
 @onready var level : PuzzleLevel
-@onready var levels_dict : Dictionary = level_list.load()
+var current_level_name : String 
 
 const PathHint = SolutionChecker.PathHint
 
@@ -49,9 +50,6 @@ const PathHintText : Dictionary = {
 func _ready() -> void:
 	game_controls.load_new_state(controls_state)
 	cell_selector.load_state(controls_state)
-	if tutorial_text != '':
-		tutorial_text_label.set_text(tutorial_text)
-		tutorial_box.show()
 	
 	if controls_visible:
 		game_controls.show()
@@ -61,20 +59,40 @@ func _ready() -> void:
 		title_box.show()
 	else:
 		title_box.hide()
-		
-	if _level_name != "":
-		load_level(_level_name)
+	
+	if level_list.for_tutorial:
+		tutorial_text_label.set_text(tutorial_text)
+		tutorial_box.show()
+		var levels_df : DataFrame = level_list.levels
+		if levels_df == null:
+			level_list.load_levels_from_folder()
+		load_level("tutorial/"+_level_display_name)
+	else: 
+		if _level_display_name != "":
+			load_level(_level_display_name)
 	
 
-func load_level(level_name) -> void:
+func load_level(level_name : String) -> void:
+	current_level_name = level_name
 	set_path_hint_text(PathHint.START)
-	var path = levels_dict[level_name]
-	level = load(path)
+	var level_path : String = level_list.name_to_path(level_name)
+	level = load(level_path)
+	var level_display_name : String = level_list.name_to_display_name(level_name)
+	var max_dim : int = max(level.columns, level.rows)
 	if _tile_size == 0:
-		if max(level.columns, level.rows) <= 10:
-			tile_size = 40
-		else:
-			tile_size = 20
+		match max_dim:
+			4:
+				tile_size = 120
+			5:
+				tile_size = 110
+			6:
+				tile_size = 100
+			8:
+				tile_size = 80
+			10:
+				tile_size = 60
+			15:
+				tile_size = 45
 	else:
 		tile_size = _tile_size
 	
@@ -84,7 +102,8 @@ func load_level(level_name) -> void:
 	panel_columns.generate_hud(level.columns, level.col_clues)
 	resize_grid()
 	puzzle_grid.load_level(level)
-	title.set_text(level_name.to_upper())
+	title.set_text(level_display_name.to_upper())
+	level_started.emit()
 
 func resize_grid() -> void:
 	grid_plus_panels.set_custom_minimum_size(Vector2((level.columns+2)*tile_size, (level.rows+2)*tile_size))
@@ -104,9 +123,6 @@ func _on_undo_pressed() -> void:
 func _on_reset_pressed() -> void:
 	puzzle_grid.reset_puzzle()
 
-func _on_puzzle_solved() -> void:
-	puzzle_solved.emit()
-
 func _on_not_empty_to_track_pressed() -> void:
 	pass # Replace with function body
 
@@ -115,4 +131,20 @@ func _on_new_path_hint(hint: PathHint) -> void:
 
 func set_path_hint_text(hint: PathHint) -> void:
 	path_hint.set_text(PathHintText[hint])
-	
+
+func _on_main_next_level_pressed() -> void:
+	var new_level_name = level_list.get_next_level_name(current_level_name)
+	load_level(new_level_name)
+	pass # Replace with function body.
+
+func play_button_pressed() -> void:
+	if current_level_name == "":
+		load_level(level_list.get_first_level_name())
+	else:
+		_on_main_next_level_pressed()
+
+
+func _on_this_grid_solved() -> void:
+	LevelProgress.add_level(current_level_name)
+	SignalBus.puzzle_solved.emit(current_level_name)
+	level_finished.emit()

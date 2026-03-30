@@ -1,5 +1,4 @@
 extends Control
-signal back_to_menu()
 
 @export var color_selection : ColorSelection 
 
@@ -25,7 +24,7 @@ func _ready() -> void:
 	part_3.visible = false
 
 func _on_back() -> void:
-	back_to_menu.emit()
+	SignalBus.back_to_menu.emit()
 	self.hide()
 
 func _on_next_pressed() -> void:

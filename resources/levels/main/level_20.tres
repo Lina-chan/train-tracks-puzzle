@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="PuzzleLevel" format=3 uid="uid://co1nbvq00wj5w"]
+
+[ext_resource type="Script" path="res://scripts/resources/cell_data.gd" id="1_bmdl2"]
+[ext_resource type="Script" uid="uid://bwv2wamlg0uul" path="res://scripts/resources/puzzle_level.gd" id="2_5j5n8"]
+
+[sub_resource type="Resource" id="Resource_flpuk"]
+script = ExtResource("1_bmdl2")
+grid_pos = Vector2i(0, 1)
+current_track_type = 1
+
+[sub_resource type="Resource" id="Resource_ddrx7"]
+script = ExtResource("1_bmdl2")
+grid_pos = Vector2i(1, 2)
+current_track_type = 2
+
+[sub_resource type="Resource" id="Resource_eyi6l"]
+script = ExtResource("1_bmdl2")
+grid_pos = Vector2i(3, 5)
+current_track_type = 5
+
+[sub_resource type="Resource" id="Resource_ogduo"]
+script = ExtResource("1_bmdl2")
+grid_pos = Vector2i(3, 7)
+
+[resource]
+script = ExtResource("2_5j5n8")
+name = "level 20"
+columns = 8
+rows = 8
+col_clues = Array[int]([7, 4, 5, 6, 3, 3, 3, 7])
+row_clues = Array[int]([7, 7, 4, 4, 3, 4, 7, 2])
+start = Vector2i(0, 1)
+goal = Vector2i(3, 7)
+fixed_cells = Array[ExtResource("1_bmdl2")]([SubResource("Resource_flpuk"), SubResource("Resource_ddrx7"), SubResource("Resource_eyi6l"), SubResource("Resource_ogduo")])

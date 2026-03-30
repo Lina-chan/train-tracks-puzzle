@@ -70,7 +70,6 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Play" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=1783671801 instance=ExtResource("1_p8ccj")]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 5
 text = "PLAY"
@@ -86,6 +85,20 @@ autowrap_mode = 0
 layout_mode = 2
 size_flags_horizontal = 5
 text = "TUTORIAL"
+
+[node name="Save Game" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=869734680 instance=ExtResource("1_p8ccj")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 5
+text = "SAVE GAME
+"
+
+[node name="Load Game" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=1066705638 instance=ExtResource("1_p8ccj")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 5
+text = "LOAD GAME
+"
 
 [node name="Settings" parent="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons" unique_id=859413015 instance=ExtResource("1_p8ccj")]
 visible = false
@@ -103,5 +116,7 @@ text = "EXIT
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Select Level" to="." method="_on_select_level_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Save Game" to="." method="_on_save_game_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Load Game" to="." method="_on_load_game_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer2/MenuButtons/Exit" to="." method="_on_exit_pressed"]
